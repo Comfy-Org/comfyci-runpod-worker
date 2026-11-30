@@ -23,6 +23,10 @@ PRIMARY = "py313-torch2.14.1-cu130"
 LEGACY = "py312-torch2.11.0-cu128"  # retired
 PENDING = copy.deepcopy(REGISTRY)
 PENDING["lanes"][NEW]["endpoint_id"] = None
+# The nightly and weekly lanes run the primary's image on an endpoint of their
+# own. Left unprovisioned here, so the per-commit tests see one lane per image.
+for _lane in ("py313-torch2.14.1-cu130-nightly", "py313-torch2.14.1-cu130-weekly"):
+    PENDING["lanes"][_lane]["endpoint_id"] = None
 
 
 def test_the_committed_registry_is_consistent():
