@@ -1,0 +1,189 @@
+{
+  "16": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "p_h3_t2i",
+      "images": [
+        "29:15",
+        0
+      ]
+    }
+  },
+  "29:1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "29:2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "p-h3-image_text_encoder_int8_convrot.safetensors",
+      "type": "minimax",
+      "device": "default"
+    }
+  },
+  "29:19": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "lora_name": "p-h3-image_lora_bf16.safetensors",
+      "strength_model": 1,
+      "model": [
+        "29:1",
+        0
+      ]
+    }
+  },
+  "29:24": {
+    "class_type": "PrimitiveStringMultiline",
+    "inputs": {
+      "value": "Aspect ratio: 4:3\nRequest: view through the spokes and rim of an out-of-focus bicycle wheel in extreme foreground, overlaying a sunlit courtyard, whitewashed wall and wooden gate in the midground, two children running past a line of drying sheets, terracotta pots and a lemon tree at the edge, blown-out hazy backlight with oversized golden bokeh orbs, rainbow light leaks across the upper corner, cinematic framing, natural daylight, vintage film aesthetic Absolutely no text, no typography, no letters, no words, no numbers, no logos, no watermark, no captions, pure imagery only."
+    }
+  },
+  "29:3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "p-h3-image_vae_int8_convrot.safetensors"
+    }
+  },
+  "29:4": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "p-h3-image_prompt_upsampler_w4a8.safetensors",
+      "type": "minimax",
+      "device": "default"
+    }
+  },
+  "29:9": {
+    "class_type": "PH3ImageConditioning",
+    "inputs": {
+      "prompt": [
+        "29:33",
+        0
+      ],
+      "width": [
+        "32",
+        0
+      ],
+      "height": [
+        "32",
+        1
+      ],
+      "clip": [
+        "29:2",
+        0
+      ],
+      "vae": [
+        "29:3",
+        0
+      ]
+    }
+  },
+  "29:18": {
+    "class_type": "MiniMaxH3SigmaShift",
+    "inputs": {
+      "shift_video": 1,
+      "shift_audio": 1,
+      "model": [
+        "29:19",
+        0
+      ]
+    }
+  },
+  "29:10": {
+    "class_type": "BasicGuider",
+    "inputs": {
+      "model": [
+        "29:18",
+        0
+      ],
+      "conditioning": [
+        "29:9",
+        0
+      ]
+    }
+  },
+  "29:11": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "er_sde"
+    }
+  },
+  "29:12": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 573653164445910
+    }
+  },
+  "29:13": {
+    "class_type": "ManualSigmas",
+    "inputs": {
+      "sigmas": "1.0, 0.984753, 0.967905, 0.951688, 0.925372, 0.881923, 0.810083, 0.528718, 0.0"
+    }
+  },
+  "29:14": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "29:12",
+        0
+      ],
+      "guider": [
+        "29:10",
+        0
+      ],
+      "sampler": [
+        "29:11",
+        0
+      ],
+      "sigmas": [
+        "29:13",
+        0
+      ],
+      "latent_image": [
+        "29:9",
+        1
+      ]
+    }
+  },
+  "29:15": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "29:14",
+        0
+      ],
+      "vae": [
+        "29:3",
+        0
+      ]
+    }
+  },
+  "29:33": {
+    "class_type": "TextGenerateV2",
+    "inputs": {
+      "prompt": [
+        "29:24",
+        0
+      ],
+      "max_length": 1536,
+      "sampling_mode": "off",
+      "thinking": true,
+      "use_default_template": true,
+      "mtp": "off",
+      "clip": [
+        "29:4",
+        0
+      ]
+    }
+  },
+  "32": {
+    "class_type": "ResolutionSelector",
+    "inputs": {
+      "aspect_ratio": "4:3 (Standard)",
+      "megapixels": 4,
+      "multiple": 32
+    }
+  }
+}
