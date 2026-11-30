@@ -1,0 +1,13 @@
+{
+  "verdict": "no_baseline",
+  "detail": null,
+  "vs_golden": null,
+  "vs_previous": null,
+  "thresholds_used": null,
+  "golden_tag": null,
+  "previous_commit": "18a5c7661b387a6b665849f01dfb4f92d7362975",
+  "previous_verdict": null,
+  "previous_golden_tag": null,
+  "figures": false,
+  "output_kind": "text"
+}

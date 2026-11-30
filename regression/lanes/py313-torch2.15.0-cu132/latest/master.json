@@ -1,11 +1,13 @@
 {
-  "commit": "18a5c7661b387a6b665849f01dfb4f92d7362975",
-  "run_ts": 1796068162,
+  "commit": "d9e719ead762b978bab04d22b25b089e5ba03dbb",
+  "run_ts": 1796078610,
   "workflows": [
     "flux_dev_t2i",
     "impact_sdxl_detailer",
     "kjnodes_sdxl_t2i",
     "krea2_turbo_t2i",
+    "llm_qwen38_27b_t2t",
+    "llm_qwen3vl_4b_it2t",
     "mage_flow_t2i_int8",
     "manager_import_smoke",
     "pixeldit_t2i",
