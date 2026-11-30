@@ -110,7 +110,7 @@
       "layout": 2,
       "prefix": "regression/lanes/py313-torch2.14.1-cu130-nightly",
       "image": "cu130-t2141",
-      "endpoint_id": null,
+      "endpoint_id": "p1mlzn4fj3mip1",
       "min_cuda_driver": "13.0",
       "endpoint_name": "comfyci-cu130-nightly-weekly",
       "workers_max": 3,
