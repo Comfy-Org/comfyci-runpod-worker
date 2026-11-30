@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_ts": 1796055526,
+  "generated_ts": 1796056128,
   "primary": "py313-torch2.14.1-cu130",
   "lanes": {
     "py312-torch2.11.0-cu128": {
@@ -94,8 +94,8 @@
       },
       "goldens": {
         "flux_dev_t2i": {
-          "tag": "v0.42.0",
-          "sha": "b7495989456d662565e10028178760947622e378463c562e2b64239f125185c6"
+          "tag": "cdbb7ff516ed",
+          "sha": "20222e1cdc1bcb85f94af465df9a9312d74fa99fc2659637bf7b47f1cd5fdc59"
         },
         "krea2_turbo_t2i": {
           "tag": "v0.42.0",
@@ -114,12 +114,12 @@
           "sha": "4e24fb0858ec690d5867e9d403c0837dccc54fad3a240a1e730881566f8138ab"
         },
         "qwen_image_2_1_t2i": {
-          "tag": "v0.42.0",
-          "sha": "208b08f9c5e0b2a35e5ee26511f9588830c709012ee89fd24871879bd4c101c8"
+          "tag": "cdbb7ff516ed",
+          "sha": "d11c7c2e83fafc368e231a5adf1b910a55d59c7d45e989b9bb327c6ae3fb913a"
         },
         "qwen_image_2_1_turbo_t2i": {
-          "tag": "v0.42.0",
-          "sha": "67f783c49e1b059460bb0c9e74c5106856d543ecd356c17bab50e3679bddd12f"
+          "tag": "cdbb7ff516ed",
+          "sha": "0bcb499ebeb928c75e68ad2f2f7e0a214741fd406430342e1610276d4444aa85"
         },
         "sdxl_t2i": {
           "tag": "v0.42.0",

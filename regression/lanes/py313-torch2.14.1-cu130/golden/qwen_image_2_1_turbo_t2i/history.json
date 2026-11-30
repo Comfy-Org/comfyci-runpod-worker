@@ -9,6 +9,16 @@
       "supersedes": null,
       "source": "golden_run",
       "output_sha256": "67f783c49e1b059460bb0c9e74c5106856d543ecd356c17bab50e3679bddd12f"
+    },
+    {
+      "tag": "cdbb7ff516ed",
+      "commit": "cdbb7ff516edcaca402a13e6ce9f28dbed743c0b",
+      "blessed_by": "marawan206",
+      "blessed_ts": 1796056128,
+      "reason": "comfy-kitchen 0.2.42 (ComfyUI #17913) changed CUDA kernel numerics; same images, fine texture only, checked side by side",
+      "supersedes": "v0.42.0",
+      "source": "from_run",
+      "output_sha256": "0bcb499ebeb928c75e68ad2f2f7e0a214741fd406430342e1610276d4444aa85"
     }
   ]
 }
