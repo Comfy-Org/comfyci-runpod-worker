@@ -1135,7 +1135,7 @@ the plan is `[]`, it says why each lane of the cadence is left out, and the
 run ends after its plan job. So a lane can be declared before its endpoint
 exists. Both lanes have one now: `comfyci-cu130-nightly-weekly`
 (`p1mlzn4fj3mip1`, created on 2026-11-30), one endpoint for the two. The
-nightly lane has the three workflows below, the weekly lane the five in
+nightly lane has the three workflows below, the weekly lane the six in
 [The weekly set](#the-weekly-set).
 
 The nightly lane's first three workflows, all at smoke level:
@@ -1218,10 +1218,11 @@ registry.
 
 #### The weekly set
 
-The weekly lane's first five workflows, all at smoke level, imported with
+The weekly lane's six workflows, all at smoke level, imported with
 `--cadence weekly --level smoke` and the template's picture size as
 `expect`. A weekly job downloads the models the volume does not hold, so the
-column below is what each job fetches (from the hosts' sizes, 2026-11-19):
+column below is what each job fetches (from the hosts' sizes, 2026-11-19 and,
+for FLUX 3, 2026-11-30):
 
 | Workflow | Template | Picture | A job downloads |
 |---|---|---|---|
@@ -1230,9 +1231,19 @@ column below is what each job fetches (from the hosts' sizes, 2026-11-19):
 | `moss_image_t2i` | `image_moss_image_t2i` | 1024 x 1024 | 13.01 GB |
 | `p_h3_t2i` | `image_p_h3_t2i` | 2368 x 1760 | 37.92 GB |
 | `qwen_image_edit_2509` | `image_qwen_image_edit_2509` | 1024 x 1024 | 30.66 GB; its input picture goes to the volume with the model sync |
+| `flux3_klein_t2i` | `image_flux3_klein_t2i` (gated, see below) | 1024 x 1024 | 17.73 GB |
 
-One run of the five is about 31 minutes of GPU work at 100 MB/s and 66 at
-40 MB/s, about 0.70 and 1.50 USD on the RTX 4090 (1.34 USD an hour).
+One run of the six is about 36 minutes of GPU work at 100 MB/s and 75 at
+40 MB/s, about 0.80 and 1.70 USD on the RTX 4090 (1.34 USD an hour).
+
+`flux3_klein_t2i` loads its four files from
+`black-forest-labs/flux-3-image-klein-comfy`, a gated repository. The account
+behind the RunPod secret `hf_token` accepted its licence on 2026-11-30, and
+the endpoint has the `HF_TOKEN` line since then (see
+[Models that a job fetches](#models-that-a-job-fetches)). Hugging Face shows the files'
+sha256 only to an account with access, so the four in the manifest were read
+with that account's token. If the token is revoked or the licence withdrawn,
+the workflow ends in `model_access_error` and a person has to act.
 
 Not open yet:
 
@@ -1251,12 +1262,6 @@ Left out of the owner's list of eight, and why:
   compared with a reference there, which is a stronger check than a weekly
   smoke run. The Z-Image-Turbo entry is also refused by the lint until
   `vae/ae.safetensors` has a sha256 in the manifest.
-- **FLUX 3 Image** (`image_flux3_klein_t2i`): its repository on Hugging Face
-  is gated. It needs the licence of `black-forest-labs/flux-3-image-klein-comfy`
-  accepted by the account behind the token, that token as the RunPod secret
-  `hf_token` (the account has none yet, so the endpoint was created without
-  the `HF_TOKEN` line), and the import run again with `HF_TOKEN` set, so that
-  its four files get their sha256.
 
 #### How a nightly or weekly run goes
 
@@ -1511,8 +1516,8 @@ that only has the name in it. The volume sync holds to the same rule. Without
 a token public files still download, on a limit that every user of the
 worker's address shares, and the report says that there was none. The
 endpoint `p1mlzn4fj3mip1` was created without the `HF_TOKEN` line, because
-the account has no secret `hf_token` yet: add both before a gated model joins
-the weekly set. White
+the account had no secret `hf_token` then. Both exist since 2026-11-30, for
+`flux3_klein_t2i`. White
 space around the value is cut off, so a secret that was pasted with its line
 break works. A value that no header can carry counts as no token. No failure
 message holds the token: what a download says when it fails is published
