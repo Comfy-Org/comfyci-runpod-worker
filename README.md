@@ -1146,7 +1146,11 @@ The nightly lane's first three workflows, all at smoke level:
 | `hunyuan3d_2_mv_turbo_mv23d` | multiview to 3D: four views of one object, Hunyuan3D 2 MV Turbo (20 steps), a mesh at octree resolution 128 | `hunyuan3d_2_mv_turbo_mv23d_00001_.png` (the mesh, rendered), `hunyuan3d_2_mv_turbo_mv23d_mesh_00001_.glb` | `hunyuan3d-dit-v2-mv-turbo_fp16.safetensors`, 4.93 GB, and the four views, 3.9 MB |
 | `ace_step_15_t2a` | text to audio: a song of 30 seconds from ACE-Step 1.5 turbo (8 steps) | `ace_step_15_t2a_00001.flac`, 30 seconds long (`expect`) | `ace_step_1.5_turbo_aio.safetensors`, 10.03 GB |
 
-<!-- nightly first look: filled in by the main session -->
+First look on the endpoint, with `publish` off (2026-11-30, ComfyUI `f781e421`,
+image `9286a6fc`): all three pass. Text to 3D takes 122 s and peaks at 23.0 GB
+of the card's 24 GB, so a bigger model or octree resolution can run it out of
+memory. Multiview to 3D takes 39 s at 6.3 GB, text to audio 39 s at 11.1 GB
+(30.0 s of stereo at 48 kHz).
 
 The model sync does not wait for an endpoint. A nightly workflow's models are counted against
 the volume and downloaded to it on the merge, like those of a per-commit
@@ -1161,48 +1165,6 @@ red.
 `hunyuan3d_2_1_t23d` joins its two pictures with `ImageBatch`, a node that
 ComfyUI marks as deprecated. If a commit removes it, the workflow ends in
 `validation_error` from that night on: put `BatchImagesNode` in its place.
-
-#### The weekly set
-
-The weekly lane's first five workflows, all at smoke level, imported with
-`--cadence weekly --level smoke` and the template's picture size as
-`expect`. A weekly job downloads the models the volume does not hold, so the
-column below is what each job fetches (from the hosts' sizes, 2026-11-19):
-
-| Workflow | Template | Picture | A job downloads |
-|---|---|---|---|
-| `krea2_turbo_t2i_weekly` | `image_krea2_turbo_t2i` (today's revision, with its prompt enhancer) | 1024 x 1024 | 0.47 GB (the LoRA; the rest is on the volume) |
-| `minimax_h3_image_t2i` | `image_minimax_h3_image_t2i` | 2048 x 2048 | 56.63 GB |
-| `moss_image_t2i` | `image_moss_image_t2i` | 1024 x 1024 | 13.01 GB |
-| `p_h3_t2i` | `image_p_h3_t2i` | 2368 x 1760 | 37.92 GB |
-| `qwen_image_edit_2509` | `image_qwen_image_edit_2509` | 1024 x 1024 | 30.66 GB; its input picture goes to the volume with the model sync |
-
-One run of the five is about 31 minutes of GPU work at 100 MB/s and 66 at
-40 MB/s, about 0.70 and 1.50 USD on the RTX 4090 (1.34 USD an hour).
-
-Not open yet:
-
-- `minimax_h3_image_t2i` has one file of 27.1 GB and `p_h3_t2i` a diffusion
-  model of 21.0 GB. Whether they run on a 24 GB card is not measured. If one
-  runs out of memory, it moves to a weekly lane on a larger card (see
-  [Adding a lane](#adding-a-lane)).
-- Their pictures are about 4 megapixels. A PNG over 7,340,032 bytes is not
-  sent back by the worker, and the smoke check then passes it on its size
-  without comparing `expect`.
-
-Left out of the owner's list of eight, and why:
-
-- **Qwen Image 2.1** and **Z-Image-Turbo**: the template gives the graph that
-  `qwen_image_2_1_t2i` and `z_image_turbo_t2i` already run on every commit,
-  compared with a reference there, which is a stronger check than a weekly
-  smoke run. The Z-Image-Turbo entry is also refused by the lint until
-  `vae/ae.safetensors` has a sha256 in the manifest.
-- **FLUX 3 Image** (`image_flux3_klein_t2i`): its repository on Hugging Face
-  is gated. It needs the licence of `black-forest-labs/flux-3-image-klein-comfy`
-  accepted by the account behind the token, that token as the RunPod secret
-  `hf_token` (the account has none yet, so the endpoint was created without
-  the `HF_TOKEN` line), and the import run again with `HF_TOKEN` set, so that
-  its four files get their sha256.
 
 - **One lane per cadence.** Everything the suite stores about a commit on a
   lane assumes that one run wrote it: the summary, the start marker, the
@@ -1253,6 +1215,48 @@ dispatch names that workflow. To show a published result of one of these
 lanes again without testing, dispatch **GPU regression** with
 `report_only: true` and `lane=<the lane>`: it lists every lane of the
 registry.
+
+#### The weekly set
+
+The weekly lane's first five workflows, all at smoke level, imported with
+`--cadence weekly --level smoke` and the template's picture size as
+`expect`. A weekly job downloads the models the volume does not hold, so the
+column below is what each job fetches (from the hosts' sizes, 2026-11-19):
+
+| Workflow | Template | Picture | A job downloads |
+|---|---|---|---|
+| `krea2_turbo_t2i_weekly` | `image_krea2_turbo_t2i` (today's revision, with its prompt enhancer) | 1024 x 1024 | 0.47 GB (the LoRA; the rest is on the volume) |
+| `minimax_h3_image_t2i` | `image_minimax_h3_image_t2i` | 2048 x 2048 | 56.63 GB |
+| `moss_image_t2i` | `image_moss_image_t2i` | 1024 x 1024 | 13.01 GB |
+| `p_h3_t2i` | `image_p_h3_t2i` | 2368 x 1760 | 37.92 GB |
+| `qwen_image_edit_2509` | `image_qwen_image_edit_2509` | 1024 x 1024 | 30.66 GB; its input picture goes to the volume with the model sync |
+
+One run of the five is about 31 minutes of GPU work at 100 MB/s and 66 at
+40 MB/s, about 0.70 and 1.50 USD on the RTX 4090 (1.34 USD an hour).
+
+Not open yet:
+
+- `minimax_h3_image_t2i` has one file of 27.1 GB and `p_h3_t2i` a diffusion
+  model of 21.0 GB. Whether they run on a 24 GB card is not measured. If one
+  runs out of memory, it moves to a weekly lane on a larger card (see
+  [Adding a lane](#adding-a-lane)).
+- Their pictures are about 4 megapixels. A PNG over 7,340,032 bytes is not
+  sent back by the worker, and the smoke check then passes it on its size
+  without comparing `expect`.
+
+Left out of the owner's list of eight, and why:
+
+- **Qwen Image 2.1** and **Z-Image-Turbo**: the template gives the graph that
+  `qwen_image_2_1_t2i` and `z_image_turbo_t2i` already run on every commit,
+  compared with a reference there, which is a stronger check than a weekly
+  smoke run. The Z-Image-Turbo entry is also refused by the lint until
+  `vae/ae.safetensors` has a sha256 in the manifest.
+- **FLUX 3 Image** (`image_flux3_klein_t2i`): its repository on Hugging Face
+  is gated. It needs the licence of `black-forest-labs/flux-3-image-klein-comfy`
+  accepted by the account behind the token, that token as the RunPod secret
+  `hf_token` (the account has none yet, so the endpoint was created without
+  the `HF_TOKEN` line), and the import run again with `HF_TOKEN` set, so that
+  its four files get their sha256.
 
 #### How a nightly or weekly run goes
 
