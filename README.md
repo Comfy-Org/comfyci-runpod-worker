@@ -175,10 +175,12 @@ where its models live.
   commit.
 - `nightly`: once a night, with its models on the volume. The lint adds up
   what the volume has to hold and fails at 90 % of it.
-- `weekly`: refused while no weekly lane in `manifest/lanes.json` has an
-  endpoint ("the weekly lane is not switched on yet: use --cadence nightly").
-  The weekly lane keeps no models on the volume (`"model_storage": "job"`),
-  so it is switched on when a job can fetch its own.
+- `weekly`: once a week, on the weekly lane. The command refuses it while no
+  weekly lane in `manifest/lanes.json` has an endpoint ("the weekly lane is
+  not switched on yet: use --cadence nightly"); the weekly lane has one, the
+  endpoint it shares with the nightly lane. The weekly lane keeps no models on
+  the volume (`"model_storage": "job"`): each job fetches what the volume does
+  not hold.
 
 A lane without an endpoint tests nothing yet (see
 [Nightly and weekly lanes](#nightly-and-weekly-lanes)). The command takes the
@@ -1035,8 +1037,8 @@ Today's lanes:
 |---|---|---|---|
 | `py313-torch2.14.1-cu130` | `cu130-t2141` | primary, blocking | per-commit |
 | `py313-torch2.15.0-cu132` | `cu132-t2150` | lane, informational | per-commit (from its first endpoint) |
-| `py313-torch2.14.1-cu130-nightly` | `cu130-t2141` | lane, informational | nightly (from its first endpoint) |
-| `py313-torch2.14.1-cu130-weekly` | `cu130-t2141` | lane, informational | weekly (from its first endpoint). Its jobs fetch their models |
+| `py313-torch2.14.1-cu130-nightly` | `cu130-t2141` | lane, informational | nightly, on endpoint `p1mlzn4fj3mip1` |
+| `py313-torch2.14.1-cu130-weekly` | `cu130-t2141` | lane, informational | weekly, on the same endpoint `p1mlzn4fj3mip1`. Its jobs fetch their models |
 | `py312-torch2.11.0-cu128` | `cu128-t2110` (never rebuilt) | legacy | retired: history only |
 
 - **Role**: exactly one lane is `primary`, the one `primary` names. It is the
@@ -1131,9 +1133,10 @@ once a week. **GPU regression (nightly and weekly)**
 `python scripts/lanes.py cadence nightly` prints the plan. With no such lane
 the plan is `[]`, it says why each lane of the cadence is left out, and the
 run ends after its plan job. So a lane can be declared before its endpoint
-exists, which is the state of both lanes today: neither has an endpoint. The
-nightly lane has its first workflows, and no workflow has the weekly cadence
-yet.
+exists. Both lanes have one now: `comfyci-cu130-nightly-weekly`
+(`p1mlzn4fj3mip1`, created on 2026-11-30), one endpoint for the two. The
+nightly lane has the three workflows below, the weekly lane the five in
+[The weekly set](#the-weekly-set).
 
 The nightly lane's first three workflows, all at smoke level:
 
@@ -1143,8 +1146,9 @@ The nightly lane's first three workflows, all at smoke level:
 | `hunyuan3d_2_mv_turbo_mv23d` | multiview to 3D: four views of one object, Hunyuan3D 2 MV Turbo (20 steps), a mesh at octree resolution 128 | `hunyuan3d_2_mv_turbo_mv23d_00001_.png` (the mesh, rendered), `hunyuan3d_2_mv_turbo_mv23d_mesh_00001_.glb` | `hunyuan3d-dit-v2-mv-turbo_fp16.safetensors`, 4.93 GB, and the four views, 3.9 MB |
 | `ace_step_15_t2a` | text to audio: a song of 30 seconds from ACE-Step 1.5 turbo (8 steps) | `ace_step_15_t2a_00001.flac`, 30 seconds long (`expect`) | `ace_step_1.5_turbo_aio.safetensors`, 10.03 GB |
 
-None of them has run on a worker yet: the lane has no endpoint. The model
-sync does not wait for one. A nightly workflow's models are counted against
+<!-- nightly first look: filled in by the main session -->
+
+The model sync does not wait for an endpoint. A nightly workflow's models are counted against
 the volume and downloaded to it on the merge, like those of a per-commit
 workflow (`lanes.volume_workflows`).
 
@@ -1157,6 +1161,48 @@ red.
 `hunyuan3d_2_1_t23d` joins its two pictures with `ImageBatch`, a node that
 ComfyUI marks as deprecated. If a commit removes it, the workflow ends in
 `validation_error` from that night on: put `BatchImagesNode` in its place.
+
+#### The weekly set
+
+The weekly lane's first five workflows, all at smoke level, imported with
+`--cadence weekly --level smoke` and the template's picture size as
+`expect`. A weekly job downloads the models the volume does not hold, so the
+column below is what each job fetches (from the hosts' sizes, 2026-11-19):
+
+| Workflow | Template | Picture | A job downloads |
+|---|---|---|---|
+| `krea2_turbo_t2i_weekly` | `image_krea2_turbo_t2i` (today's revision, with its prompt enhancer) | 1024 x 1024 | 0.47 GB (the LoRA; the rest is on the volume) |
+| `minimax_h3_image_t2i` | `image_minimax_h3_image_t2i` | 2048 x 2048 | 56.63 GB |
+| `moss_image_t2i` | `image_moss_image_t2i` | 1024 x 1024 | 13.01 GB |
+| `p_h3_t2i` | `image_p_h3_t2i` | 2368 x 1760 | 37.92 GB |
+| `qwen_image_edit_2509` | `image_qwen_image_edit_2509` | 1024 x 1024 | 30.66 GB; its input picture goes to the volume with the model sync |
+
+One run of the five is about 31 minutes of GPU work at 100 MB/s and 66 at
+40 MB/s, about 0.70 and 1.50 USD on the RTX 4090 (1.34 USD an hour).
+
+Not open yet:
+
+- `minimax_h3_image_t2i` has one file of 27.1 GB and `p_h3_t2i` a diffusion
+  model of 21.0 GB. Whether they run on a 24 GB card is not measured. If one
+  runs out of memory, it moves to a weekly lane on a larger card (see
+  [Adding a lane](#adding-a-lane)).
+- Their pictures are about 4 megapixels. A PNG over 7,340,032 bytes is not
+  sent back by the worker, and the smoke check then passes it on its size
+  without comparing `expect`.
+
+Left out of the owner's list of eight, and why:
+
+- **Qwen Image 2.1** and **Z-Image-Turbo**: the template gives the graph that
+  `qwen_image_2_1_t2i` and `z_image_turbo_t2i` already run on every commit,
+  compared with a reference there, which is a stronger check than a weekly
+  smoke run. The Z-Image-Turbo entry is also refused by the lint until
+  `vae/ae.safetensors` has a sha256 in the manifest.
+- **FLUX 3 Image** (`image_flux3_klein_t2i`): its repository on Hugging Face
+  is gated. It needs the licence of `black-forest-labs/flux-3-image-klein-comfy`
+  accepted by the account behind the token, that token as the RunPod secret
+  `hf_token` (the account has none yet, so the endpoint was created without
+  the `HF_TOKEN` line), and the import run again with `HF_TOKEN` set, so that
+  its four files get their sha256.
 
 - **One lane per cadence.** Everything the suite stores about a commit on a
   lane assumes that one run wrote it: the summary, the start marker, the
@@ -1459,7 +1505,10 @@ token rides in no job. It is sent to `https://huggingface.co` and to no other
 host: not to the storage host a download is redirected to, and not to a host
 that only has the name in it. The volume sync holds to the same rule. Without
 a token public files still download, on a limit that every user of the
-worker's address shares, and the report says that there was none. White
+worker's address shares, and the report says that there was none. The
+endpoint `p1mlzn4fj3mip1` was created without the `HF_TOKEN` line, because
+the account has no secret `hf_token` yet: add both before a gated model joins
+the weekly set. White
 space around the value is cut off, so a secret that was pasted with its line
 break works. A value that no header can carry counts as no token. No failure
 message holds the token: what a download says when it fails is published
