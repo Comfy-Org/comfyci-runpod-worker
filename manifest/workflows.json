@@ -447,7 +447,7 @@
       "golden_tag": null
     },
     "llm_qwen38_27b_t2t": {
-      "enabled": false,
+      "enabled": true,
       "output_kind": "text",
       "workflow_path": "manifest/workflows/llm_qwen38_27b_t2t_api.json",
       "seed_overrides": {},
@@ -477,7 +477,7 @@
       "golden_tag": null
     },
     "llm_qwen3vl_4b_it2t": {
-      "enabled": false,
+      "enabled": true,
       "output_kind": "text",
       "workflow_path": "manifest/workflows/llm_qwen3vl_4b_it2t_api.json",
       "seed_overrides": {},
