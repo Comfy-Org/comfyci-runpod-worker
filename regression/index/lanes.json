@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_ts": 1796058741,
+  "generated_ts": 1796058832,
   "primary": "py313-torch2.14.1-cu130",
   "lanes": {
     "py312-torch2.11.0-cu128": {
@@ -165,8 +165,67 @@
       "blocking": false,
       "role": "lane",
       "layout": 2,
-      "branches": {},
-      "goldens": {}
+      "branches": {
+        "master": {
+          "latest": null,
+          "count": 0,
+          "shards": []
+        }
+      },
+      "goldens": {
+        "flux_dev_t2i": {
+          "tag": "f781e421b876",
+          "sha": "b3c3b48ffdcb233b424bf31a313220530bf0e7e4c28a0a5ef23800846ce3cc7a"
+        },
+        "impact_sdxl_detailer": {
+          "tag": "f781e421b876",
+          "sha": "a64f13d14011612893bcdc494da6b0561f8353d29f984f6136c9addcb0e9061b"
+        },
+        "kjnodes_sdxl_t2i": {
+          "tag": "f781e421b876",
+          "sha": "b2504660094152d6cb9b3e472565424ff27ccdebb24d40756ab57bae3ad72efb"
+        },
+        "krea2_turbo_t2i": {
+          "tag": "f781e421b876",
+          "sha": "09265133ca0d9077c3dcb0fa302d3203f093fd60bec3fa9d45aa31aae9879345"
+        },
+        "mage_flow_t2i_int8": {
+          "tag": "f781e421b876",
+          "sha": "1848dee67afd8cf33616ec6e40504d1038f3fc06a4d128667d32b4165832d7f4"
+        },
+        "manager_import_smoke": {
+          "tag": "f781e421b876",
+          "sha": "35af9768de21397f200d5f4c0eac854ea8ab8a1615659bd89583d6606a4a8b75"
+        },
+        "pixeldit_t2i": {
+          "tag": "f781e421b876",
+          "sha": "d76c74febc82bb9dd43799d58e34294bcab5702c003d9fc4e0908d08bb692392"
+        },
+        "qwen_image_2_1_edit": {
+          "tag": "f781e421b876",
+          "sha": "ed3a50dc2aa274090f85f43fdb59203e9abacf136a71e1dd8c407053eafcaacf"
+        },
+        "qwen_image_2_1_t2i": {
+          "tag": "f781e421b876",
+          "sha": "7caefedf78c8727acaebd8ddc6ca8e659b86038e4499ce38ad5f9ff8992413f1"
+        },
+        "qwen_image_2_1_turbo_t2i": {
+          "tag": "f781e421b876",
+          "sha": "da15d8ec4d4c9dfec7f18f69855fe4bd55681396031bbe8b90ea9e36816ab902"
+        },
+        "sdxl_t2i": {
+          "tag": "f781e421b876",
+          "sha": "08e0edae2c6a7fd4c27d42e2966129e6c2ff5cb47bc193f93e84ca8fc63dabac"
+        },
+        "vhs_video_roundtrip": {
+          "tag": "f781e421b876",
+          "sha": "130703f705ade93600513afc74fc676d4c7b40ff76201a9c8f6438ae57b3d2dd"
+        },
+        "z_image_turbo_t2i": {
+          "tag": "f781e421b876",
+          "sha": "fc191ccd933e4bc40eb46275013498e819ce480b5d43cb77cf1b6114a5fad9b3"
+        }
+      }
     },
     "py313-torch2.14.1-cu130-nightly": {
       "label": "nightly \u00b7 py3.13 / torch 2.14.1 / cu130 / RTX 4090",

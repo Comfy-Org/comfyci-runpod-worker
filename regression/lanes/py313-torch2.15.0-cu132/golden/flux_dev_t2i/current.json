@@ -1,0 +1,10 @@
+{
+  "tag": "f781e421b876",
+  "commit": "f781e421b87662bbd8d4244bb335cb371f8da506",
+  "blessed_by": "marawan206",
+  "blessed_ts": 1796058832,
+  "reason": "First cu132 references (torch 2.15.0, image 9286a6fc): all 13 deterministic, outputs checked by eye",
+  "supersedes": null,
+  "source": "golden_run",
+  "output_sha256": "b3c3b48ffdcb233b424bf31a313220530bf0e7e4c28a0a5ef23800846ce3cc7a"
+}
