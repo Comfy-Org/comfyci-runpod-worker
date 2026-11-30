@@ -1,0 +1,10 @@
+{
+  "tag": "77a66bf38375",
+  "commit": "77a66bf383752e8de414fded865bbe72d27e7e7f",
+  "blessed_by": "marawan206",
+  "blessed_ts": 1796058741,
+  "reason": "First references for the two LLM workflows: read both texts (coherent, on prompt), two runs identical",
+  "supersedes": null,
+  "source": "golden_run",
+  "output_sha256": "6e47cd94dc84fabdcf7a652220a07eee66d224939bd9ab40d2e1ef175345d103"
+}

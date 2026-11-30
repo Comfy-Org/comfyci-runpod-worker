@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_ts": 1796057573,
+  "generated_ts": 1796058741,
   "primary": "py313-torch2.14.1-cu130",
   "lanes": {
     "py312-torch2.11.0-cu128": {
@@ -144,6 +144,14 @@
         "vhs_video_roundtrip": {
           "tag": "v0.42.0",
           "sha": "130703f705ade93600513afc74fc676d4c7b40ff76201a9c8f6438ae57b3d2dd"
+        },
+        "llm_qwen38_27b_t2t": {
+          "tag": "77a66bf38375",
+          "sha": "6e47cd94dc84fabdcf7a652220a07eee66d224939bd9ab40d2e1ef175345d103"
+        },
+        "llm_qwen3vl_4b_it2t": {
+          "tag": "77a66bf38375",
+          "sha": "8c37b3077626d04cdf2370282e3f8f76407daeb2e0a88fc2558948017b1794e2"
         }
       }
     },
