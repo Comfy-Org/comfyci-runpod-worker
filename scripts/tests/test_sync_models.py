@@ -135,9 +135,19 @@ def test_the_sync_downloads_what_the_lint_counts(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(index_builder, "load_lanes", lambda path=None: json.loads("not json"))
     monkeypatch.setenv("RUNPOD_ENDPOINT_ID", "from-secret")
     assert sync()[0] == 0 and sent == [["a", "b", "big", "c", "d"]]
-    # The committed files: the sync sends the models of every workflow, as it did.
+    # The committed files: the sync sends the models of every workflow but the
+    # weekly ones, whose lane fetches its models for each job.
     committed = json.loads((ROOT / "manifest" / "workflows.json").read_text(encoding="utf-8"))
-    assert lanes_mod.volume_workflows(committed, REGISTRY) == list(committed["workflows"])
+    weekly = [w for w, e in committed["workflows"].items() if e.get("cadence") == "weekly"]
+    assert weekly, "the committed manifest has a weekly set"
+    assert lanes_mod.volume_workflows(committed, REGISTRY) == [
+        w for w in committed["workflows"] if w not in weekly]
+    # A weekly workflow's input files still go to the volume: jobs read them there.
+    held = lanes_mod.volume_models(committed, REGISTRY)
+    for wf_id in weekly:
+        inputs = [m for m in committed["workflows"][wf_id].get("models") or []
+                  if m.get("directory") == "input"]
+        assert held.get(wf_id, []) == inputs
 
 
 def test_the_workers_serve_the_sync_job():
