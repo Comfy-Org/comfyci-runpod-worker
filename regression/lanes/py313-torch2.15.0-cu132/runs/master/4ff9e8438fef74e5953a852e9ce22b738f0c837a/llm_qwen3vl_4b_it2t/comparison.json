@@ -1,0 +1,25 @@
+{
+  "verdict": "no_baseline",
+  "detail": null,
+  "vs_golden": null,
+  "vs_previous": {
+    "kind": "text",
+    "files_compared": 1,
+    "file_count_ref": 1,
+    "file_count_cand": 1,
+    "identical": true,
+    "similarity": 1.0,
+    "similarity_basis": "words",
+    "chars_ref": 1163,
+    "chars_cand": 1163,
+    "lines_ref": 16,
+    "lines_cand": 16
+  },
+  "thresholds_used": null,
+  "golden_tag": null,
+  "previous_commit": "de95f0946742173d5564df0bca354b5221bdffc2",
+  "previous_verdict": "no_baseline",
+  "previous_golden_tag": null,
+  "figures": false,
+  "output_kind": "text"
+}
