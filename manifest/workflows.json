@@ -508,7 +508,7 @@
     },
     "hunyuan3d_2_1_t23d": {
       "enabled": true,
-      "level": "smoke",
+      "level": "reference",
       "cadence": "nightly",
       "workflow_path": "manifest/workflows/hunyuan3d_2_1_t23d_api.json",
       "seed_overrides": {
@@ -555,7 +555,7 @@
     },
     "hunyuan3d_2_mv_turbo_mv23d": {
       "enabled": true,
-      "level": "smoke",
+      "level": "reference",
       "cadence": "nightly",
       "workflow_path": "manifest/workflows/hunyuan3d_2_mv_turbo_mv23d_api.json",
       "seed_overrides": {
