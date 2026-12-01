@@ -1236,16 +1236,21 @@ def _repository(wf_id: str, name: str) -> str:
     return model["url"].removeprefix("https://huggingface.co/").split("/resolve/")[0]
 
 
-def test_the_3d_workflows_run_nightly_at_smoke_level_and_save_a_picture_and_a_mesh():
+def test_the_3d_workflows_run_nightly_at_reference_level_and_save_a_picture_and_a_mesh():
     """What the two Hunyuan3D workflows rely on, so an edit cannot drop it
     quietly. A 3D workflow is an image workflow: the picture of its mesh is
-    the main output, and the GLB is a second file."""
+    the main output, and the GLB is a second file. They started at smoke
+    level and went to reference level once two nightly runs at two commits
+    wrote every file byte for byte the same (README, "Nightly and weekly
+    lanes"): their pictures are compared with a golden, the GLB is not."""
     for wf_id in THREE_D:
         entry = WORKFLOWS[wf_id]
         wf = _load_workflow(entry)
-        assert entry["enabled"] is True, "a smoke-level workflow needs no second pull request"
-        assert (lanes_mod.level_of(entry), lanes_mod.cadence_of(entry)) == ("smoke", "nightly")
+        assert entry["enabled"] is True
+        assert (lanes_mod.level_of(entry), lanes_mod.cadence_of(entry)) == ("reference", "nightly")
         assert output_kinds.kind_of(entry) == "image"
+        # Held to a golden: nothing a smoke check alone would read.
+        assert entry.get("expect") is None
         # The cadence finds the lane. A `lanes` list would tie the entry to one lane id.
         assert entry.get("lanes") is None
         assert lanes_mod.lanes_for_workflow(entry, LANES) == [NIGHTLY_LANE]

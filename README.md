@@ -1138,7 +1138,9 @@ exists. Both lanes have one now: `comfyci-cu130-nightly-weekly`
 nightly lane has the three workflows below, the weekly lane the six in
 [The weekly set](#the-weekly-set).
 
-The nightly lane's first three workflows, all at smoke level:
+The nightly lane's first three workflows. They started at smoke level; the two
+Hunyuan3D workflows are at reference level since 2026-12-01 (see below the
+table):
 
 | Workflow | What it runs | Files of a run | New on the volume |
 |---|---|---|---|
@@ -1151,6 +1153,21 @@ image `9286a6fc`): all three pass. Text to 3D takes 122 s and peaks at 23.0 GB
 of the card's 24 GB, so a bigger model or octree resolution can run it out of
 memory. Multiview to 3D takes 39 s at 6.3 GB, text to audio 39 s at 11.1 GB
 (30.0 s of stereo at 48 kHz).
+
+The first nightly run on the results branch (2026-12-01, ComfyUI `d9e719ea`)
+wrote every file of the three workflows byte for byte as the first look had,
+at another commit: the sha256 in `smoke.files` of the two runs are the same.
+So the two Hunyuan3D workflows went to reference level. Their pictures are
+compared with a golden like any image workflow's: the rendered mesh, and for
+text to 3D the picture it was made from. The `.glb` is not compared; a mesh
+that changes changes its rendering. They get their golden the
+[reference-level way](#a-reference-level-workflow), from a nightly run
+(`from_run=master/<sha>`, `lane=py313-torch2.14.1-cu130-nightly`). Until
+then their cells read `no_baseline`. Not from the run at `d9e719ea`: a smoke
+run stores a mesh only from its second identical run on, so that run's
+`.glb` is not on the results branch, and **Golden baselines** refuses a run
+that lacks a file. Text to audio stays at smoke level: nothing compares
+audio yet.
 
 The model sync does not wait for an endpoint. A nightly workflow's models are counted against
 the volume and downloaded to it on the merge, like those of a per-commit
