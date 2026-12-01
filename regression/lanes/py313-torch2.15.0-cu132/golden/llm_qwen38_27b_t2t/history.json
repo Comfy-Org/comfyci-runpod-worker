@@ -1,0 +1,14 @@
+{
+  "blesses": [
+    {
+      "tag": "de95f0946742",
+      "commit": "de95f0946742173d5564df0bca354b5221bdffc2",
+      "blessed_by": "marawan206",
+      "blessed_ts": 1796127126,
+      "reason": "First cu132 references for the two LLM workflows: three runs (d9e719e, 4ff9e84, de95f09) gave byte-identical text, both read (coherent, on prompt)",
+      "supersedes": null,
+      "source": "from_run",
+      "output_sha256": "0e85d97de9313b28ea7eb0b919a3d5fc8857c78f42432300dd9c3d03f7315379"
+    }
+  ]
+}

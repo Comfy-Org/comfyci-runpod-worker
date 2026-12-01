@@ -1,0 +1,14 @@
+{
+  "kind": "text",
+  "identical": true,
+  "similarity": 1.0,
+  "files_compared": 1,
+  "file_count_ref": 1,
+  "file_count_cand": 1,
+  "chars_ref": 1317,
+  "chars_cand": 1317,
+  "lines_ref": 1,
+  "lines_cand": 1,
+  "inherited_from": null,
+  "measured": false
+}
