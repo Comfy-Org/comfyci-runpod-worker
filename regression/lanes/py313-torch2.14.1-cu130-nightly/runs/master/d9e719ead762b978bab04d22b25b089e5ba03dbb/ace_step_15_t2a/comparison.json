@@ -1,0 +1,33 @@
+{
+  "verdict": "pass",
+  "detail": null,
+  "vs_golden": null,
+  "vs_previous": null,
+  "thresholds_used": null,
+  "golden_tag": null,
+  "previous_commit": null,
+  "previous_verdict": null,
+  "previous_golden_tag": null,
+  "figures": false,
+  "output_kind": "audio",
+  "level": "smoke",
+  "smoke": {
+    "files": [
+      {
+        "name": "ace_step_15_t2a_00001.flac",
+        "type": "audio",
+        "bytes": 2410185,
+        "sha256": "f9e18eaf1acccd077b3358debbdb574cc393c647b62ff19c3d766d6a771e5d77",
+        "published": false,
+        "sample_rate": 48000,
+        "channels": 2,
+        "bits": 16,
+        "seconds": 30.0,
+        "bytes_per_second": 79943,
+        "pcm_md5": "efe3a39c59314f2c7818cf6d32607356"
+      }
+    ],
+    "problems": [],
+    "notes": []
+  }
+}

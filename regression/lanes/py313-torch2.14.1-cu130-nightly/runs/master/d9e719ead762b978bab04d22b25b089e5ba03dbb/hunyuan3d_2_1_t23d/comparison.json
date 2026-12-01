@@ -1,0 +1,53 @@
+{
+  "verdict": "pass",
+  "detail": null,
+  "vs_golden": null,
+  "vs_previous": null,
+  "thresholds_used": null,
+  "golden_tag": null,
+  "previous_commit": null,
+  "previous_verdict": null,
+  "previous_golden_tag": null,
+  "figures": false,
+  "level": "smoke",
+  "smoke": {
+    "files": [
+      {
+        "name": "hunyuan3d_2_1_t23d_00001_.png",
+        "type": "image",
+        "bytes": 79627,
+        "sha256": "da39c873336e79a3e1acd94c01700db285c57882a8ca33d700efd5e232109018",
+        "width": 1024,
+        "height": 1024,
+        "std": 59.48,
+        "flat_share": 0.8579
+      },
+      {
+        "name": "hunyuan3d_2_1_t23d_00002_.png",
+        "type": "image",
+        "bytes": 933401,
+        "sha256": "b462b4c5f66a12d12b68c6407a386db5d7c13e9135181b972186c3c47ead5522",
+        "width": 1024,
+        "height": 1024,
+        "std": 49.65,
+        "flat_share": 0.0894
+      },
+      {
+        "name": "hunyuan3d_2_1_t23d_mesh_00001_.glb",
+        "type": "mesh",
+        "bytes": 2608128,
+        "sha256": "08d0b5fcbbb5cf071f42d13cfb68f5b0d21b4f5b9d5a22dd8d708b4fff682dfe",
+        "published": false,
+        "vertices": 51863,
+        "faces": 165118,
+        "extent": [
+          1.9547,
+          1.5708,
+          1.9544
+        ]
+      }
+    ],
+    "problems": [],
+    "notes": []
+  }
+}

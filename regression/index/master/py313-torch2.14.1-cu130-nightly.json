@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "branch": "master",
+  "lane": "py313-torch2.14.1-cu130-nightly",
+  "layout": 2,
+  "generated_ts": 1796089053,
+  "count": 1,
+  "shards": [
+    "2026-11"
+  ],
+  "latest": {
+    "commit": "d9e719ead762b978bab04d22b25b089e5ba03dbb",
+    "run_ts": 1796089053,
+    "overall": "pass"
+  },
+  "first_bad": {},
+  "entries": [
+    {
+      "c": "d9e719ead762b978bab04d22b25b089e5ba03dbb",
+      "t": 1796089053,
+      "o": "pass",
+      "infra": false,
+      "run": 46554453696,
+      "run_repo": "Comfy-Org/comfyci-runpod-worker",
+      "cv": "0.46.0",
+      "lane": "py313-torch2.14.1-cu130-nightly",
+      "layout": 2,
+      "m": {
+        "s": "Add wavelet method to Transfer Color (#18073)",
+        "a": "kijai",
+        "pr": 18073,
+        "ct": 1796077988,
+        "pt": "Add wavelet method to Transfer Color",
+        "pa": "kijai",
+        "av": "https://avatars.githubusercontent.com/u/40791699?v=4"
+      },
+      "prev": null,
+      "range": null,
+      "w": {
+        "ace_step_15_t2a": {
+          "v": "pass",
+          "d": null,
+          "sha": "f9e18eaf1acccd077b3358debbdb574cc393c647b62ff19c3d766d6a771e5d77",
+          "mse": null,
+          "psnr": null,
+          "pct": null,
+          "pv": null,
+          "exec": 36.9,
+          "vram": 11083.6,
+          "g": null,
+          "th": null,
+          "k": "audio",
+          "l": "smoke"
+        },
+        "hunyuan3d_2_1_t23d": {
+          "v": "pass",
+          "d": null,
+          "sha": "da39c873336e79a3e1acd94c01700db285c57882a8ca33d700efd5e232109018",
+          "mse": null,
+          "psnr": null,
+          "pct": null,
+          "pv": null,
+          "exec": 103.4,
+          "vram": 22725.6,
+          "g": null,
+          "th": "hunyuan3d_2_1_t23d_00001_.webp",
+          "l": "smoke"
+        },
+        "hunyuan3d_2_mv_turbo_mv23d": {
+          "v": "pass",
+          "d": null,
+          "sha": "a3c985d03c91ecd1493d4947905be35121a9da5be5692fe33a65373b849c2f01",
+          "mse": null,
+          "psnr": null,
+          "pct": null,
+          "pv": null,
+          "exec": 28.75,
+          "vram": 6323.6,
+          "g": null,
+          "th": "hunyuan3d_2_mv_turbo_mv23d_00001_.webp",
+          "l": "smoke"
+        }
+      },
+      "s": null
+    }
+  ]
+}
