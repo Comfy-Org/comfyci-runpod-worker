@@ -1,0 +1,10 @@
+{
+  "tag": "4648fda4ce59",
+  "commit": "4648fda4ce598eda4f827acbf4febcc8519aa0ac",
+  "blessed_by": "marawan206",
+  "blessed_ts": 1796177288,
+  "reason": "First references for the two Hunyuan3D workflows: three runs at three commits (f781e421, d9e719ea, 4648fda4) wrote every file byte for byte the same",
+  "supersedes": null,
+  "source": "from_run",
+  "output_sha256": "da39c873336e79a3e1acd94c01700db285c57882a8ca33d700efd5e232109018"
+}

@@ -3,7 +3,7 @@
   "branch": "master",
   "lane": "py313-torch2.14.1-cu130-nightly",
   "layout": 2,
-  "generated_ts": 1796175523,
+  "generated_ts": 1796177288,
   "count": 2,
   "shards": [
     "2026-11",

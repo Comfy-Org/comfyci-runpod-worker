@@ -1,0 +1,19 @@
+{
+  "schema_version": 2,
+  "tag": "4648fda4ce59",
+  "commit": "4648fda4ce598eda4f827acbf4febcc8519aa0ac",
+  "source": "from_run",
+  "lane": "py313-torch2.14.1-cu130-nightly",
+  "gpu_name": "cuda:0 NVIDIA GeForce RTX 4090 : cudaMallocAsync",
+  "torch_version": "2.14.1+cu130",
+  "python_version": "3.13.16 (main, Oct 14 2026, 01:04:01) [Clang 23.1.3 ]",
+  "cuda": "13.0",
+  "driver_version": null,
+  "image_sha": "9286a6fc28765cca198465b79851e6a36aac86c8",
+  "output_sha256": "da39c873336e79a3e1acd94c01700db285c57882a8ca33d700efd5e232109018",
+  "custom_nodes": null,
+  "reason": "First references for the two Hunyuan3D workflows: three runs at three commits (f781e421, d9e719ea, 4648fda4) wrote every file byte for byte the same",
+  "previous_tag": null,
+  "generated_by": "marawan206",
+  "generated_ts": 1796177287
+}

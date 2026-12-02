@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_ts": 1796175523,
+  "generated_ts": 1796177288,
   "primary": "py313-torch2.14.1-cu130",
   "lanes": {
     "py312-torch2.11.0-cu128": {
@@ -267,7 +267,16 @@
           ]
         }
       },
-      "goldens": {}
+      "goldens": {
+        "hunyuan3d_2_1_t23d": {
+          "tag": "4648fda4ce59",
+          "sha": "da39c873336e79a3e1acd94c01700db285c57882a8ca33d700efd5e232109018"
+        },
+        "hunyuan3d_2_mv_turbo_mv23d": {
+          "tag": "4648fda4ce59",
+          "sha": "a3c985d03c91ecd1493d4947905be35121a9da5be5692fe33a65373b849c2f01"
+        }
+      }
     },
     "py313-torch2.14.1-cu130-weekly": {
       "label": "weekly \u00b7 py3.13 / torch 2.14.1 / cu130 / RTX 4090",
