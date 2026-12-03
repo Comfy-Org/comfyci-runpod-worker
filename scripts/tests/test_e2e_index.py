@@ -580,6 +580,22 @@ def test_a_rate_limit_stops_the_reads_and_publishes_what_was_read(tmp_path, remo
     assert remote_runs(remote) == [NEWEST]
 
 
+def test_an_empty_suite_prefix_reads_the_branch_root(tmp_path, remote, monkeypatch):
+    assert ei.suite_path("results", "index.json") == "results/index.json"
+    assert ei.suite_path("", "runs/1.json") == ei.suite_path("/", "runs/1.json") == "runs/1.json"
+    monkeypatch.setenv(ei.TOKEN_ENV, "suite-token")
+    fake = FakeApi(monkeypatch)
+    fake.on("/branches/results", Resp(200, {"commit": {"sha": SHA1}}))
+    for p in sorted((FIX / "results").rglob("*.json")):
+        fake.on(f"/contents/{p.relative_to(FIX / 'results').as_posix()}", Resp(200, p.read_bytes()))
+    assert ei.run(args(suite_prefix=""), store=_store(tmp_path, remote, "a")) == 0
+    assert remote_runs(remote) == [OLDEST, MIDDLE, NEWEST]
+    assert f"{API}/contents/index.json" in [u for u, _, _ in fake.calls]
+    # A local copy laid out the same way.
+    assert ei.run(args(suite_prefix="", source_dir=str(FIX / "results"), skip_publish=True),
+                  store=_store(tmp_path, remote, "b")) == 0
+
+
 # -- wiring -------------------------------------------------------------------------------------
 def test_parse_args_reads_the_dispatch_inputs_from_env(monkeypatch):
     a = ei.parse_args([])

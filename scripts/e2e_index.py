@@ -79,6 +79,11 @@ def run_path(run_id: str) -> str:
     return f"{E2E_DIR}/runs/{run_id}.json"
 
 
+def suite_path(prefix: str, name: str) -> str:
+    """<prefix>/<name> on the suite's branch; an empty prefix is the branch root."""
+    return f"{prefix.strip('/')}/{name}" if prefix.strip("/") else name
+
+
 # -- allowlist: forms ---------------------------------------------------------
 # [0-9] rather than \d: \d also matches the digits of other scripts.
 RUN_ID_RE = re.compile(r"[1-9][0-9]{0,19}")
@@ -447,13 +452,14 @@ class ApiSource:
         """(OK, bytes), (MISSING, None) or (FAILED, None) for <prefix>/<name>."""
         if self.stopped:
             return FAILED, None
-        status, body = self._get(f"{GITHUB_API}/repos/{self.repo}/contents/{self.prefix}/{name}",
+        path = suite_path(self.prefix, name)
+        status, body = self._get(f"{GITHUB_API}/repos/{self.repo}/contents/{path}",
                                  params={"ref": self.sha}, raw=True)
         if status == 200:
             return OK, body
         if status == 404:
             return MISSING, None
-        print(f"::warning::e2e-index: could not read {self.prefix}/{name} "
+        print(f"::warning::e2e-index: could not read {path} "
               f"({f'HTTP {status}' if status else 'network error'})")
         return FAILED, None
 
@@ -474,7 +480,7 @@ class DirSource:
         return OK if self.root.is_dir() else NO_BRANCH
 
     def read(self, name: str):
-        p = self.root / self.prefix / name
+        p = self.root / suite_path(self.prefix, name)
         return (OK, p.read_bytes()) if p.is_file() else (MISSING, None)
 
 
@@ -561,8 +567,8 @@ def collect(source, store, limit: int | None) -> Snapshot:
     state, index = read_doc(source, "index.json", INDEX)
     if index is None:
         if state == MISSING:
-            print(f"e2e-index: {source.prefix}/index.json is not on {source.label} yet; "
-                  "no runs to mirror")
+            print(f"e2e-index: {suite_path(source.prefix, 'index.json')} is not on "
+                  f"{source.label} yet; no runs to mirror")
         return snap
     entries = index_entries(index, snap)
     snap.listed = len(entries)
@@ -640,7 +646,8 @@ def parse_args(argv=None) -> argparse.Namespace:
     ap.add_argument("--source-dir",
                     help="read a local copy of the suite's results branch instead of the API")
     ap.add_argument("--suite-prefix", default=SUITE_PREFIX,
-                    help="directory of the suite's files on its results branch")
+                    help="directory of the suite's files on its results branch "
+                         "(empty: the branch root)")
     storage.add_storage_args(ap)
     ap.set_defaults(prefix=E2E_DIR)
     return ap.parse_args(argv)
