@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "run_id": "19900000001",
+  "run_attempt": 2,
+  "run_url": "https://github.com/Comfy-Org/regression-test-suite/actions/runs/19900000001/attempts/2",
+  "trigger": "dispatch",
+  "selection": "custom",
+  "release": null,
+  "target_env": "staging",
+  "suite_sha": "4f2c9d1e8b7a6c5d4e3f2a1b0c9d8e7f6a5b4c3d",
+  "deployed_sha": null,
+  "started_at": "2026-12-01T09:15:00Z",
+  "finished_at": "2026-12-01T09:16:40Z",
+  "status": "blocked",
+  "totals": {
+    "total": 2,
+    "passed": 0,
+    "failed": 0,
+    "flaky": 0,
+    "skipped": 0,
+    "blocked": 2
+  },
+  "areas": {
+    "billing": {
+      "total": 2,
+      "passed": 0,
+      "failed": 0,
+      "flaky": 0,
+      "skipped": 0,
+      "blocked": 2,
+      "duration_ms": 100000,
+      "required": 5,
+      "automated": 3,
+      "coverage_pct": 60.0
+    }
+  },
+  "tests": [
+    {
+      "area": "billing",
+      "user_type": "subscription",
+      "use_case": "upgrade-tier",
+      "file": "areas/billing/subscription/upgrade-tier.spec.ts",
+      "title": "upgrading the tier charges the difference",
+      "case_ids": [
+        "BILL-SUB-001"
+      ],
+      "tags": [],
+      "status": "blocked",
+      "duration_ms": 52000,
+      "retries": 0,
+      "failure_category": "env-missing"
+    },
+    {
+      "area": "billing",
+      "user_type": "subscription",
+      "use_case": "downgrade-tier",
+      "file": "areas/billing/subscription/downgrade-tier.spec.ts",
+      "title": "downgrading takes effect at renewal",
+      "case_ids": [
+        "BILL-SUB-002",
+        "BILL-SUB-003"
+      ],
+      "tags": [
+        "@slow"
+      ],
+      "status": "blocked",
+      "duration_ms": 48000,
+      "retries": 0,
+      "failure_category": "infra"
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "updated_at": "2026-12-03T12:08:02Z",
+  "runs": [
+    {
+      "schema": 1,
+      "run_id": "19900000003",
+      "run_attempt": 1,
+      "run_url": "https://github.com/Comfy-Org/regression-test-suite/actions/runs/19900000003",
+      "trigger": "schedule",
+      "selection": "smoke",
+      "release": null,
+      "target_env": "staging",
+      "suite_sha": "4f2c9d1e8b7a6c5d4e3f2a1b0c9d8e7f6a5b4c3d",
+      "deployed_sha": "9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b",
+      "started_at": "2026-12-03T12:00:04Z",
+      "finished_at": "2026-12-03T12:07:31Z",
+      "status": "failed",
+      "totals": {
+        "total": 4,
+        "passed": 2,
+        "failed": 1,
+        "flaky": 0,
+        "skipped": 0,
+        "blocked": 1,
+        "workspace_id": "ws_7f3a"
+      },
+      "areas": {
+        "billing": {
+          "total": 3,
+          "passed": 1,
+          "failed": 1,
+          "flaky": 0,
+          "skipped": 0,
+          "blocked": 1,
+          "duration_ms": 312000,
+          "required": 5,
+          "automated": 3,
+          "coverage_pct": 60.0,
+          "stdout": "Logged in as qa.bot@example.com"
+        },
+        "auth": {
+          "total": 1,
+          "passed": 1,
+          "failed": 0,
+          "flaky": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "duration_ms": 41000,
+          "required": 4,
+          "automated": 1,
+          "coverage_pct": 25.0
+        }
+      },
+      "error_log": "Error: expected 10 credits, got 0 at checkout.spec.ts:41"
+    },
+    {
+      "schema": 1,
+      "run_id": "19900000002",
+      "run_attempt": 1,
+      "run_url": "https://github.com/Comfy-Org/regression-test-suite/actions/runs/19900000002",
+      "trigger": "release",
+      "selection": "full",
+      "release": {
+        "product": "cloud",
+        "version": "1.52.0"
+      },
+      "target_env": "staging",
+      "suite_sha": "4f2c9d1e8b7a6c5d4e3f2a1b0c9d8e7f6a5b4c3d",
+      "deployed_sha": "9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b",
+      "started_at": "2026-12-02T18:30:00Z",
+      "finished_at": "2026-12-02T18:52:12Z",
+      "status": "passed",
+      "totals": {
+        "total": 3,
+        "passed": 2,
+        "failed": 0,
+        "flaky": 1,
+        "skipped": 0,
+        "blocked": 0
+      },
+      "areas": {
+        "billing": {
+          "total": 2,
+          "passed": 1,
+          "failed": 0,
+          "flaky": 1,
+          "skipped": 0,
+          "blocked": 0,
+          "duration_ms": 201000,
+          "required": 5,
+          "automated": 3,
+          "coverage_pct": 60.0
+        },
+        "auth": {
+          "total": 1,
+          "passed": 1,
+          "failed": 0,
+          "flaky": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "duration_ms": 39000,
+          "required": 4,
+          "automated": 1,
+          "coverage_pct": 25.0
+        }
+      }
+    },
+    {
+      "schema": 1,
+      "run_id": "19900000001",
+      "run_attempt": 2,
+      "run_url": "https://github.com/Comfy-Org/regression-test-suite/actions/runs/19900000001/attempts/2",
+      "trigger": "dispatch",
+      "selection": "custom",
+      "release": null,
+      "target_env": "staging",
+      "suite_sha": "4f2c9d1e8b7a6c5d4e3f2a1b0c9d8e7f6a5b4c3d",
+      "deployed_sha": null,
+      "started_at": "2026-12-01T09:15:00Z",
+      "finished_at": "2026-12-01T09:16:40Z",
+      "status": "blocked",
+      "totals": {
+        "total": 2,
+        "passed": 0,
+        "failed": 0,
+        "flaky": 0,
+        "skipped": 0,
+        "blocked": 2
+      },
+      "areas": {
+        "billing": {
+          "total": 2,
+          "passed": 0,
+          "failed": 0,
+          "flaky": 0,
+          "skipped": 0,
+          "blocked": 2,
+          "duration_ms": 100000,
+          "required": 5,
+          "automated": 3,
+          "coverage_pct": 60.0
+        }
+      }
+    }
+  ]
+}

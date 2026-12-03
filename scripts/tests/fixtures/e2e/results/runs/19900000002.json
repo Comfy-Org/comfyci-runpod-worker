@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "run_id": "19900000002",
+  "run_attempt": 1,
+  "run_url": "https://github.com/Comfy-Org/regression-test-suite/actions/runs/19900000002",
+  "trigger": "release",
+  "selection": "full",
+  "release": {
+    "product": "cloud",
+    "version": "1.52.0"
+  },
+  "target_env": "staging",
+  "suite_sha": "4f2c9d1e8b7a6c5d4e3f2a1b0c9d8e7f6a5b4c3d",
+  "deployed_sha": "9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b",
+  "started_at": "2026-12-02T18:30:00Z",
+  "finished_at": "2026-12-02T18:52:12Z",
+  "status": "passed",
+  "totals": {
+    "total": 3,
+    "passed": 2,
+    "failed": 0,
+    "flaky": 1,
+    "skipped": 0,
+    "blocked": 0
+  },
+  "areas": {
+    "billing": {
+      "total": 2,
+      "passed": 1,
+      "failed": 0,
+      "flaky": 1,
+      "skipped": 0,
+      "blocked": 0,
+      "duration_ms": 201000,
+      "required": 5,
+      "automated": 3,
+      "coverage_pct": 60.0
+    },
+    "auth": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "flaky": 0,
+      "skipped": 0,
+      "blocked": 0,
+      "duration_ms": 39000,
+      "required": 4,
+      "automated": 1,
+      "coverage_pct": 25.0
+    }
+  },
+  "tests": [
+    {
+      "area": "billing",
+      "user_type": "personal-topup",
+      "use_case": "topup-saved-card",
+      "file": "areas/billing/personal-topup/topup-saved-card.spec.ts",
+      "title": "top-up with a saved card adds the credits",
+      "case_ids": [
+        "BILL-TOPUP-001"
+      ],
+      "tags": [
+        "@smoke"
+      ],
+      "status": "passed",
+      "duration_ms": 97000,
+      "retries": 0,
+      "failure_category": null
+    },
+    {
+      "area": "billing",
+      "user_type": "personal-topup",
+      "use_case": "topup-3ds",
+      "file": "areas/billing/personal-topup/topup-3ds.spec.ts",
+      "title": "a 3DS top-up completes the challenge",
+      "case_ids": [
+        "BILL-TOPUP-002"
+      ],
+      "tags": [
+        "@smoke"
+      ],
+      "status": "flaky",
+      "duration_ms": 104000,
+      "retries": 1,
+      "failure_category": null
+    },
+    {
+      "area": "auth",
+      "user_type": "verified-user",
+      "use_case": "login",
+      "file": "areas/auth/verified-user/login.spec.ts",
+      "title": "login with a verified account shows the dashboard",
+      "case_ids": [
+        "AUTH-LOGIN-001"
+      ],
+      "tags": [
+        "@smoke"
+      ],
+      "status": "passed",
+      "duration_ms": 39000,
+      "retries": 0,
+      "failure_category": null
+    }
+  ]
+}

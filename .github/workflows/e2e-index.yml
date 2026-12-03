@@ -1,0 +1,56 @@
+# Mirrors the results of Comfy-Org/regression-test-suite (real end-to-end
+# Playwright regression tests by product area) as compact JSON under e2e/ on
+# this repo's public `results` branch, read by ci.comfy.org. The suite repo
+# is internal: the reads use E2E_SUITE_GH_TOKEN (read-only Contents on it),
+# the push uses this repo's own token, and every file is validated against
+# the allowlist again before it is written. Every half hour, offset from the
+# other crons; dispatch with publish: false for a dry run that prints what
+# would change, backfill: true to lift the per-tick cap of 50 run files.
+# See README "E2E regression index".
+name: E2E index
+on:
+  schedule:
+    - cron: '22,52 * * * *'
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: push the mirrored files (false = dry run, print what would change)
+        type: boolean
+        default: true
+      backfill:
+        description: mirror every run the suite's index lists, not only the newest 50 missing
+        type: boolean
+        default: false
+
+concurrency:
+  group: e2e-index
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # The only job, and it commits to the results branch.
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r scripts/requirements.txt
+      - name: Mirror the e2e results
+        # Inputs reach the script through the environment, never through
+        # expression interpolation into the shell. A scheduled run has no
+        # inputs: an empty E2E_PUBLISH publishes.
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          E2E_SUITE_GH_TOKEN: ${{ secrets.E2E_SUITE_GH_TOKEN }}
+          E2E_PUBLISH: ${{ inputs.publish }}
+          E2E_BACKFILL: ${{ inputs.backfill }}
+        run: |
+          python scripts/e2e_index.py \
+            --results-workdir "$RUNNER_TEMP/results-checkout"

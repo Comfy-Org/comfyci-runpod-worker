@@ -6,13 +6,14 @@
 # Dockerfile, so a change to it runs them too.
 # The two GPU regression workflow files are on the list because the tests hold
 # the steps they share to the same text: an edit of one alone must run them.
+# So is e2e-index.yml: a test holds its env names to the ones the script reads.
 name: Script tests
 on:
   pull_request:
-    paths: ['scripts/**', 'src/**', 'Dockerfile', 'manifest/**', 'docker/extra_model_paths.yaml', '.github/workflows/scripts-tests.yml', '.github/workflows/regression.yml', '.github/workflows/nightly-weekly.yml']
+    paths: ['scripts/**', 'src/**', 'Dockerfile', 'manifest/**', 'docker/extra_model_paths.yaml', '.github/workflows/scripts-tests.yml', '.github/workflows/regression.yml', '.github/workflows/nightly-weekly.yml', '.github/workflows/e2e-index.yml']
   push:
     branches: [main]
-    paths: ['scripts/**', 'src/**', 'Dockerfile', 'manifest/**', 'docker/extra_model_paths.yaml', '.github/workflows/scripts-tests.yml', '.github/workflows/regression.yml', '.github/workflows/nightly-weekly.yml']
+    paths: ['scripts/**', 'src/**', 'Dockerfile', 'manifest/**', 'docker/extra_model_paths.yaml', '.github/workflows/scripts-tests.yml', '.github/workflows/regression.yml', '.github/workflows/nightly-weekly.yml', '.github/workflows/e2e-index.yml']
 
 permissions:
   contents: read
