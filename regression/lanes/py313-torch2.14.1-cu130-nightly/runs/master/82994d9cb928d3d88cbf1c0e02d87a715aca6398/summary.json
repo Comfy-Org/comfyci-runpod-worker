@@ -1,0 +1,281 @@
+{
+  "schema_version": 2,
+  "branch": "master",
+  "commit": "82994d9cb928d3d88cbf1c0e02d87a715aca6398",
+  "run_ts": 1796261972,
+  "overall": "pass",
+  "has_infra_error": false,
+  "lane": "py313-torch2.14.1-cu130-nightly",
+  "attempt": 1,
+  "run_url": "https://github.com/Comfy-Org/comfyci-runpod-worker/actions/runs/47012931396",
+  "run_id": 47012931396,
+  "env": {
+    "cuda": "13.0",
+    "custom_nodes_sha256": "01270854f40fe8a184f0615ce3c843b0c7491733a9d1adfd4f1c91134fdf9fac",
+    "driver_version": "595.112.07",
+    "image": "cu130-t2141",
+    "image_sha": "9286a6fc28765cca198465b79851e6a36aac86c8",
+    "python": "3.13.16 (main, Oct 14 2026, 01:04:01) [Clang 23.1.3 ]",
+    "runtime_backends": [
+      "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend hip: {'available': False, 'disabled': False, 'unavailable_reason': 'PyTorch ROCm/HIP runtime not available', 'capabilities': []}",
+      "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend eager: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
+      "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend cuda: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_",
+      "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend ascend: {'available': False, 'disabled': False, 'unavailable_reason': \"torch-npu is not installed: No module named 'torch_npu'\", 'capabilities': []}",
+      "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend triton: {'available': True, 'disabled': True, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
+      "\u001b[32m[INFO]\u001b[0m pytorch version: 2.14.1+cu130",
+      "\u001b[32m[INFO]\u001b[0m Using pytorch attention",
+      "\u001b[32m[INFO]\u001b[0m aimdo: /project/src/control.c:283:INFO:comfy-aimdo inited for GPU: NVIDIA GeForce RTX 4090 (VRAM: 24082 MB)"
+    ],
+    "torch": "2.14.1+cu130",
+    "torch_index": "https://download.pytorch.org/whl/cu130",
+    "torch_spec": "torch==2.14.1 torchvision==0.29.1"
+  },
+  "commit_meta": {
+    "subject": "[Partner Nodes] feat: move Pruna and Runway nodes to Comfy Router (#18091)",
+    "author": "bigcat88",
+    "committed_ts": 1796224568,
+    "parents": [
+      "501d2bcd01b3fb0ac1720fdf9b9d0a943a97b316"
+    ],
+    "pr": 18091,
+    "pr_title": "[Partner Nodes] feat: move Pruna and Runway nodes to Comfy Router",
+    "pr_author": "bigcat88",
+    "pr_avatar": "https://avatars.githubusercontent.com/u/13381981?v=4",
+    "pr_labels": [],
+    "pr_merged_at": 1796224570,
+    "pr_url": "https://github.com/Comfy-Org/ComfyUI/pull/18091"
+  },
+  "tested_range": {
+    "prev": "4648fda4ce598eda4f827acbf4febcc8519aa0ac",
+    "commits_between": 4,
+    "compare_url": "https://github.com/Comfy-Org/ComfyUI/compare/4648fda4ce598eda4f827acbf4febcc8519aa0ac...82994d9cb928d3d88cbf1c0e02d87a715aca6398"
+  },
+  "workflows": {
+    "ace_step_15_t2a": {
+      "workflow_id": "ace_step_15_t2a",
+      "worker_status": "ok",
+      "verdict": "pass",
+      "detail": null,
+      "vs_golden": null,
+      "vs_previous": null,
+      "thresholds_used": null,
+      "golden_tag": null,
+      "previous_commit": null,
+      "previous_verdict": null,
+      "figures": false,
+      "output_sha256": "f9e18eaf1acccd077b3358debbdb574cc393c647b62ff19c3d766d6a771e5d77",
+      "thumbnail": null,
+      "gpu_name": "cuda:0 NVIDIA GeForce RTX 4090 : cudaMallocAsync",
+      "timings": {
+        "checkout_s": 0.01,
+        "pip_s": 0.94,
+        "prompt_exec_s": 45.87,
+        "server_start_s": 7.22
+      },
+      "vram_peak_mb": 11083.6,
+      "rss_peak_mb": 12208.9,
+      "comfy_version": "0.47.0",
+      "torch_version": "2.14.1+cu130",
+      "python_version": "3.13.16 (main, Oct 14 2026, 01:04:01) [Clang 23.1.3 ]",
+      "env": {
+        "cuda": "13.0",
+        "custom_nodes_sha256": "01270854f40fe8a184f0615ce3c843b0c7491733a9d1adfd4f1c91134fdf9fac",
+        "driver_version": "595.112.07",
+        "image": "cu130-t2141",
+        "image_sha": "9286a6fc28765cca198465b79851e6a36aac86c8",
+        "python": "3.13.16 (main, Oct 14 2026, 01:04:01) [Clang 23.1.3 ]",
+        "runtime_backends": [
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend hip: {'available': False, 'disabled': False, 'unavailable_reason': 'PyTorch ROCm/HIP runtime not available', 'capabilities': []}",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend eager: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend cuda: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend ascend: {'available': False, 'disabled': False, 'unavailable_reason': \"torch-npu is not installed: No module named 'torch_npu'\", 'capabilities': []}",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend triton: {'available': True, 'disabled': True, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
+          "\u001b[32m[INFO]\u001b[0m pytorch version: 2.14.1+cu130",
+          "\u001b[32m[INFO]\u001b[0m Using pytorch attention",
+          "\u001b[32m[INFO]\u001b[0m aimdo: /project/src/control.c:283:INFO:comfy-aimdo inited for GPU: NVIDIA GeForce RTX 4090 (VRAM: 24082 MB)"
+        ],
+        "torch": "2.14.1+cu130",
+        "torch_index": "https://download.pytorch.org/whl/cu130",
+        "torch_spec": "torch==2.14.1 torchvision==0.29.1"
+      },
+      "custom_nodes": null,
+      "output_kind": "audio",
+      "level": "smoke",
+      "smoke": {
+        "files": [
+          {
+            "name": "ace_step_15_t2a_00001.flac",
+            "type": "audio",
+            "bytes": 2410185,
+            "sha256": "f9e18eaf1acccd077b3358debbdb574cc393c647b62ff19c3d766d6a771e5d77",
+            "sample_rate": 48000,
+            "channels": 2,
+            "bits": 16,
+            "seconds": 30.0,
+            "bytes_per_second": 79943,
+            "pcm_md5": "efe3a39c59314f2c7818cf6d32607356"
+          }
+        ],
+        "problems": [],
+        "notes": []
+      },
+      "prior_verdict": "pass",
+      "prior_commit": "4648fda4ce598eda4f827acbf4febcc8519aa0ac"
+    },
+    "hunyuan3d_2_1_t23d": {
+      "workflow_id": "hunyuan3d_2_1_t23d",
+      "worker_status": "ok",
+      "verdict": "pass",
+      "detail": null,
+      "vs_golden": {
+        "frames_compared": 2,
+        "frame_count_ref": 2,
+        "frame_count_cand": 2,
+        "identical": true,
+        "mean_mse": 0.0,
+        "mean_psnr_db": null,
+        "min_psnr_db": null,
+        "max_abs_diff": 0,
+        "mean_pct_pixels_changed": 0.0,
+        "worst_frame_index": 0
+      },
+      "vs_previous": {
+        "frames_compared": 2,
+        "frame_count_ref": 2,
+        "frame_count_cand": 2,
+        "identical": true,
+        "mean_mse": 0.0,
+        "mean_psnr_db": null,
+        "min_psnr_db": null,
+        "max_abs_diff": 0,
+        "mean_pct_pixels_changed": 0.0,
+        "worst_frame_index": 0
+      },
+      "thresholds_used": {
+        "max_mean_mse": 2.0,
+        "min_mean_psnr_db": 45.0,
+        "max_pct_pixels_changed": 1.0
+      },
+      "golden_tag": "4648fda4ce59",
+      "previous_commit": "4648fda4ce598eda4f827acbf4febcc8519aa0ac",
+      "previous_verdict": "no_baseline",
+      "figures": false,
+      "output_sha256": "da39c873336e79a3e1acd94c01700db285c57882a8ca33d700efd5e232109018",
+      "thumbnail": "hunyuan3d_2_1_t23d_00001_.webp",
+      "gpu_name": "cuda:0 NVIDIA GeForce RTX 4090 : cudaMallocAsync",
+      "timings": {
+        "checkout_s": 1.21,
+        "pip_s": 11.2,
+        "prompt_exec_s": 93.2,
+        "server_start_s": 5.81
+      },
+      "vram_peak_mb": 23045.6,
+      "rss_peak_mb": 30139.2,
+      "comfy_version": "0.47.0",
+      "torch_version": "2.14.1+cu130",
+      "python_version": "3.13.16 (main, Oct 14 2026, 01:04:01) [Clang 23.1.3 ]",
+      "env": {
+        "cuda": "13.0",
+        "custom_nodes_sha256": "01270854f40fe8a184f0615ce3c843b0c7491733a9d1adfd4f1c91134fdf9fac",
+        "driver_version": "595.112.07",
+        "image": "cu130-t2141",
+        "image_sha": "9286a6fc28765cca198465b79851e6a36aac86c8",
+        "python": "3.13.16 (main, Oct 14 2026, 01:04:01) [Clang 23.1.3 ]",
+        "runtime_backends": [
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend hip: {'available': False, 'disabled': False, 'unavailable_reason': 'PyTorch ROCm/HIP runtime not available', 'capabilities': []}",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend cuda: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend triton: {'available': True, 'disabled': True, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend ascend: {'available': False, 'disabled': False, 'unavailable_reason': \"torch-npu is not installed: No module named 'torch_npu'\", 'capabilities': []}",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend eager: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
+          "\u001b[32m[INFO]\u001b[0m pytorch version: 2.14.1+cu130",
+          "\u001b[32m[INFO]\u001b[0m Using pytorch attention",
+          "\u001b[32m[INFO]\u001b[0m aimdo: /project/src/control.c:283:INFO:comfy-aimdo inited for GPU: NVIDIA GeForce RTX 4090 (VRAM: 24082 MB)"
+        ],
+        "torch": "2.14.1+cu130",
+        "torch_index": "https://download.pytorch.org/whl/cu130",
+        "torch_spec": "torch==2.14.1 torchvision==0.29.1"
+      },
+      "custom_nodes": null,
+      "prior_verdict": "pass",
+      "prior_commit": "d9e719ead762b978bab04d22b25b089e5ba03dbb"
+    },
+    "hunyuan3d_2_mv_turbo_mv23d": {
+      "workflow_id": "hunyuan3d_2_mv_turbo_mv23d",
+      "worker_status": "ok",
+      "verdict": "pass",
+      "detail": null,
+      "vs_golden": {
+        "frames_compared": 1,
+        "frame_count_ref": 1,
+        "frame_count_cand": 1,
+        "identical": true,
+        "mean_mse": 0.0,
+        "mean_psnr_db": null,
+        "min_psnr_db": null,
+        "max_abs_diff": 0,
+        "mean_pct_pixels_changed": 0.0,
+        "worst_frame_index": 0
+      },
+      "vs_previous": {
+        "frames_compared": 1,
+        "frame_count_ref": 1,
+        "frame_count_cand": 1,
+        "identical": true,
+        "mean_mse": 0.0,
+        "mean_psnr_db": null,
+        "min_psnr_db": null,
+        "max_abs_diff": 0,
+        "mean_pct_pixels_changed": 0.0,
+        "worst_frame_index": 0
+      },
+      "thresholds_used": {
+        "max_mean_mse": 2.0,
+        "min_mean_psnr_db": 45.0,
+        "max_pct_pixels_changed": 1.0
+      },
+      "golden_tag": "4648fda4ce59",
+      "previous_commit": "4648fda4ce598eda4f827acbf4febcc8519aa0ac",
+      "previous_verdict": "no_baseline",
+      "figures": false,
+      "output_sha256": "a3c985d03c91ecd1493d4947905be35121a9da5be5692fe33a65373b849c2f01",
+      "thumbnail": "hunyuan3d_2_mv_turbo_mv23d_00001_.webp",
+      "gpu_name": "cuda:0 NVIDIA GeForce RTX 4090 : cudaMallocAsync",
+      "timings": {
+        "checkout_s": 1.72,
+        "pip_s": 23.24,
+        "prompt_exec_s": 35.14,
+        "server_start_s": 10.84
+      },
+      "vram_peak_mb": 6323.6,
+      "rss_peak_mb": 8063.5,
+      "comfy_version": "0.47.0",
+      "torch_version": "2.14.1+cu130",
+      "python_version": "3.13.16 (main, Oct 14 2026, 01:04:01) [Clang 23.1.3 ]",
+      "env": {
+        "cuda": "13.0",
+        "custom_nodes_sha256": "01270854f40fe8a184f0615ce3c843b0c7491733a9d1adfd4f1c91134fdf9fac",
+        "driver_version": "595.112.07",
+        "image": "cu130-t2141",
+        "image_sha": "9286a6fc28765cca198465b79851e6a36aac86c8",
+        "python": "3.13.16 (main, Oct 14 2026, 01:04:01) [Clang 23.1.3 ]",
+        "runtime_backends": [
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend eager: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend ascend: {'available': False, 'disabled': False, 'unavailable_reason': \"torch-npu is not installed: No module named 'torch_npu'\", 'capabilities': []}",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend cuda: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend hip: {'available': False, 'disabled': False, 'unavailable_reason': 'PyTorch ROCm/HIP runtime not available', 'capabilities': []}",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend triton: {'available': True, 'disabled': True, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
+          "\u001b[32m[INFO]\u001b[0m pytorch version: 2.14.1+cu130",
+          "\u001b[32m[INFO]\u001b[0m Using pytorch attention",
+          "\u001b[32m[INFO]\u001b[0m aimdo: /project/src/control.c:283:INFO:comfy-aimdo inited for GPU: NVIDIA GeForce RTX 4090 (VRAM: 24082 MB)"
+        ],
+        "torch": "2.14.1+cu130",
+        "torch_index": "https://download.pytorch.org/whl/cu130",
+        "torch_spec": "torch==2.14.1 torchvision==0.29.1"
+      },
+      "custom_nodes": null,
+      "prior_verdict": "pass",
+      "prior_commit": "d9e719ead762b978bab04d22b25b089e5ba03dbb"
+    }
+  },
+  "published_new_bytes": 0
+}
