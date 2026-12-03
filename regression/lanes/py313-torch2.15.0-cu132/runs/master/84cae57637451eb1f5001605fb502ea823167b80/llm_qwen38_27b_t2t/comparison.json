@@ -1,0 +1,53 @@
+{
+  "verdict": "fail",
+  "detail": "new_drift",
+  "vs_golden": {
+    "kind": "text",
+    "files_compared": 1,
+    "file_count_ref": 1,
+    "file_count_cand": 1,
+    "identical": false,
+    "similarity": 0.819149,
+    "similarity_basis": "words",
+    "chars_ref": 1317,
+    "chars_cand": 1292,
+    "lines_ref": 1,
+    "lines_cand": 1,
+    "first_diff": {
+      "file": "llm_qwen38_27b_t2t_00001.txt",
+      "line": 1,
+      "col": 181,
+      "offset": 180,
+      "ref": "\u2026up, angled slightly downward with head tilted 15 degrees to viewer\u2019s left. Subject wears a textured, matte-finish burnt-\u2026",
+      "cand": "\u2026up, angled slightly downward with head tilted 15 degrees to the viewer\u2019s left. Subject wears a textured, matte-finish bu\u2026"
+    }
+  },
+  "vs_previous": {
+    "kind": "text",
+    "files_compared": 1,
+    "file_count_ref": 1,
+    "file_count_cand": 1,
+    "identical": false,
+    "similarity": 0.819149,
+    "similarity_basis": "words",
+    "chars_ref": 1317,
+    "chars_cand": 1292,
+    "lines_ref": 1,
+    "lines_cand": 1,
+    "first_diff": {
+      "file": "llm_qwen38_27b_t2t_00001.txt",
+      "line": 1,
+      "col": 181,
+      "offset": 180,
+      "ref": "\u2026up, angled slightly downward with head tilted 15 degrees to viewer\u2019s left. Subject wears a textured, matte-finish burnt-\u2026",
+      "cand": "\u2026up, angled slightly downward with head tilted 15 degrees to the viewer\u2019s left. Subject wears a textured, matte-finish bu\u2026"
+    }
+  },
+  "thresholds_used": null,
+  "golden_tag": "de95f0946742",
+  "previous_commit": "82994d9cb928d3d88cbf1c0e02d87a715aca6398",
+  "previous_verdict": "pass",
+  "previous_golden_tag": "de95f0946742",
+  "figures": false,
+  "output_kind": "text"
+}
