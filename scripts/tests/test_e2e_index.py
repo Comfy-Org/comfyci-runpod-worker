@@ -660,10 +660,11 @@ def test_a_test_that_covers_a_pending_ship_case_is_hidden():
     before = copy.deepcopy(summary)
     assert ei.hide_unreleased_tests(summary, {PENDING}) == 1
     assert summary["tests"][0] == {**before["tests"][0], "title": "Unreleased case",
-                                   "use_case": None}
+                                   "use_case": None, "file": "areas/billing/unreleased.spec.ts"}
     assert summary["tests"][1] == before["tests"][1]
     assert {k: v for k, v in summary.items() if k != "tests"} == \
         {k: v for k, v in before.items() if k != "tests"}
+    assert ei.validate(ei.SUMMARY, summary, "hidden") == summary     # still inside the allowlist
 
 
 def test_a_mirrored_run_hides_its_unreleased_tests_and_the_log_names_none(tmp_path, remote,
@@ -676,7 +677,9 @@ def test_a_mirrored_run_hides_its_unreleased_tests_and_the_log_names_none(tmp_pa
     assert "upgrading the tier" not in out and "Removing the last card" not in out
     test = remote_json(remote, f"e2e/runs/{OLDEST}.json")["tests"][0]
     assert test["title"] == "Unreleased case" and test["use_case"] is None
+    assert test["file"] == "areas/billing/unreleased.spec.ts"
     assert test["case_ids"] == ["BILL-SUB-001", PENDING]
+    assert "upgrade-tier" not in remote_text(remote, f"e2e/runs/{OLDEST}.json")
     case = remote_json(remote, "e2e/coverage.json")["areas"]["billing"]["cases"][5]
     assert (case["id"], case["title"], case["use_case"]) == (PENDING, "Unreleased case",
                                                              "unreleased")
@@ -686,17 +689,51 @@ def test_a_mirrored_run_hides_its_unreleased_tests_and_the_log_names_none(tmp_pa
         "top-up with a saved card adds the credits"
 
 
-def test_nothing_is_hidden_when_the_coverage_is_missing(tmp_path, remote, capsys):
+def _break_coverage(src, how):
+    if how == "missing":
+        (src / "results" / "coverage.json").unlink()
+    else:
+        edit(src, "coverage.json", lambda d: d.update(schema=2))
+
+
+@pytest.mark.parametrize("how", ["missing", "rejected"])
+def test_no_run_file_is_mirrored_on_a_tick_without_coverage(tmp_path, remote, capsys, how):
     src = source_copy(tmp_path)
     edit(src, f"runs/{OLDEST}.json", covers_pending)
-    (src / "results" / "coverage.json").unlink()
-    assert ei.pending_ship_ids(None) == set()
-    assert ei.run(args(), store=_store(tmp_path, remote, "a"), source=ei.DirSource(src)) == 0
-    assert "hid unreleased" not in capsys.readouterr().out
-    test = remote_json(remote, f"e2e/runs/{OLDEST}.json")["tests"][0]
-    assert test["title"] == "upgrading the tier charges the difference"
-    assert test["use_case"] == "upgrade-tier"
-    assert remote_text(remote, "e2e/coverage.json") is None
+    _break_coverage(src, how)
+    source = CountingSource(src)
+    assert ei.run(args(), store=_store(tmp_path, remote, "a"), source=source) == 0
+    assert not [n for n in source.read_names if n.startswith("runs/")]
+    out = capsys.readouterr().out
+    assert "no valid coverage.json this tick, so no run file is mirrored; 3 wait" in out
+    assert "0 run files read (0 rejected, 0 failed), 3 wait for later ticks" in out
+    assert remote_runs(remote) == [] and remote_text(remote, "e2e/coverage.json") is None
+    assert remote_json(remote, "e2e/index.json")["runs"] == []    # lists only mirrored runs
+
+    # With the coverage back, the runs go out, hidden.
+    shutil.copy(FIX / "results" / "coverage.json", src / "results" / "coverage.json")
+    ei.run(args(), store=_store(tmp_path, remote, "b"), source=ei.DirSource(src))
+    assert remote_runs(remote) == [OLDEST, MIDDLE, NEWEST]
+    assert remote_json(remote, f"e2e/runs/{OLDEST}.json")["tests"][0]["title"] == "Unreleased case"
+
+
+def test_a_changed_run_waits_too_and_keeps_what_the_mirror_has(tmp_path, remote, capsys):
+    src = source_copy(tmp_path)
+    ei.run(args(), store=_store(tmp_path, remote, "a"), source=ei.DirSource(src))
+    stored = remote_json(remote, "e2e/index.json")["runs"][1]
+
+    def rerun(doc):
+        doc["run_attempt"], doc["run_url"] = 2, run_url(MIDDLE, 2)
+    edit(src, f"runs/{MIDDLE}.json", rerun)
+    edit(src, "index.json", lambda d: rerun(d["runs"][1]))
+    _break_coverage(src, "rejected")
+    capsys.readouterr()
+    source = CountingSource(src)
+    ei.run(args(), store=_store(tmp_path, remote, "b"), source=source)
+    assert source.read_names == ["coverage.json", "index.json"]
+    assert "1 wait for later ticks" in capsys.readouterr().out
+    assert remote_json(remote, "e2e/index.json")["runs"][1] == stored
+    assert remote_json(remote, f"e2e/runs/{MIDDLE}.json")["run_attempt"] == 1
 
 
 def test_hiding_unreleased_cases_is_idempotent(tmp_path, remote, capsys):

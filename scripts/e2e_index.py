@@ -25,8 +25,9 @@ paths, never a value from the suite: the logs of this repo are public.
 
 Then unreleased features are hidden (hide_unreleased): a pending-ship case in
 the coverage, and every test in a run file that covers one, loses its title
-and its use case. The pending-ship ids come from the coverage mirrored in the
-same tick; without one, nothing is hidden.
+and its use case, and such a test's file becomes areas/<area>/unreleased.spec.ts.
+The pending-ship ids come from the coverage mirrored in the same tick. A tick
+without a valid coverage mirrors no new or changed run file: they wait.
 
 A tick reads the branch head, the index and the coverage, then the run files
 the mirror lacks or whose index entry changed (a re-run), newest first, at
@@ -568,7 +569,8 @@ def index_entries(index: dict, snap: Snapshot) -> list[dict]:
 def collect(source, store, limit: int | None) -> Snapshot:
     """Read the coverage, the index and the run files the mirror needs: the
     runs it lacks or whose index entry changed, newest first, at most
-    `limit` (None: all). A run whose file cannot be read or is rejected
+    `limit` (None: all), and none when the coverage could not be read or was
+    rejected. A run whose file cannot be read or is rejected
     keeps what the mirror had (a new run stays out of the index) and is
     tried again next tick."""
     snap = Snapshot()
@@ -583,6 +585,13 @@ def collect(source, store, limit: int | None) -> Snapshot:
     snap.listed = len(entries)
     known = stored_entries(store)
     todo = [e for e in entries if known.get(e["run_id"]) != e]
+    if snap.coverage is None:
+        # Fail closed: without this tick's coverage there are no pending-ship
+        # ids, and a run file must not go out unhidden. The runs wait.
+        limit = 0
+        if todo:
+            print(f"::warning::e2e-index: no valid coverage.json this tick, so no run file is "
+                  f"mirrored; {len(todo)} wait for later ticks")
     picked = todo if limit is None else todo[:max(limit, 0)]
     snap.read = len(picked)
     snap.waiting = len(todo) - len(picked)
@@ -623,8 +632,9 @@ UNRELEASED_USE_CASE = "unreleased"
 
 
 def pending_ship_ids(coverage: dict | None) -> set[str]:
-    """The ids of the pending-ship cases in the coverage mirrored this tick;
-    none when the coverage could not be read or was rejected."""
+    """The ids of the pending-ship cases in the coverage mirrored this tick.
+    A tick without a coverage mirrors no run file (see collect), so a run
+    file is never written without this set."""
     if not coverage:
         return set()
     return {case["id"] for area in coverage["areas"].values() for case in area["cases"]
@@ -645,11 +655,13 @@ def hide_unreleased_cases(coverage: dict) -> int:
 
 def hide_unreleased_tests(summary: dict, pending: set[str]) -> int:
     """Blank the title and use case of every test that covers a pending-ship
-    case, in place. Returns how many tests were hidden."""
+    case, in place, and point its file at areas/<area>/unreleased.spec.ts,
+    since the real path names the use case. Returns how many were hidden."""
     n = 0
     for test in summary["tests"]:
         if pending.intersection(test["case_ids"]):
             test["title"], test["use_case"] = UNRELEASED_TITLE, None
+            test["file"] = f"areas/{test['area']}/{UNRELEASED_USE_CASE}.spec.ts"
             n += 1
     return n
 

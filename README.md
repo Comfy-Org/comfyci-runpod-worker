@@ -2162,8 +2162,11 @@ So the mirror checks every file again before it writes it:
 
 **Unreleased cases.** Unreleased features stay off the public page. A
 `pending-ship` case is published as `Unreleased case` with the use case
-`unreleased`, and a test that covers one keeps its case IDs but shows
-`Unreleased case` and a null use case.
+`unreleased`. A test that covers one keeps its case IDs but shows
+`Unreleased case`, a null use case and the file
+`areas/<area>/unreleased.spec.ts`. The pending cases come from the coverage
+read in the same tick, so a tick without a valid coverage publishes no new
+or changed run file: those runs wait for a later tick.
 
 **A tick.** The mirror reads the branch head first, and every later read is
 pinned to that commit. It reads the coverage and the index. Then it reads
