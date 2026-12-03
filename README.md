@@ -2141,7 +2141,7 @@ are compact JSON.
 |---|---|
 | run summary | `schema`, `run_id`, `run_attempt`, `run_url`, `trigger` (`schedule`, `dispatch`, `release`, `pr`, `local`), `selection` (`full`, `smoke`, `custom`), `release` (null or `{product, version}`), `target_env`, `suite_sha`, `deployed_sha`, `started_at`, `finished_at`, `status` (`passed`, `failed`, `blocked`), `totals`, `areas`, `tests` |
 | `totals`; per area in `areas` | `total`, `passed`, `failed`, `flaky`, `skipped`, `blocked`; an area adds `duration_ms`, `required`, `automated`, `coverage_pct` |
-| a test in `tests` | `area`, `user_type`, `use_case`, `file`, `title`, `case_ids`, `tags`, `status` (also `flaky`, `skipped`), `duration_ms`, `retries`, `failure_category` (null, `assertion`, `timeout`, `infra`, `env-missing`, `deploy-changed`) |
+| a test in `tests` | `area`, `user_type` and `use_case` (null for a spec outside a user-type folder), `file`, `title`, `case_ids`, `tags`, `status` (also `flaky`, `skipped`), `duration_ms`, `retries`, `failure_category` (null, `assertion`, `timeout`, `infra`, `env-missing`, `deploy-changed`) |
 | an index entry | a run summary without `tests` |
 | `coverage.json` | `schema`, `generated_at`, `suite_sha`, `totals` and per area `required`, `automated`, `coverage_pct` (0 to 100, null when nothing is required), `pending_ship`, `optional`, `optional_automated`; an area adds `title`, `prefix`, `owners` and `cases` (`id`, `title`, `user_type`, `use_case`, `priority`, `status`, `automated`, `test_count`) |
 
@@ -2155,7 +2155,8 @@ So the mirror checks every file again before it writes it:
 - Anything shaped like an email in a title becomes `[email]`.
 - `run_url` must be the run's own page,
   `https://github.com/Comfy-Org/regression-test-suite/actions/runs/<run_id>`,
-  optionally with `/attempts/<n>`.
+  optionally with `/attempts/<n>`. It is null only for a local run, which
+  has no Actions page.
 - The log names keys and paths, never a value from the suite. This repo's
   Actions logs are public.
 

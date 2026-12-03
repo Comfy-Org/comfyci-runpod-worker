@@ -310,7 +310,7 @@ def test_a_long_title_is_cut_and_an_area_title_is_masked():
     f"https://github.com/{REPO}/actions/runs/{OLDEST}",                 # another run's page
     "javascript:alert(1)",
     "",
-    None,
+    42,
 ])
 def test_run_url_must_be_the_runs_own_page_in_the_suite(url, capsys):
     raw = load(f"runs/{MIDDLE}.json")
@@ -324,6 +324,58 @@ def test_run_url_may_name_an_attempt():
     raw = load(f"runs/{MIDDLE}.json")
     raw["run_url"] = run_url(MIDDLE, 3)
     assert ei.validate(ei.SUMMARY, raw, "r")["run_url"] == run_url(MIDDLE, 3)
+
+
+def test_run_url_may_be_null_for_a_local_run_and_a_string_still_needs_the_suite_page(capsys):
+    raw = load(f"runs/{MIDDLE}.json")
+    raw["run_url"], raw["trigger"] = None, "local"
+    doc = ei.validate(ei.SUMMARY, raw, "r")
+    assert doc["run_url"] is None and doc["trigger"] == "local"
+    entry = ei.validate(ei.INDEX_ENTRY, raw, "i")
+    assert entry["run_url"] is None and list(entry) == RUN_KEYS
+    del raw["run_url"]                                           # a missing null reads as null
+    assert ei.validate(ei.SUMMARY, raw, "m")["run_url"] is None
+    raw["run_url"] = f"https://github.com/Comfy-Org/other/actions/runs/{MIDDLE}"
+    assert ei.validate(ei.SUMMARY, raw, "s") is None
+    assert "s rejected: run_url: not in the allowed form" in capsys.readouterr().out
+
+
+def test_a_test_outside_a_user_type_folder_has_a_null_user_type():
+    raw = load(f"runs/{MIDDLE}.json")
+    raw["tests"][0].update(user_type=None, file="areas/billing/topup-saved-card.spec.ts")
+    test = ei.validate(ei.SUMMARY, raw, "t")["tests"][0]
+    assert test["user_type"] is None and test["use_case"] == "topup-saved-card"
+    assert list(test) == TEST_KEYS
+
+
+def test_a_test_outside_a_user_type_folder_may_have_a_null_use_case():
+    raw = load(f"runs/{MIDDLE}.json")
+    raw["tests"][0].update(user_type=None, use_case=None, file="areas/billing/misc.spec.ts")
+    test = ei.validate(ei.SUMMARY, raw, "t")["tests"][0]
+    assert test["user_type"] is None and test["use_case"] is None
+    raw["tests"][1]["use_case"] = "Not A Slug"                   # a string still needs its form
+    assert ei.validate(ei.SUMMARY, raw, "u") is None
+
+
+def test_a_coverage_case_still_needs_its_user_type_and_use_case():
+    cov = load("coverage.json")
+    cov["areas"]["auth"]["cases"][0]["user_type"] = None
+    assert ei.validate(ei.COVERAGE, cov, "c") is None
+
+
+def test_a_local_run_with_null_fields_is_mirrored(tmp_path, remote):
+    src = source_copy(tmp_path)
+
+    def local(doc):
+        doc.update(run_url=None, trigger="local")
+    edit(src, f"runs/{OLDEST}.json", local)
+    edit(src, f"runs/{OLDEST}.json", lambda d: d["tests"][0].update(user_type=None, use_case=None))
+    edit(src, "index.json", lambda d: local(d["runs"][2]))
+    assert ei.run(args(), store=_store(tmp_path, remote, "a"), source=ei.DirSource(src)) == 0
+    assert remote_runs(remote) == [OLDEST, MIDDLE, NEWEST]
+    assert remote_json(remote, "e2e/index.json")["runs"][2]["run_url"] is None
+    test = remote_json(remote, f"e2e/runs/{OLDEST}.json")["tests"][0]
+    assert test["user_type"] is None and test["use_case"] is None
 
 
 def test_a_body_that_is_not_json_or_holds_nan_is_rejected(capsys):

@@ -17,8 +17,9 @@ The suite repo is internal and this branch is public, so every document is
 validated again against the allowlist before it is written: keys outside the
 schema are dropped at every level, a value of the wrong type or form rejects
 its document (an index entry is rejected alone), anything shaped like an
-email in a title is masked, and run_url must be one of the suite's own
-Actions runs. Identifiers, shas, tags and paths must match their patterns,
+email in a title is masked, and a run_url must be the run's own page in the
+suite's Actions (null only for a local run). Identifiers, shas, tags and
+paths must match their patterns,
 so they cannot carry a URL or an email either. Log lines name keys and
 paths, never a value from the suite: the logs of this repo are public.
 
@@ -258,12 +259,14 @@ def keyed(key_pattern: re.Pattern, spec, max_items: int):
 
 
 def run_record(**fields):
-    """A run summary or index entry: run_url must name the run's own id."""
+    """A run summary or index entry: a run_url names the run's own id (null
+    is a local run's, which has no Actions page)."""
     base = record(**fields)
 
     def check(v, where, audit):
         doc = base(v, where, audit)
-        if RUN_URL_RE.fullmatch(doc["run_url"]).group(1) != doc["run_id"]:
+        url = doc["run_url"]
+        if url is not None and RUN_URL_RE.fullmatch(url).group(1) != doc["run_id"]:
             raise Rejected(f"{_at(where, 'run_url')}: not the URL of run_id")
         return doc
     return check
@@ -284,7 +287,7 @@ RUN_FIELDS = dict(
     schema=integer(SCHEMA, SCHEMA),
     run_id=token(RUN_ID_RE),
     run_attempt=integer(1, 1000),
-    run_url=token(RUN_URL_RE),
+    run_url=nullable(token(RUN_URL_RE)),    # null for a local run only
     trigger=one_of("schedule", "dispatch", "release", "pr", "local"),
     selection=one_of("full", "smoke", "custom"),
     release=nullable(record(product=token(SLUG_RE), version=token(VERSION_RE))),
@@ -298,8 +301,9 @@ RUN_FIELDS = dict(
     areas=keyed(SLUG_RE, record(**{k: integer() for k in COUNTS}, duration_ms=number(),
                                 required=integer(), automated=integer(), coverage_pct=PCT), 100),
 )
+# user_type and use_case are null for a spec outside a user-type folder.
 TEST = record(
-    area=token(SLUG_RE), user_type=token(SLUG_RE), use_case=token(SLUG_RE),
+    area=token(SLUG_RE), user_type=nullable(token(SLUG_RE)), use_case=nullable(token(SLUG_RE)),
     file=token(SPEC_FILE_RE), title=text(),
     case_ids=list_of(token(CASE_ID_RE), 50), tags=list_of(token(TAG_RE), 50),
     status=one_of("passed", "failed", "flaky", "skipped", "blocked"),
