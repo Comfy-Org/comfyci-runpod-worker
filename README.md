@@ -2160,6 +2160,11 @@ So the mirror checks every file again before it writes it:
 - The log names keys and paths, never a value from the suite. This repo's
   Actions logs are public.
 
+**Unreleased cases.** Unreleased features stay off the public page. A
+`pending-ship` case is published as `Unreleased case` with the use case
+`unreleased`, and a test that covers one keeps its case IDs but shows
+`Unreleased case` and a null use case.
+
 **A tick.** The mirror reads the branch head first, and every later read is
 pinned to that commit. It reads the coverage and the index. Then it reads
 the run files it lacks, or whose index entry changed (a re-run), newest
@@ -2172,9 +2177,11 @@ the suite has a `results` branch it says so and succeeds. A read that fails
 is a warning: what was read is published, and the next tick tries again. A
 token that cannot read the suite fails the run, so it gets noticed.
 
-**The token.** `E2E_SUITE_GH_TOKEN` is a repo secret here. The default
-Actions token cannot read an internal repo, and the mirror never falls back
-to it. To create one:
+**The token.** `E2E_SUITE_GH_TOKEN` is a secret of the `e2e-index`
+environment here, not a repo secret. The environment only deploys from
+`main`, so a workflow dispatched from another branch of this public repo
+cannot read the token. The default Actions token cannot read an internal
+repo, and the mirror never falls back to it. To set it up:
 
 1. GitHub → Settings → Developer settings → Fine-grained tokens → Generate
    new token.
@@ -2183,8 +2190,10 @@ to it. To create one:
 3. Repository permissions: Contents, read-only. Metadata, read-only, comes
    with it. Nothing else.
 4. Set an expiry. The org may need to approve the token.
-5. Here: Settings → Secrets and variables → Actions → New repository
-   secret, named `E2E_SUITE_GH_TOKEN`.
+5. Here: Settings → Environments → New environment, named `e2e-index`.
+   Under Deployment branches and tags, choose Selected branches and add
+   `main` only.
+6. In that environment, add the secret `E2E_SUITE_GH_TOKEN`.
 
 A GitHub App works too. Install it on the suite repo with Contents
 read-only. Mint an installation token in a step before the script (for
@@ -2192,7 +2201,8 @@ example with `actions/create-github-app-token`) and pass it as
 `E2E_SUITE_GH_TOKEN`. When the token expires, the run fails until it is
 replaced.
 
-**Running it by hand.** Dispatch `e2e-index.yml`. `publish: false` is a dry
+**Running it by hand.** Dispatch `e2e-index.yml` from `main`; the
+environment refuses any other branch. `publish: false` is a dry
 run: it prints the files it would write and pushes nothing. `backfill: true`
 lifts the cap of 50 run files, for the first mirror or after a long gap.
 Locally, against a checkout of the suite's `results` branch, with no token:
@@ -2213,9 +2223,10 @@ Locally, against a checkout of the suite's `results` branch, with no token:
    in `manifest/lanes.json`: change it there when the volume grows, because
    the lint holds the manifest's model files to 90 % of it.
 3. **Repo secrets** (this repo): `RUNPOD_API_KEY`, and optionally `HF_TOKEN`
-   (gated models; sent with the sync job), `PULSE_GH_TOKEN` (PR comments,
-   see above) and `E2E_SUITE_GH_TOKEN` (the e2e mirror, see
-   [E2E regression index](#e2e-regression-index)). Every lane names its endpoint in `manifest/lanes.json`;
+   (gated models; sent with the sync job) and `PULSE_GH_TOKEN` (PR comments,
+   see above). The e2e mirror's `E2E_SUITE_GH_TOKEN` is not a repo secret:
+   create the environment `e2e-index` (deployment branches: `main` only) and
+   add it there (see [E2E regression index](#e2e-regression-index)). Every lane names its endpoint in `manifest/lanes.json`;
    `RUNPOD_ENDPOINT_ID` is only a fallback for the model sync when the primary
    lane has no `endpoint_id`. For the GCS phase, additionally
    `GCS_SERVICE_ACCOUNT_JSON` (write access to the CI bucket) and `GCS_BUCKET`

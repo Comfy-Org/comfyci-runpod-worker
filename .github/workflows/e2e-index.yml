@@ -6,6 +6,9 @@
 # the allowlist again before it is written. Every half hour, offset from the
 # other crons; dispatch with publish: false for a dry run that prints what
 # would change, backfill: true to lift the per-tick cap of 50 run files.
+# The token lives in the `e2e-index` environment, whose deployment branches
+# are limited to `main`, so a workflow dispatched from another branch of this
+# public repo can't read it.
 # See README "E2E regression index".
 name: E2E index
 on:
@@ -33,6 +36,8 @@ jobs:
   mirror:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # E2E_SUITE_GH_TOKEN is a secret of this environment (main only).
+    environment: e2e-index
     # The only job, and it commits to the results branch.
     permissions:
       contents: write

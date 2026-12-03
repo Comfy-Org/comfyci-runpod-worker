@@ -632,6 +632,95 @@ def test_a_rate_limit_stops_the_reads_and_publishes_what_was_read(tmp_path, remo
     assert remote_runs(remote) == [NEWEST]
 
 
+# -- unreleased cases ---------------------------------------------------------------------
+PENDING = "BILL-PM-001"     # the fixture coverage's pending-ship case
+
+
+def covers_pending(doc):
+    """The oldest run's first test also covers the pending-ship case."""
+    doc["tests"][0]["case_ids"].append(PENDING)
+
+
+def test_a_pending_ship_case_is_hidden_and_an_active_one_is_not():
+    coverage = ei.validate(ei.COVERAGE, load("coverage.json"), "c")
+    before = copy.deepcopy(coverage)
+    assert ei.pending_ship_ids(coverage) == {PENDING}
+    assert ei.hide_unreleased_cases(coverage) == 1
+    cases = {c["id"]: c for a in coverage["areas"].values() for c in a["cases"]}
+    old = {c["id"]: c for a in before["areas"].values() for c in a["cases"]}
+    assert cases[PENDING] == {**old[PENDING], "title": "Unreleased case", "use_case": "unreleased"}
+    assert all(cases[i] == old[i] for i in cases if i != PENDING)     # active and retired alike
+    assert {k: v for k, v in coverage.items() if k != "areas"} == \
+        {k: v for k, v in before.items() if k != "areas"}
+
+
+def test_a_test_that_covers_a_pending_ship_case_is_hidden():
+    summary = ei.validate(ei.SUMMARY, load(f"runs/{OLDEST}.json"), "r")
+    covers_pending(summary)
+    before = copy.deepcopy(summary)
+    assert ei.hide_unreleased_tests(summary, {PENDING}) == 1
+    assert summary["tests"][0] == {**before["tests"][0], "title": "Unreleased case",
+                                   "use_case": None}
+    assert summary["tests"][1] == before["tests"][1]
+    assert {k: v for k, v in summary.items() if k != "tests"} == \
+        {k: v for k, v in before.items() if k != "tests"}
+
+
+def test_a_mirrored_run_hides_its_unreleased_tests_and_the_log_names_none(tmp_path, remote,
+                                                                          capsys):
+    src = source_copy(tmp_path)
+    edit(src, f"runs/{OLDEST}.json", covers_pending)
+    assert ei.run(args(), store=_store(tmp_path, remote, "a"), source=ei.DirSource(src)) == 0
+    out = capsys.readouterr().out
+    assert "e2e-index: hid unreleased cases: 1 in coverage.json, 1 tests in 1 run files" in out
+    assert "upgrading the tier" not in out and "Removing the last card" not in out
+    test = remote_json(remote, f"e2e/runs/{OLDEST}.json")["tests"][0]
+    assert test["title"] == "Unreleased case" and test["use_case"] is None
+    assert test["case_ids"] == ["BILL-SUB-001", PENDING]
+    case = remote_json(remote, "e2e/coverage.json")["areas"]["billing"]["cases"][5]
+    assert (case["id"], case["title"], case["use_case"]) == (PENDING, "Unreleased case",
+                                                             "unreleased")
+    assert "Removing the last card" not in remote_text(remote, "e2e/coverage.json")
+    # The other runs keep their titles.
+    assert remote_json(remote, f"e2e/runs/{NEWEST}.json")["tests"][0]["title"] == \
+        "top-up with a saved card adds the credits"
+
+
+def test_nothing_is_hidden_when_the_coverage_is_missing(tmp_path, remote, capsys):
+    src = source_copy(tmp_path)
+    edit(src, f"runs/{OLDEST}.json", covers_pending)
+    (src / "results" / "coverage.json").unlink()
+    assert ei.pending_ship_ids(None) == set()
+    assert ei.run(args(), store=_store(tmp_path, remote, "a"), source=ei.DirSource(src)) == 0
+    assert "hid unreleased" not in capsys.readouterr().out
+    test = remote_json(remote, f"e2e/runs/{OLDEST}.json")["tests"][0]
+    assert test["title"] == "upgrading the tier charges the difference"
+    assert test["use_case"] == "upgrade-tier"
+    assert remote_text(remote, "e2e/coverage.json") is None
+
+
+def test_hiding_unreleased_cases_is_idempotent(tmp_path, remote, capsys):
+    summary = ei.validate(ei.SUMMARY, load(f"runs/{OLDEST}.json"), "r")
+    covers_pending(summary)
+    coverage = ei.validate(ei.COVERAGE, load("coverage.json"), "c")
+    snap = ei.Snapshot()
+    snap.coverage, snap.runs = coverage, {OLDEST: summary}
+    ei.hide_unreleased(snap)
+    once = copy.deepcopy((snap.coverage, snap.runs))
+    ei.hide_unreleased(snap)
+    assert (snap.coverage, snap.runs) == once
+
+    # A second tick over the same branch writes nothing.
+    src = source_copy(tmp_path)
+    edit(src, f"runs/{OLDEST}.json", covers_pending)
+    ei.run(args(), store=_store(tmp_path, remote, "a"), source=ei.DirSource(src))
+    head = remote_head(remote)
+    capsys.readouterr()
+    ei.run(args(), store=_store(tmp_path, remote, "b"), source=ei.DirSource(src))
+    assert "nothing new to publish" in capsys.readouterr().out
+    assert remote_head(remote) == head
+
+
 def test_an_empty_suite_prefix_reads_the_branch_root(tmp_path, remote, monkeypatch):
     assert ei.suite_path("results", "index.json") == "results/index.json"
     assert ei.suite_path("", "runs/1.json") == ei.suite_path("/", "runs/1.json") == "runs/1.json"
@@ -678,5 +767,10 @@ def test_the_workflow_wires_the_token_the_inputs_and_least_privilege():
     assert "cron: '22,52 * * * *'" in text and "workflow_dispatch:" in text
     assert "group: e2e-index" in text and "cancel-in-progress: false" in text
     assert "\npermissions:\n  contents: read\n" in text and text.count("contents: write") == 1
+    # The token is an environment secret: the one job that reads it names the
+    # environment whose deployment branches are limited to main.
+    assert text.count("environment: e2e-index") == 1 and text.count("\n  mirror:\n") == 1
+    job = text.split("\n  mirror:\n", 1)[1]
+    assert job.index("environment: e2e-index") < job.index(f"{ei.TOKEN_ENV}: ${{{{ secrets.")
     tests = (ROOT / ".github" / "workflows" / "scripts-tests.yml").read_text(encoding="utf-8")
     assert tests.count(f"'{WORKFLOW}'") == 2

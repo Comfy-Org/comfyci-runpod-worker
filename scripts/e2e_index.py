@@ -23,6 +23,11 @@ paths must match their patterns,
 so they cannot carry a URL or an email either. Log lines name keys and
 paths, never a value from the suite: the logs of this repo are public.
 
+Then unreleased features are hidden (hide_unreleased): a pending-ship case in
+the coverage, and every test in a run file that covers one, loses its title
+and its use case. The pending-ship ids come from the coverage mirrored in the
+same tick; without one, nothing is hidden.
+
 A tick reads the branch head, the index and the coverage, then the run files
 the mirror lacks or whose index entry changed (a re-run), newest first, at
 most MAX_RUNS of them unless --backfill. The mirrored index lists only runs
@@ -608,6 +613,63 @@ def collect(source, store, limit: int | None) -> Snapshot:
     return snap
 
 
+# -- unreleased cases ----------------------------------------------------------
+# Unreleased features stay off the public page. This step runs after the
+# allowlist, on documents that already passed it: a pending-ship case keeps
+# its id, user_type, priority, status, automated and test_count, but not its
+# title or use case, and neither does a test that covers one.
+UNRELEASED_TITLE = "Unreleased case"
+UNRELEASED_USE_CASE = "unreleased"
+
+
+def pending_ship_ids(coverage: dict | None) -> set[str]:
+    """The ids of the pending-ship cases in the coverage mirrored this tick;
+    none when the coverage could not be read or was rejected."""
+    if not coverage:
+        return set()
+    return {case["id"] for area in coverage["areas"].values() for case in area["cases"]
+            if case["status"] == "pending-ship"}
+
+
+def hide_unreleased_cases(coverage: dict) -> int:
+    """Blank the title and use case of every pending-ship case, in place.
+    Returns how many cases were hidden."""
+    n = 0
+    for area in coverage["areas"].values():
+        for case in area["cases"]:
+            if case["status"] == "pending-ship":
+                case["title"], case["use_case"] = UNRELEASED_TITLE, UNRELEASED_USE_CASE
+                n += 1
+    return n
+
+
+def hide_unreleased_tests(summary: dict, pending: set[str]) -> int:
+    """Blank the title and use case of every test that covers a pending-ship
+    case, in place. Returns how many tests were hidden."""
+    n = 0
+    for test in summary["tests"]:
+        if pending.intersection(test["case_ids"]):
+            test["title"], test["use_case"] = UNRELEASED_TITLE, None
+            n += 1
+    return n
+
+
+def hide_unreleased(snap: Snapshot):
+    """Hide the unreleased cases in everything the tick is about to write.
+    The index needs nothing: its entries have no tests. Applying it twice
+    changes nothing more."""
+    pending = pending_ship_ids(snap.coverage)
+    cases = hide_unreleased_cases(snap.coverage) if snap.coverage else 0
+    tests = files = 0
+    for summary in snap.runs.values():
+        n = hide_unreleased_tests(summary, pending)
+        tests += n
+        files += 1 if n else 0
+    if cases or tests:
+        print(f"e2e-index: hid unreleased cases: {cases} in coverage.json, {tests} tests "
+              f"in {files} run files")
+
+
 # -- write --------------------------------------------------------------------
 def _put(store, path: str, obj: dict, changes: list):
     """Write `obj` unless the committed file already holds it."""
@@ -687,6 +749,7 @@ def run(args: argparse.Namespace, store=None, source=None) -> int:
 
     store = store or storage.from_args(args)
     snap = collect(source, store, None if args.backfill else args.max_runs)
+    hide_unreleased(snap)
     at = f"@{source.sha[:8]}" if source.sha else ""
     print(f"e2e-index: {source.label}{at}: index lists {snap.listed} runs"
           f" ({snap.entries_rejected} entries rejected), coverage {snap.coverage_state};"
