@@ -2117,6 +2117,100 @@ with Actions read on the frontend repo) is optional and reserved for phase 2
 `GITHUB_TOKEN` is used. Local dry run, nothing pushed:
 `python scripts/frontend_index.py --skip-publish --results-workdir /tmp/results`.
 
+## E2E regression index
+
+`Comfy-Org/regression-test-suite` holds the real end-to-end Playwright
+regression tests, by product area. It publishes its results on its own
+`results` branch. That repo is internal, so `e2e-index.yml` mirrors the
+results here. It runs every half hour (cron `22,52 * * * *`, offset from the
+other crons) and calls `scripts/e2e_index.py`. ci.comfy.org reads the files
+from `https://raw.githubusercontent.com/Comfy-Org/comfyci-runpod-worker/results/e2e/`.
+
+```
+e2e/
+  index.json             {schema, updated_at, runs}: the newest 500 runs, newest first, each a run summary without its tests
+  coverage.json          the suite's latest coverage on main, per area
+  runs/<run_id>.json     one run's full summary, with its tests
+```
+
+The files have the same names as the suite's own (`results/index.json`,
+`results/coverage.json`, `results/runs/<run_id>.json`) and its schema 1. All
+are compact JSON.
+
+| file | keys |
+|---|---|
+| run summary | `schema`, `run_id`, `run_attempt`, `run_url`, `trigger` (`schedule`, `dispatch`, `release`, `pr`, `local`), `selection` (`full`, `smoke`, `custom`), `release` (null or `{product, version}`), `target_env`, `suite_sha`, `deployed_sha`, `started_at`, `finished_at`, `status` (`passed`, `failed`, `blocked`), `totals`, `areas`, `tests` |
+| `totals`; per area in `areas` | `total`, `passed`, `failed`, `flaky`, `skipped`, `blocked`; an area adds `duration_ms`, `required`, `automated`, `coverage_pct` |
+| a test in `tests` | `area`, `user_type` and `use_case` (null for a spec outside a user-type folder), `file`, `title`, `case_ids`, `tags`, `status` (also `flaky`, `skipped`), `duration_ms`, `retries`, `failure_category` (null, `assertion`, `timeout`, `infra`, `env-missing`, `deploy-changed`) |
+| an index entry | a run summary without `tests` |
+| `coverage.json` | `schema`, `generated_at`, `suite_sha`, `totals` and per area `required`, `automated`, `coverage_pct` (0 to 100, null when nothing is required), `pending_ship`, `optional`, `optional_automated`; an area adds `title`, `prefix`, `owners` and `cases` (`id`, `title`, `user_type`, `use_case`, `priority`, `status`, `automated`, `test_count`) |
+
+**The allowlist.** The suite's branch is internal and this one is public.
+So the mirror checks every file again before it writes it:
+
+- Keys that are not in the table are dropped, at every level.
+- A value of the wrong type or form rejects its file. A bad index entry is
+  dropped alone. IDs, areas, shas, tags and file paths must match their
+  patterns, so they cannot carry a URL or an email.
+- Anything shaped like an email in a title becomes `[email]`.
+- `run_url` must be the run's own page,
+  `https://github.com/Comfy-Org/regression-test-suite/actions/runs/<run_id>`,
+  optionally with `/attempts/<n>`. It is null only for a local run, which
+  has no Actions page.
+- The log names keys and paths, never a value from the suite. This repo's
+  Actions logs are public.
+
+**Unreleased cases.** Unreleased features stay off the public page. A
+`pending-ship` case is published as `Unreleased case` with the use case
+`unreleased`. A test that covers one keeps its case IDs but shows
+`Unreleased case`, a null use case and the file
+`areas/<area>/unreleased.spec.ts`. The pending cases come from the coverage
+read in the same tick, so a tick without a valid coverage publishes no new
+or changed run file: those runs wait for a later tick.
+
+**A tick.** The mirror reads the branch head first, and every later read is
+pinned to that commit. It reads the coverage and the index. Then it reads
+the run files it lacks, or whose index entry changed (a re-run), newest
+first. It reads at most 50 per tick. The mirrored index lists only runs
+whose file is mirrored. It writes only files whose content changed, so a
+tick with nothing new pushes nothing. That tick costs three API requests.
+
+**When it does nothing.** Without the token it warns and succeeds. Before
+the suite has a `results` branch it says so and succeeds. A read that fails
+is a warning: what was read is published, and the next tick tries again. A
+token that cannot read the suite fails the run, so it gets noticed.
+
+**The token.** `E2E_SUITE_GH_TOKEN` is a secret of the `e2e-index`
+environment here, not a repo secret. The environment only deploys from
+`main`, so a workflow dispatched from another branch of this public repo
+cannot read the token. The default Actions token cannot read an internal
+repo, and the mirror never falls back to it. To set it up:
+
+1. GitHub → Settings → Developer settings → Fine-grained tokens → Generate
+   new token.
+2. Resource owner: `Comfy-Org`. Repository access: only
+   `Comfy-Org/regression-test-suite`.
+3. Repository permissions: Contents, read-only. Metadata, read-only, comes
+   with it. Nothing else.
+4. Set an expiry. The org may need to approve the token.
+5. Here: Settings → Environments → New environment, named `e2e-index`.
+   Under Deployment branches and tags, choose Selected branches and add
+   `main` only.
+6. In that environment, add the secret `E2E_SUITE_GH_TOKEN`.
+
+A GitHub App works too. Install it on the suite repo with Contents
+read-only. Mint an installation token in a step before the script (for
+example with `actions/create-github-app-token`) and pass it as
+`E2E_SUITE_GH_TOKEN`. When the token expires, the run fails until it is
+replaced.
+
+**Running it by hand.** Dispatch `e2e-index.yml` from `main`; the
+environment refuses any other branch. `publish: false` is a dry
+run: it prints the files it would write and pushes nothing. `backfill: true`
+lifts the cap of 50 run files, for the first mirror or after a long gap.
+Locally, against a checkout of the suite's `results` branch, with no token:
+`python scripts/e2e_index.py --skip-publish --source-dir <checkout> --results-workdir /tmp/results`.
+
 ## One-time infrastructure setup
 
 1. **Docker images**: `build-image.yml` pushes one image per entry in
@@ -2133,7 +2227,9 @@ with Actions read on the frontend repo) is optional and reserved for phase 2
    the lint holds the manifest's model files to 90 % of it.
 3. **Repo secrets** (this repo): `RUNPOD_API_KEY`, and optionally `HF_TOKEN`
    (gated models; sent with the sync job) and `PULSE_GH_TOKEN` (PR comments,
-   see above). Every lane names its endpoint in `manifest/lanes.json`;
+   see above). The e2e mirror's `E2E_SUITE_GH_TOKEN` is not a repo secret:
+   create the environment `e2e-index` (deployment branches: `main` only) and
+   add it there (see [E2E regression index](#e2e-regression-index)). Every lane names its endpoint in `manifest/lanes.json`;
    `RUNPOD_ENDPOINT_ID` is only a fallback for the model sync when the primary
    lane has no `endpoint_id`. For the GCS phase, additionally
    `GCS_SERVICE_ACCOUNT_JSON` (write access to the CI bucket) and `GCS_BUCKET`
@@ -2199,6 +2295,10 @@ frontend/                                  # ComfyUI_frontend CI index (see abov
   ci/main.json                             # column registry, newest 300 main commits, first_bad, coverage
   ci/main/<YYYY-MM>.json                   # complete monthly shards
   ci/custom-nodes.json                     # newest 90 custom-nodes gate runs, core pin, streak
+e2e/                                       # regression-test-suite results (see E2E regression index)
+  index.json                               # newest 500 runs, each a summary without its tests
+  coverage.json                            # latest coverage per area
+  runs/<run_id>.json                       # one run's full summary
 ```
 
 Run outputs also carry 256-px WebP previews under `<workflow_id>/outputs/thumbs/`

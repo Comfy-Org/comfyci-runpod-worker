@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-03T06:00:12Z",
+  "suite_sha": "4f2c9d1e8b7a6c5d4e3f2a1b0c9d8e7f6a5b4c3d",
+  "totals": {
+    "required": 9,
+    "automated": 4,
+    "coverage_pct": 44.4,
+    "pending_ship": 1,
+    "optional": 1,
+    "optional_automated": 0
+  },
+  "areas": {
+    "billing": {
+      "title": "Billing",
+      "prefix": "BILL",
+      "owners": [
+        "@marawan206"
+      ],
+      "required": 5,
+      "automated": 3,
+      "coverage_pct": 60.0,
+      "pending_ship": 1,
+      "optional": 1,
+      "optional_automated": 0,
+      "cases": [
+        {
+          "id": "BILL-TOPUP-001",
+          "title": "Top up $10 with a saved card adds the credits",
+          "user_type": "personal-topup",
+          "use_case": "topup-saved-card",
+          "priority": "required",
+          "status": "active",
+          "automated": true,
+          "test_count": 1,
+          "source": "BR-M1 S1-3"
+        },
+        {
+          "id": "BILL-TOPUP-002",
+          "title": "A 3DS top-up completes the challenge",
+          "user_type": "personal-topup",
+          "use_case": "topup-3ds",
+          "priority": "required",
+          "status": "active",
+          "automated": true,
+          "test_count": 1
+        },
+        {
+          "id": "BILL-SUB-001",
+          "title": "Upgrading the tier charges the difference",
+          "user_type": "subscription",
+          "use_case": "upgrade-tier",
+          "priority": "required",
+          "status": "active",
+          "automated": true,
+          "test_count": 1
+        },
+        {
+          "id": "BILL-SUB-002",
+          "title": "Downgrading takes effect at renewal",
+          "user_type": "subscription",
+          "use_case": "downgrade-tier",
+          "priority": "required",
+          "status": "active",
+          "automated": false,
+          "test_count": 0,
+          "notes": "needs the Stripe test clock account"
+        },
+        {
+          "id": "BILL-SUB-003",
+          "title": "Cancelling keeps access until the period ends",
+          "user_type": "subscription",
+          "use_case": "cancel",
+          "priority": "required",
+          "status": "active",
+          "automated": false,
+          "test_count": 0
+        },
+        {
+          "id": "BILL-PM-001",
+          "title": "Removing the last card asks for confirmation",
+          "user_type": "payment-methods",
+          "use_case": "remove-card",
+          "priority": "required",
+          "status": "pending-ship",
+          "automated": false,
+          "test_count": 0
+        },
+        {
+          "id": "BILL-PM-002",
+          "title": "A card can be set as default",
+          "user_type": "payment-methods",
+          "use_case": "default-card",
+          "priority": "optional",
+          "status": "active",
+          "automated": false,
+          "test_count": 0
+        }
+      ]
+    },
+    "auth": {
+      "title": "Auth",
+      "prefix": "AUTH",
+      "owners": [
+        "@marawan206"
+      ],
+      "required": 4,
+      "automated": 1,
+      "coverage_pct": 25.0,
+      "pending_ship": 0,
+      "optional": 0,
+      "optional_automated": 0,
+      "cases": [
+        {
+          "id": "AUTH-LOGIN-001",
+          "title": "Login with a verified account shows the dashboard",
+          "user_type": "verified-user",
+          "use_case": "login",
+          "priority": "required",
+          "status": "active",
+          "automated": true,
+          "test_count": 1
+        },
+        {
+          "id": "AUTH-LOGIN-002",
+          "title": "An unverified account is asked to verify",
+          "user_type": "unverified-user",
+          "use_case": "login",
+          "priority": "required",
+          "status": "active",
+          "automated": false,
+          "test_count": 0
+        },
+        {
+          "id": "AUTH-RESET-001",
+          "title": "Password reset mail reaches reset@example.com",
+          "user_type": "verified-user",
+          "use_case": "password-reset",
+          "priority": "required",
+          "status": "active",
+          "automated": false,
+          "test_count": 0
+        },
+        {
+          "id": "AUTH-LOGOUT-001",
+          "title": "Logout ends the session",
+          "user_type": "verified-user",
+          "use_case": "logout",
+          "priority": "required",
+          "status": "active",
+          "automated": false,
+          "test_count": 0
+        }
+      ],
+      "description": "Sign-up, login, verification and password reset."
+    }
+  }
+}

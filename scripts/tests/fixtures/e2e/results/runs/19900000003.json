@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "run_id": "19900000003",
+  "run_attempt": 1,
+  "run_url": "https://github.com/Comfy-Org/regression-test-suite/actions/runs/19900000003",
+  "trigger": "schedule",
+  "selection": "smoke",
+  "release": null,
+  "target_env": "staging",
+  "suite_sha": "4f2c9d1e8b7a6c5d4e3f2a1b0c9d8e7f6a5b4c3d",
+  "deployed_sha": "9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b",
+  "started_at": "2026-12-03T12:00:04Z",
+  "finished_at": "2026-12-03T12:07:31Z",
+  "status": "failed",
+  "totals": {
+    "total": 4,
+    "passed": 2,
+    "failed": 1,
+    "flaky": 0,
+    "skipped": 0,
+    "blocked": 1,
+    "workspace_id": "ws_7f3a"
+  },
+  "areas": {
+    "billing": {
+      "total": 3,
+      "passed": 1,
+      "failed": 1,
+      "flaky": 0,
+      "skipped": 0,
+      "blocked": 1,
+      "duration_ms": 312000,
+      "required": 5,
+      "automated": 3,
+      "coverage_pct": 60.0,
+      "stdout": "Logged in as qa.bot@example.com"
+    },
+    "auth": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "flaky": 0,
+      "skipped": 0,
+      "blocked": 0,
+      "duration_ms": 41000,
+      "required": 4,
+      "automated": 1,
+      "coverage_pct": 25.0
+    }
+  },
+  "tests": [
+    {
+      "area": "billing",
+      "user_type": "personal-topup",
+      "use_case": "topup-saved-card",
+      "file": "areas/billing/personal-topup/topup-saved-card.spec.ts",
+      "title": "top-up with a saved card adds the credits",
+      "case_ids": [
+        "BILL-TOPUP-001"
+      ],
+      "tags": [
+        "@smoke"
+      ],
+      "status": "passed",
+      "duration_ms": 98000,
+      "retries": 0,
+      "failure_category": null
+    },
+    {
+      "area": "billing",
+      "user_type": "personal-topup",
+      "use_case": "topup-3ds",
+      "file": "areas/billing/personal-topup/topup-3ds.spec.ts",
+      "title": "a 3DS top-up completes the challenge",
+      "case_ids": [
+        "BILL-TOPUP-002"
+      ],
+      "tags": [
+        "@smoke"
+      ],
+      "status": "failed",
+      "duration_ms": 120000,
+      "retries": 1,
+      "failure_category": "assertion",
+      "error": {
+        "message": "expect(received).toBe(expected)",
+        "stack": "at areas/billing/personal-topup/topup-3ds.spec.ts:57"
+      },
+      "attachments": [
+        {
+          "name": "trace",
+          "path": "/tmp/trace.zip"
+        }
+      ]
+    },
+    {
+      "area": "billing",
+      "user_type": "subscription",
+      "use_case": "upgrade-tier",
+      "file": "areas/billing/subscription/upgrade-tier.spec.ts",
+      "title": "upgrading the tier charges the difference",
+      "case_ids": [
+        "BILL-SUB-001"
+      ],
+      "tags": [],
+      "status": "blocked",
+      "duration_ms": 94000,
+      "retries": 0,
+      "failure_category": "env-missing"
+    },
+    {
+      "area": "auth",
+      "user_type": "verified-user",
+      "use_case": "login",
+      "file": "areas/auth/verified-user/login.spec.ts",
+      "title": "login as qa.bot+billing@example.com shows the dashboard",
+      "case_ids": [
+        "AUTH-LOGIN-001"
+      ],
+      "tags": [
+        "@smoke"
+      ],
+      "status": "passed",
+      "duration_ms": 41000,
+      "retries": 0,
+      "failure_category": null
+    }
+  ],
+  "error_log": "Error: expected 10 credits, got 0 at checkout.spec.ts:41"
+}
