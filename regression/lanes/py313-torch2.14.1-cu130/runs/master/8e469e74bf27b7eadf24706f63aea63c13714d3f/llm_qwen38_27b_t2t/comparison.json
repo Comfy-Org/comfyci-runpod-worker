@@ -1,0 +1,45 @@
+{
+  "verdict": "fail",
+  "detail": "inherited",
+  "vs_golden": {
+    "kind": "text",
+    "files_compared": 1,
+    "file_count_ref": 1,
+    "file_count_cand": 1,
+    "identical": false,
+    "similarity": 0.704607,
+    "similarity_basis": "words",
+    "chars_ref": 1309,
+    "chars_cand": 1284,
+    "lines_ref": 1,
+    "lines_cand": 1,
+    "first_diff": {
+      "file": "llm_qwen38_27b_t2t_00001.txt",
+      "line": 1,
+      "col": 7,
+      "offset": 6,
+      "ref": "Ultra-high-resolution photorealistic portrait of a young Black male, age 20-25, captured in extreme close-up from chest \u2026",
+      "cand": "Ultra-detailed photorealistic portrait of a young Black male, age 20-25, captured in extreme close-up from chest up, ang\u2026"
+    }
+  },
+  "vs_previous": {
+    "kind": "text",
+    "files_compared": 1,
+    "file_count_ref": 1,
+    "file_count_cand": 1,
+    "identical": true,
+    "similarity": 1.0,
+    "similarity_basis": "words",
+    "chars_ref": 1284,
+    "chars_cand": 1284,
+    "lines_ref": 1,
+    "lines_cand": 1
+  },
+  "thresholds_used": null,
+  "golden_tag": "77a66bf38375",
+  "previous_commit": "66c6fd4c0416e0db7b2d86df626ee7fb5b6b0d68",
+  "previous_verdict": "fail",
+  "previous_golden_tag": "77a66bf38375",
+  "figures": false,
+  "output_kind": "text"
+}
