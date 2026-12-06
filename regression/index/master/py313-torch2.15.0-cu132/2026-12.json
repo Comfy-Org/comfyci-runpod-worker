@@ -5,6 +5,244 @@
   "shard": "2026-12",
   "entries": [
     {
+      "c": "a8c86af06baea9efd20d0dee69c8192536894610",
+      "t": 1796524520,
+      "o": "fail",
+      "infra": false,
+      "run": 47598456884,
+      "run_repo": "Comfy-Org/comfyci-runpod-worker",
+      "cv": "0.47.0",
+      "lane": "py313-torch2.15.0-cu132",
+      "layout": 2,
+      "m": {
+        "s": "Use less memory for cond weights and accumulators (#17971)",
+        "a": "kijai",
+        "pr": 17971,
+        "ct": 1796524044,
+        "pt": "Use less memory for cond weights and accumulators",
+        "pa": "kijai",
+        "av": "https://avatars.githubusercontent.com/u/40791699?v=4"
+      },
+      "prev": "cc0fe986ca236fac5254d1a18613462dcbb53fd1",
+      "range": {
+        "n": 1,
+        "url": "https://github.com/Comfy-Org/ComfyUI/compare/cc0fe986ca236fac5254d1a18613462dcbb53fd1...a8c86af06baea9efd20d0dee69c8192536894610"
+      },
+      "w": {
+        "flux_dev_t2i": {
+          "v": "pass",
+          "d": null,
+          "sha": "b3c3b48ffdcb233b424bf31a313220530bf0e7e4c28a0a5ef23800846ce3cc7a",
+          "mse": 0.0,
+          "psnr": null,
+          "pct": 0.0,
+          "pv": true,
+          "exec": 110.91,
+          "vram": 21445.6,
+          "g": "f781e421b876",
+          "th": "flux_dev_t2i_00001_.webp"
+        },
+        "impact_sdxl_detailer": {
+          "v": "pass",
+          "d": null,
+          "sha": "a64f13d14011612893bcdc494da6b0561f8353d29f984f6136c9addcb0e9061b",
+          "mse": 0.0,
+          "psnr": null,
+          "pct": 0.0,
+          "pv": true,
+          "exec": 48.67,
+          "vram": 8259.6,
+          "g": "f781e421b876",
+          "th": "impact_sdxl_detailer_00001_.webp",
+          "cn": {
+            "ComfyUI-Impact-Pack": "ok",
+            "ComfyUI-Impact-Subpack": "ok"
+          }
+        },
+        "kjnodes_sdxl_t2i": {
+          "v": "pass",
+          "d": null,
+          "sha": "b2504660094152d6cb9b3e472565424ff27ccdebb24d40756ab57bae3ad72efb",
+          "mse": 0.0,
+          "psnr": null,
+          "pct": 0.0,
+          "pv": true,
+          "exec": 36.57,
+          "vram": 8097.6,
+          "g": "f781e421b876",
+          "th": "kjnodes_sdxl_t2i_00001_.webp",
+          "cn": {
+            "ComfyUI-KJNodes": "ok"
+          }
+        },
+        "krea2_turbo_t2i": {
+          "v": "pass",
+          "d": null,
+          "sha": "09265133ca0d9077c3dcb0fa302d3203f093fd60bec3fa9d45aa31aae9879345",
+          "mse": 0.0,
+          "psnr": null,
+          "pct": 0.0,
+          "pv": true,
+          "exec": 52.74,
+          "vram": 18447.6,
+          "g": "f781e421b876",
+          "th": "krea2_turbo_t2i_00001_.webp"
+        },
+        "llm_qwen38_27b_t2t": {
+          "v": "fail",
+          "d": "inherited",
+          "sha": "949855d4fdac8f971ff2132e0e0f5d20bff27406c88eca73d00f33703bfb0e97",
+          "mse": null,
+          "psnr": null,
+          "pct": null,
+          "pv": true,
+          "exec": 70.73,
+          "vram": 18305.6,
+          "g": "de95f0946742",
+          "th": null,
+          "k": "text"
+        },
+        "llm_qwen3vl_4b_it2t": {
+          "v": "pass",
+          "d": null,
+          "sha": "545e181a9066a77f5eeac5a1faad5caab496dbcd3f733a8d7db8e508736de66f",
+          "mse": null,
+          "psnr": null,
+          "pct": null,
+          "pv": true,
+          "exec": 21.16,
+          "vram": 6497.6,
+          "g": "de95f0946742",
+          "th": null,
+          "k": "text"
+        },
+        "mage_flow_t2i_int8": {
+          "v": "pass",
+          "d": null,
+          "sha": "1848dee67afd8cf33616ec6e40504d1038f3fc06a4d128667d32b4165832d7f4",
+          "mse": 0.0,
+          "psnr": null,
+          "pct": 0.0,
+          "pv": true,
+          "exec": 40.58,
+          "vram": 13413.6,
+          "g": "f781e421b876",
+          "th": "mage_flow_t2i_int8_00001_.webp"
+        },
+        "manager_import_smoke": {
+          "v": "pass",
+          "d": null,
+          "sha": "35af9768de21397f200d5f4c0eac854ea8ab8a1615659bd89583d6606a4a8b75",
+          "mse": 0.0,
+          "psnr": null,
+          "pct": 0.0,
+          "pv": true,
+          "exec": 0.5,
+          "vram": 1321.6,
+          "g": "f781e421b876",
+          "th": "manager_import_smoke_00001_.webp",
+          "cn": {
+            "ComfyUI-Manager": "ok"
+          }
+        },
+        "pixeldit_t2i": {
+          "v": "pass",
+          "d": null,
+          "sha": "d76c74febc82bb9dd43799d58e34294bcab5702c003d9fc4e0908d08bb692392",
+          "mse": 0.0,
+          "psnr": null,
+          "pct": 0.0,
+          "pv": true,
+          "exec": 29.16,
+          "vram": 8953.6,
+          "g": "f781e421b876",
+          "th": "pixeldit_t2i_00001_.webp"
+        },
+        "qwen_image_2_1_edit": {
+          "v": "pass",
+          "d": null,
+          "sha": "ed3a50dc2aa274090f85f43fdb59203e9abacf136a71e1dd8c407053eafcaacf",
+          "mse": 0.0,
+          "psnr": null,
+          "pct": 0.0,
+          "pv": true,
+          "exec": 53.34,
+          "vram": 17517.6,
+          "g": "f781e421b876",
+          "th": "qwen_image_2_1_edit_00001_.webp"
+        },
+        "qwen_image_2_1_t2i": {
+          "v": "pass",
+          "d": null,
+          "sha": "7caefedf78c8727acaebd8ddc6ca8e659b86038e4499ce38ad5f9ff8992413f1",
+          "mse": 0.0,
+          "psnr": null,
+          "pct": 0.0,
+          "pv": true,
+          "exec": 49.34,
+          "vram": 16267.6,
+          "g": "f781e421b876",
+          "th": "qwen_image_2_1_t2i_00001_.webp"
+        },
+        "qwen_image_2_1_turbo_t2i": {
+          "v": "pass",
+          "d": null,
+          "sha": "da15d8ec4d4c9dfec7f18f69855fe4bd55681396031bbe8b90ea9e36816ab902",
+          "mse": 0.0,
+          "psnr": null,
+          "pct": 0.0,
+          "pv": true,
+          "exec": 52.48,
+          "vram": 16267.6,
+          "g": "f781e421b876",
+          "th": "qwen_image_2_1_turbo_t2i_00001_.webp"
+        },
+        "sdxl_t2i": {
+          "v": "pass",
+          "d": null,
+          "sha": "08e0edae2c6a7fd4c27d42e2966129e6c2ff5cb47bc193f93e84ca8fc63dabac",
+          "mse": 0.0,
+          "psnr": null,
+          "pct": 0.0,
+          "pv": true,
+          "exec": 44.57,
+          "vram": 8097.6,
+          "g": "f781e421b876",
+          "th": "sdxl_t2i_00001_.webp"
+        },
+        "vhs_video_roundtrip": {
+          "v": "pass",
+          "d": null,
+          "sha": "130703f705ade93600513afc74fc676d4c7b40ff76201a9c8f6438ae57b3d2dd",
+          "mse": 0.0,
+          "psnr": null,
+          "pct": 0.0,
+          "pv": true,
+          "exec": 0.51,
+          "vram": 1321.6,
+          "g": "f781e421b876",
+          "th": "vhs_video_roundtrip_00001_.webp",
+          "cn": {
+            "ComfyUI-VideoHelperSuite": "ok"
+          }
+        },
+        "z_image_turbo_t2i": {
+          "v": "pass",
+          "d": null,
+          "sha": "fc191ccd933e4bc40eb46275013498e819ce480b5d43cb77cf1b6114a5fad9b3",
+          "mse": 0.0,
+          "psnr": null,
+          "pct": 0.0,
+          "pv": true,
+          "exec": 67.12,
+          "vram": 21043.6,
+          "g": "f781e421b876",
+          "th": "z_image_turbo_t2i_00001_.webp"
+        }
+      },
+      "s": null
+    },
+    {
       "c": "cc0fe986ca236fac5254d1a18613462dcbb53fd1",
       "t": 1796521657,
       "o": "fail",
