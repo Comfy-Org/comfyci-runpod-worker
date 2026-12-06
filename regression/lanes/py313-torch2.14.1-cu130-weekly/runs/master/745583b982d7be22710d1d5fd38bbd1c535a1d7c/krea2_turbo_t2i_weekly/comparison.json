@@ -1,0 +1,30 @@
+{
+  "verdict": "pass",
+  "detail": null,
+  "vs_golden": null,
+  "vs_previous": null,
+  "thresholds_used": null,
+  "golden_tag": null,
+  "previous_commit": null,
+  "previous_verdict": null,
+  "previous_golden_tag": null,
+  "figures": false,
+  "level": "smoke",
+  "smoke": {
+    "files": [
+      {
+        "name": "krea2_turbo_t2i_weekly_00001_.png",
+        "type": "image",
+        "bytes": 1197533,
+        "sha256": "5fe358f479087e26260559844ae2f51565ad5f9cfd68f519824be376cd0adcce",
+        "published": false,
+        "width": 1024,
+        "height": 1024,
+        "std": 87.55,
+        "flat_share": 0.0428
+      }
+    ],
+    "problems": [],
+    "notes": []
+  }
+}

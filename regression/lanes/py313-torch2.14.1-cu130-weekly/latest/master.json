@@ -1,0 +1,12 @@
+{
+  "commit": "745583b982d7be22710d1d5fd38bbd1c535a1d7c",
+  "run_ts": 1796527715,
+  "workflows": [
+    "flux3_klein_t2i",
+    "krea2_turbo_t2i_weekly",
+    "minimax_h3_image_t2i",
+    "moss_image_t2i",
+    "p_h3_t2i",
+    "qwen_image_edit_2509"
+  ]
+}

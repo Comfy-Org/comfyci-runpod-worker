@@ -1,0 +1,30 @@
+{
+  "verdict": "pass",
+  "detail": null,
+  "vs_golden": null,
+  "vs_previous": null,
+  "thresholds_used": null,
+  "golden_tag": null,
+  "previous_commit": null,
+  "previous_verdict": null,
+  "previous_golden_tag": null,
+  "figures": false,
+  "level": "smoke",
+  "smoke": {
+    "files": [
+      {
+        "name": "qwen_image_edit_2509_00001_.png",
+        "type": "image",
+        "bytes": 1070786,
+        "sha256": "50f7534ceb8c6154186f0af969a335a7162448630cf45db1cef84b4c1811248f",
+        "published": false,
+        "width": 1024,
+        "height": 1024,
+        "std": 36.49,
+        "flat_share": 0.0137
+      }
+    ],
+    "problems": [],
+    "notes": []
+  }
+}
