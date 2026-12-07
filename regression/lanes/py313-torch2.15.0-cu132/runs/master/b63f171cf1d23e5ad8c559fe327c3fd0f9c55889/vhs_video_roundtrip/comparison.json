@@ -1,0 +1,38 @@
+{
+  "verdict": "pass",
+  "detail": null,
+  "vs_golden": {
+    "frames_compared": 5,
+    "frame_count_ref": 5,
+    "frame_count_cand": 5,
+    "identical": true,
+    "mean_mse": 0.0,
+    "mean_psnr_db": null,
+    "min_psnr_db": null,
+    "max_abs_diff": 0,
+    "mean_pct_pixels_changed": 0.0,
+    "worst_frame_index": 0
+  },
+  "vs_previous": {
+    "frames_compared": 5,
+    "frame_count_ref": 5,
+    "frame_count_cand": 5,
+    "identical": true,
+    "mean_mse": 0.0,
+    "mean_psnr_db": null,
+    "min_psnr_db": null,
+    "max_abs_diff": 0,
+    "mean_pct_pixels_changed": 0.0,
+    "worst_frame_index": 0
+  },
+  "thresholds_used": {
+    "max_mean_mse": 2.0,
+    "min_mean_psnr_db": 45.0,
+    "max_pct_pixels_changed": 1.0
+  },
+  "golden_tag": "f781e421b876",
+  "previous_commit": "d26f67f3b9b4dc05fab19ad385b17d2c2886303c",
+  "previous_verdict": "pass",
+  "previous_golden_tag": "f781e421b876",
+  "figures": false
+}
