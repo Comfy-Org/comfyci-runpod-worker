@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_ts": 1796732830,
+  "generated_ts": 1796732886,
   "primary": "py313-torch2.14.1-cu130",
   "lanes": {
     "py312-torch2.11.0-cu128": {
@@ -169,11 +169,11 @@
       "branches": {
         "master": {
           "latest": {
-            "commit": "17fc6fe5ec80e4ef1267950ddc6cf1cf97a08e9b",
-            "run_ts": 1796712215,
+            "commit": "5732bd4cd573ea2760cd7d1965acf80909e0945d",
+            "run_ts": 1796732884,
             "overall": "fail"
           },
-          "count": 50,
+          "count": 51,
           "shards": [
             "2026-11",
             "2026-12"
