@@ -5,6 +5,75 @@
   "shard": "2026-12",
   "entries": [
     {
+      "c": "43fe2cb065644a654adbefc5d06f60b0cf098b73",
+      "t": 1796693139,
+      "o": "pass",
+      "infra": false,
+      "run": 47961960042,
+      "run_repo": "Comfy-Org/comfyci-runpod-worker",
+      "cv": "0.47.0",
+      "lane": "py313-torch2.14.1-cu130-nightly",
+      "layout": 2,
+      "m": {
+        "s": "Update workflow templates to v0.11.127 (#18275)",
+        "a": "comfyui-wiki",
+        "pr": 18275,
+        "ct": 1796675493,
+        "pt": "Update workflow templates to v0.11.127",
+        "pa": "comfyui-wiki",
+        "av": "https://avatars.githubusercontent.com/u/192523189?v=4"
+      },
+      "prev": "237920dcce5b5c100e91789f9058c486ceeb60cc",
+      "range": {
+        "n": 3,
+        "url": "https://github.com/Comfy-Org/ComfyUI/compare/237920dcce5b5c100e91789f9058c486ceeb60cc...43fe2cb065644a654adbefc5d06f60b0cf098b73"
+      },
+      "w": {
+        "ace_step_15_t2a": {
+          "v": "pass",
+          "d": null,
+          "sha": "f9e18eaf1acccd077b3358debbdb574cc393c647b62ff19c3d766d6a771e5d77",
+          "mse": null,
+          "psnr": null,
+          "pct": null,
+          "pv": null,
+          "exec": 34.25,
+          "vram": 11083.6,
+          "g": null,
+          "th": null,
+          "k": "audio",
+          "l": "smoke"
+        },
+        "hunyuan3d_2_1_t23d": {
+          "v": "pass",
+          "d": null,
+          "sha": "da39c873336e79a3e1acd94c01700db285c57882a8ca33d700efd5e232109018",
+          "mse": 0.0,
+          "psnr": null,
+          "pct": 0.0,
+          "pv": true,
+          "exec": 111.58,
+          "vram": 23045.6,
+          "g": "4648fda4ce59",
+          "th": "hunyuan3d_2_1_t23d_00001_.webp"
+        },
+        "hunyuan3d_2_mv_turbo_mv23d": {
+          "v": "pass",
+          "d": null,
+          "sha": "a3c985d03c91ecd1493d4947905be35121a9da5be5692fe33a65373b849c2f01",
+          "mse": 0.0,
+          "psnr": null,
+          "pct": 0.0,
+          "pv": true,
+          "exec": 29.59,
+          "vram": 6323.6,
+          "g": "4648fda4ce59",
+          "th": "hunyuan3d_2_mv_turbo_mv23d_00001_.webp"
+        }
+      },
+      "s": null
+    },
+    {
       "c": "237920dcce5b5c100e91789f9058c486ceeb60cc",
       "t": 1796606699,
       "o": "pass",
