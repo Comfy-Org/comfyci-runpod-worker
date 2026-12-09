@@ -1,0 +1,37 @@
+{
+  "verdict": "pass",
+  "detail": null,
+  "vs_golden": {
+    "kind": "text",
+    "files_compared": 1,
+    "file_count_ref": 1,
+    "file_count_cand": 1,
+    "identical": true,
+    "similarity": 1.0,
+    "similarity_basis": "words",
+    "chars_ref": 1140,
+    "chars_cand": 1140,
+    "lines_ref": 13,
+    "lines_cand": 13
+  },
+  "vs_previous": {
+    "kind": "text",
+    "files_compared": 1,
+    "file_count_ref": 1,
+    "file_count_cand": 1,
+    "identical": true,
+    "similarity": 1.0,
+    "similarity_basis": "words",
+    "chars_ref": 1140,
+    "chars_cand": 1140,
+    "lines_ref": 13,
+    "lines_cand": 13
+  },
+  "thresholds_used": null,
+  "golden_tag": "77a66bf38375",
+  "previous_commit": "9721335060b02db4dd453e8c29abd287b3a112e4",
+  "previous_verdict": "pass",
+  "previous_golden_tag": "77a66bf38375",
+  "figures": false,
+  "output_kind": "text"
+}
