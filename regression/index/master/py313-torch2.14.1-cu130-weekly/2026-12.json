@@ -5,6 +5,118 @@
   "shard": "2026-12",
   "entries": [
     {
+      "c": "6fe8a34635f29664a0e2b12cc135c4426fe24dda",
+      "t": 1797132892,
+      "o": "pass",
+      "infra": false,
+      "run": 49061713130,
+      "run_repo": "Comfy-Org/comfyci-runpod-worker",
+      "cv": "0.48.0",
+      "lane": "py313-torch2.14.1-cu130-weekly",
+      "layout": 2,
+      "m": {
+        "s": "Avoid useless weight dequantization in some cases. (#18415)",
+        "a": "comfyanonymous",
+        "pr": 18415,
+        "ct": 1797123841,
+        "pt": "Avoid useless weight dequantization in some cases.",
+        "pa": "comfyanonymous",
+        "av": "https://avatars.githubusercontent.com/u/121283862?v=4"
+      },
+      "prev": "745583b982d7be22710d1d5fd38bbd1c535a1d7c",
+      "range": {
+        "n": 55,
+        "url": "https://github.com/Comfy-Org/ComfyUI/compare/745583b982d7be22710d1d5fd38bbd1c535a1d7c...6fe8a34635f29664a0e2b12cc135c4426fe24dda"
+      },
+      "w": {
+        "flux3_klein_t2i": {
+          "v": "pass",
+          "d": null,
+          "sha": "1d5623394f0aff97a888e4a2c8906425ba3b632057754c76727a3d76a65bd577",
+          "mse": null,
+          "psnr": null,
+          "pct": null,
+          "pv": null,
+          "exec": 20.77,
+          "vram": 16755.6,
+          "g": null,
+          "th": "flux3_klein_t2i_00001_.webp",
+          "l": "smoke"
+        },
+        "krea2_turbo_t2i_weekly": {
+          "v": "pass",
+          "d": null,
+          "sha": "5fe358f479087e26260559844ae2f51565ad5f9cfd68f519824be376cd0adcce",
+          "mse": null,
+          "psnr": null,
+          "pct": null,
+          "pv": null,
+          "exec": 61.44,
+          "vram": 18581.6,
+          "g": null,
+          "th": "krea2_turbo_t2i_weekly_00001_.webp",
+          "l": "smoke"
+        },
+        "minimax_h3_image_t2i": {
+          "v": "pass",
+          "d": null,
+          "sha": "d51397dd09d8730dde17e4e3e00e59873b38335f861db6315027cd408b29b106",
+          "mse": null,
+          "psnr": null,
+          "pct": null,
+          "pv": null,
+          "exec": 63.29,
+          "vram": 24237.6,
+          "g": null,
+          "th": "minimax_h3_image_t2i_00001_.webp",
+          "l": "smoke"
+        },
+        "moss_image_t2i": {
+          "v": "pass",
+          "d": null,
+          "sha": "2bcd99fee5f573d637e7474ffabaf2ba6647a4e8933fb33f4f03487ba2b4586b",
+          "mse": null,
+          "psnr": null,
+          "pct": null,
+          "pv": null,
+          "exec": 17.67,
+          "vram": 13039.6,
+          "g": null,
+          "th": "moss_image_t2i_00001_.webp",
+          "l": "smoke"
+        },
+        "p_h3_t2i": {
+          "v": "pass",
+          "d": null,
+          "sha": "7457319d7db53be2e2e4392b4021649a2b27ad67131365ce9a6834574829fec0",
+          "mse": null,
+          "psnr": null,
+          "pct": null,
+          "pv": null,
+          "exec": 23.03,
+          "vram": 24045.6,
+          "g": null,
+          "th": "p_h3_t2i_00001_.webp",
+          "l": "smoke"
+        },
+        "qwen_image_edit_2509": {
+          "v": "pass",
+          "d": null,
+          "sha": "50f7534ceb8c6154186f0af969a335a7162448630cf45db1cef84b4c1811248f",
+          "mse": null,
+          "psnr": null,
+          "pct": null,
+          "pv": null,
+          "exec": 18.66,
+          "vram": 22495.6,
+          "g": null,
+          "th": "qwen_image_edit_2509_00001_.webp",
+          "l": "smoke"
+        }
+      },
+      "s": null
+    },
+    {
       "c": "745583b982d7be22710d1d5fd38bbd1c535a1d7c",
       "t": 1796527715,
       "o": "pass",

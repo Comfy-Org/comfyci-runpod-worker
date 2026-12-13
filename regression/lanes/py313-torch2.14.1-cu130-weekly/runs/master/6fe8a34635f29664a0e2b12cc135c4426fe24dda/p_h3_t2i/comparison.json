@@ -1,0 +1,30 @@
+{
+  "verdict": "pass",
+  "detail": null,
+  "vs_golden": null,
+  "vs_previous": null,
+  "thresholds_used": null,
+  "golden_tag": null,
+  "previous_commit": null,
+  "previous_verdict": null,
+  "previous_golden_tag": null,
+  "figures": false,
+  "level": "smoke",
+  "smoke": {
+    "files": [
+      {
+        "name": "p_h3_t2i_00001_.png",
+        "type": "image",
+        "bytes": 7005282,
+        "sha256": "7457319d7db53be2e2e4392b4021649a2b27ad67131365ce9a6834574829fec0",
+        "published": false,
+        "width": 2368,
+        "height": 1760,
+        "std": 72.53,
+        "flat_share": 0.0569
+      }
+    ],
+    "problems": [],
+    "notes": []
+  }
+}
