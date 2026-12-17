@@ -3,19 +3,88 @@
   "branch": "master",
   "lane": "py313-torch2.14.1-cu130-nightly",
   "layout": 2,
-  "generated_ts": 1797384233,
-  "count": 16,
+  "generated_ts": 1797470617,
+  "count": 17,
   "shards": [
     "2026-11",
     "2026-12"
   ],
   "latest": {
-    "commit": "ab484cc136acd2a30cac1dfee1e4face3729f859",
-    "run_ts": 1797384232,
+    "commit": "de699d5f3fe0152b516a6542982941bd95267da8",
+    "run_ts": 1797470616,
     "overall": "pass"
   },
   "first_bad": {},
   "entries": [
+    {
+      "c": "de699d5f3fe0152b516a6542982941bd95267da8",
+      "t": 1797470616,
+      "o": "pass",
+      "infra": false,
+      "run": 49949671292,
+      "run_repo": "Comfy-Org/comfyci-runpod-worker",
+      "cv": "0.49.0",
+      "lane": "py313-torch2.14.1-cu130-nightly",
+      "layout": 2,
+      "m": {
+        "s": "Set cudnn attention as the priority for SM90 and SM10X on windows. (#18527)",
+        "a": "comfyanonymous",
+        "pr": 18527,
+        "ct": 1797454930,
+        "pt": "Set cudnn attention as the priority for SM90 and SM10X on windows.",
+        "pa": "comfyanonymous",
+        "av": "https://avatars.githubusercontent.com/u/121283862?v=4"
+      },
+      "prev": "ab484cc136acd2a30cac1dfee1e4face3729f859",
+      "range": {
+        "n": 7,
+        "url": "https://github.com/Comfy-Org/ComfyUI/compare/ab484cc136acd2a30cac1dfee1e4face3729f859...de699d5f3fe0152b516a6542982941bd95267da8"
+      },
+      "w": {
+        "ace_step_15_t2a": {
+          "v": "pass",
+          "d": null,
+          "sha": "f9e18eaf1acccd077b3358debbdb574cc393c647b62ff19c3d766d6a771e5d77",
+          "mse": null,
+          "psnr": null,
+          "pct": null,
+          "pv": null,
+          "exec": 36.65,
+          "vram": 11083.6,
+          "g": null,
+          "th": null,
+          "k": "audio",
+          "l": "smoke"
+        },
+        "hunyuan3d_2_1_t23d": {
+          "v": "pass",
+          "d": null,
+          "sha": "da39c873336e79a3e1acd94c01700db285c57882a8ca33d700efd5e232109018",
+          "mse": 0.0,
+          "psnr": null,
+          "pct": 0.0,
+          "pv": true,
+          "exec": 114.73,
+          "vram": 22629.6,
+          "g": "4648fda4ce59",
+          "th": "hunyuan3d_2_1_t23d_00001_.webp"
+        },
+        "hunyuan3d_2_mv_turbo_mv23d": {
+          "v": "pass",
+          "d": null,
+          "sha": "a3c985d03c91ecd1493d4947905be35121a9da5be5692fe33a65373b849c2f01",
+          "mse": 0.0,
+          "psnr": null,
+          "pct": 0.0,
+          "pv": true,
+          "exec": 29.74,
+          "vram": 6323.6,
+          "g": "4648fda4ce59",
+          "th": "hunyuan3d_2_mv_turbo_mv23d_00001_.webp"
+        }
+      },
+      "s": null
+    },
     {
       "c": "ab484cc136acd2a30cac1dfee1e4face3729f859",
       "t": 1797384232,
