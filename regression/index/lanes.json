@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_ts": 1797621352,
+  "generated_ts": 1797629268,
   "primary": "py313-torch2.14.1-cu130",
   "lanes": {
     "py312-torch2.11.0-cu128": {
@@ -170,7 +170,7 @@
         "master": {
           "latest": {
             "commit": "f87f531462dd4dab331ee3ae66eeae4e21b73cd1",
-            "run_ts": 1797621304,
+            "run_ts": 1797629268,
             "overall": "fail"
           },
           "count": 134,
