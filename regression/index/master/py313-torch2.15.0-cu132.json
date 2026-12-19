@@ -3,7 +3,7 @@
   "branch": "master",
   "lane": "py313-torch2.15.0-cu132",
   "layout": 2,
-  "generated_ts": 1797647700,
+  "generated_ts": 1797648135,
   "count": 136,
   "shards": [
     "2026-11",
@@ -11,7 +11,7 @@
   ],
   "latest": {
     "commit": "3345662d7ab15b79fad722a618152b8d3d4dc7a7",
-    "run_ts": 1797647694,
+    "run_ts": 1797648134,
     "overall": "fail"
   },
   "first_bad": {
@@ -39,10 +39,10 @@
   "entries": [
     {
       "c": "3345662d7ab15b79fad722a618152b8d3d4dc7a7",
-      "t": 1797647694,
+      "t": 1797648134,
       "o": "fail",
-      "infra": true,
-      "run": 50431753528,
+      "infra": false,
+      "run": 50432668082,
       "run_repo": "Comfy-Org/comfyci-runpod-worker",
       "cv": "0.49.0",
       "lane": "py313-torch2.15.0-cu132",
@@ -70,8 +70,8 @@
           "psnr": null,
           "pct": 0.0,
           "pv": true,
-          "exec": 109.74,
-          "vram": 21933.6,
+          "exec": 105.15,
+          "vram": 21925.6,
           "g": "f781e421b876",
           "th": "flux_dev_t2i_00001_.webp"
         },
@@ -83,7 +83,7 @@
           "psnr": null,
           "pct": 0.0,
           "pv": true,
-          "exec": 33.57,
+          "exec": 34.07,
           "vram": 8259.6,
           "g": "f781e421b876",
           "th": "impact_sdxl_detailer_00001_.webp",
@@ -100,7 +100,7 @@
           "psnr": null,
           "pct": 0.0,
           "pv": true,
-          "exec": 30.06,
+          "exec": 34.2,
           "vram": 8097.6,
           "g": "f781e421b876",
           "th": "kjnodes_sdxl_t2i_00001_.webp",
@@ -116,7 +116,7 @@
           "psnr": null,
           "pct": 0.0,
           "pv": true,
-          "exec": 63.51,
+          "exec": 63.32,
           "vram": 18447.6,
           "g": "f781e421b876",
           "th": "krea2_turbo_t2i_00001_.webp"
@@ -129,24 +129,25 @@
           "psnr": null,
           "pct": null,
           "pv": true,
-          "exec": 62.36,
+          "exec": 59.46,
           "vram": 18273.6,
           "g": "de95f0946742",
           "th": null,
           "k": "text"
         },
         "llm_qwen3vl_4b_it2t": {
-          "v": "infra_error",
+          "v": "pass",
           "d": null,
-          "sha": null,
+          "sha": "545e181a9066a77f5eeac5a1faad5caab496dbcd3f733a8d7db8e508736de66f",
           "mse": null,
           "psnr": null,
           "pct": null,
-          "pv": null,
-          "exec": null,
-          "vram": null,
-          "g": null,
-          "th": null
+          "pv": true,
+          "exec": 20.05,
+          "vram": 6497.6,
+          "g": "de95f0946742",
+          "th": null,
+          "k": "text"
         },
         "mage_flow_t2i_int8": {
           "v": "pass",
@@ -156,7 +157,7 @@
           "psnr": null,
           "pct": 0.0,
           "pv": true,
-          "exec": 39.49,
+          "exec": 42.74,
           "vram": 13413.6,
           "g": "f781e421b876",
           "th": "mage_flow_t2i_int8_00001_.webp"
@@ -185,7 +186,7 @@
           "psnr": null,
           "pct": 0.0,
           "pv": true,
-          "exec": 29.64,
+          "exec": 28.56,
           "vram": 8953.6,
           "g": "f781e421b876",
           "th": "pixeldit_t2i_00001_.webp"
@@ -198,8 +199,8 @@
           "psnr": null,
           "pct": 0.0,
           "pv": true,
-          "exec": 58.34,
-          "vram": 17485.6,
+          "exec": 60.1,
+          "vram": 17517.6,
           "g": "f781e421b876",
           "th": "qwen_image_2_1_edit_00001_.webp"
         },
@@ -211,7 +212,7 @@
           "psnr": null,
           "pct": 0.0,
           "pv": true,
-          "exec": 45.85,
+          "exec": 51.52,
           "vram": 16267.6,
           "g": "f781e421b876",
           "th": "qwen_image_2_1_t2i_00001_.webp"
@@ -224,7 +225,7 @@
           "psnr": 24.09,
           "pct": 53.588,
           "pv": true,
-          "exec": 49.12,
+          "exec": 44.35,
           "vram": 16267.6,
           "g": "f781e421b876",
           "th": "qwen_image_2_1_turbo_t2i_00001_.webp"
@@ -237,7 +238,7 @@
           "psnr": null,
           "pct": 0.0,
           "pv": true,
-          "exec": 30.56,
+          "exec": 30.05,
           "vram": 8097.6,
           "g": "f781e421b876",
           "th": "sdxl_t2i_00001_.webp"
@@ -250,7 +251,7 @@
           "psnr": null,
           "pct": 0.0,
           "pv": true,
-          "exec": 0.53,
+          "exec": 0.55,
           "vram": 1321.6,
           "g": "f781e421b876",
           "th": "vhs_video_roundtrip_00001_.webp",
@@ -266,7 +267,7 @@
           "psnr": null,
           "pct": 0.0,
           "pv": true,
-          "exec": 58.16,
+          "exec": 63.63,
           "vram": 21043.6,
           "g": "f781e421b876",
           "th": "z_image_turbo_t2i_00001_.webp"

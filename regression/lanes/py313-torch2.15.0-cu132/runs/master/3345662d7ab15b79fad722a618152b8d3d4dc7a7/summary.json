@@ -2,13 +2,13 @@
   "schema_version": 2,
   "branch": "master",
   "commit": "3345662d7ab15b79fad722a618152b8d3d4dc7a7",
-  "run_ts": 1797647694,
+  "run_ts": 1797648134,
   "overall": "fail",
-  "has_infra_error": true,
+  "has_infra_error": false,
   "lane": "py313-torch2.15.0-cu132",
-  "attempt": 1,
-  "run_url": "https://github.com/Comfy-Org/comfyci-runpod-worker/actions/runs/50431753528",
-  "run_id": 50431753528,
+  "attempt": 2,
+  "run_url": "https://github.com/Comfy-Org/comfyci-runpod-worker/actions/runs/50432668082",
+  "run_id": 50432668082,
   "env": {
     "cuda": "13.2",
     "custom_nodes_sha256": "01270854f40fe8a184f0615ce3c843b0c7491733a9d1adfd4f1c91134fdf9fac",
@@ -17,12 +17,12 @@
     "image_sha": "9286a6fc28765cca198465b79851e6a36aac86c8",
     "python": "3.13.16 (main, Oct 14 2026, 01:04:01) [Clang 23.1.3 ]",
     "runtime_backends": [
+      "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend tilelang: {'available': False, 'disabled': False, 'unavailable_reason': 'TileLang is not installed', 'capabilities': []}",
+      "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend triton: {'available': True, 'disabled': True, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
+      "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend hip: {'available': False, 'disabled': False, 'unavailable_reason': 'PyTorch ROCm/HIP runtime not available', 'capabilities': []}",
       "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend ascend: {'available': False, 'disabled': False, 'unavailable_reason': \"torch-npu is not installed: No module named 'torch_npu'\", 'capabilities': []}",
       "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend cuda: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_",
-      "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend triton: {'available': True, 'disabled': True, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
-      "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend tilelang: {'available': False, 'disabled': False, 'unavailable_reason': 'TileLang is not installed', 'capabilities': []}",
       "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend eager: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
-      "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend hip: {'available': False, 'disabled': False, 'unavailable_reason': 'PyTorch ROCm/HIP runtime not available', 'capabilities': []}",
       "\u001b[32m[INFO]\u001b[0m pytorch version: 2.15.0+cu132",
       "\u001b[32m[INFO]\u001b[0m Using pytorch attention"
     ],
@@ -93,13 +93,13 @@
       "thumbnail": "flux_dev_t2i_00001_.webp",
       "gpu_name": "cuda:0 NVIDIA GeForce RTX 4090 : cudaMallocAsync",
       "timings": {
-        "checkout_s": 0.01,
-        "pip_s": 0.71,
-        "prompt_exec_s": 109.74,
-        "server_start_s": 5.21
+        "checkout_s": 0,
+        "pip_s": 0.49,
+        "prompt_exec_s": 105.15,
+        "server_start_s": 3.61
       },
-      "vram_peak_mb": 21933.6,
-      "rss_peak_mb": 34326.9,
+      "vram_peak_mb": 21925.6,
+      "rss_peak_mb": 34327.9,
       "comfy_version": "0.49.0",
       "torch_version": "2.15.0+cu132",
       "python_version": "3.13.16 (main, Oct 14 2026, 01:04:01) [Clang 23.1.3 ]",
@@ -111,12 +111,12 @@
         "image_sha": "9286a6fc28765cca198465b79851e6a36aac86c8",
         "python": "3.13.16 (main, Oct 14 2026, 01:04:01) [Clang 23.1.3 ]",
         "runtime_backends": [
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend tilelang: {'available': False, 'disabled': False, 'unavailable_reason': 'TileLang is not installed', 'capabilities': []}",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend triton: {'available': True, 'disabled': True, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend hip: {'available': False, 'disabled': False, 'unavailable_reason': 'PyTorch ROCm/HIP runtime not available', 'capabilities': []}",
           "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend ascend: {'available': False, 'disabled': False, 'unavailable_reason': \"torch-npu is not installed: No module named 'torch_npu'\", 'capabilities': []}",
           "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend cuda: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_",
-          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend triton: {'available': True, 'disabled': True, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
-          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend tilelang: {'available': False, 'disabled': False, 'unavailable_reason': 'TileLang is not installed', 'capabilities': []}",
           "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend eager: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
-          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend hip: {'available': False, 'disabled': False, 'unavailable_reason': 'PyTorch ROCm/HIP runtime not available', 'capabilities': []}",
           "\u001b[32m[INFO]\u001b[0m pytorch version: 2.15.0+cu132",
           "\u001b[32m[INFO]\u001b[0m Using pytorch attention"
         ],
@@ -172,13 +172,13 @@
       "timings": {
         "checkout_s": 0,
         "custom_nodes_pip_s": 0,
-        "custom_nodes_s": 0.03,
-        "pip_s": 0.47,
-        "prompt_exec_s": 33.57,
-        "server_start_s": 3.81
+        "custom_nodes_s": 0.02,
+        "pip_s": 0.53,
+        "prompt_exec_s": 34.07,
+        "server_start_s": 4.41
       },
       "vram_peak_mb": 8259.6,
-      "rss_peak_mb": 9295.1,
+      "rss_peak_mb": 9270.8,
       "comfy_version": "0.49.0",
       "torch_version": "2.15.0+cu132",
       "python_version": "3.13.16 (main, Oct 14 2026, 01:04:01) [Clang 23.1.3 ]",
@@ -190,12 +190,12 @@
         "image_sha": "9286a6fc28765cca198465b79851e6a36aac86c8",
         "python": "3.13.16 (main, Oct 14 2026, 01:04:01) [Clang 23.1.3 ]",
         "runtime_backends": [
-          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend cuda: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_",
-          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend eager: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
-          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend triton: {'available': True, 'disabled': True, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
           "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend ascend: {'available': False, 'disabled': False, 'unavailable_reason': \"torch-npu is not installed: No module named 'torch_npu'\", 'capabilities': []}",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend cuda: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_",
           "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend hip: {'available': False, 'disabled': False, 'unavailable_reason': 'PyTorch ROCm/HIP runtime not available', 'capabilities': []}",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend eager: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
           "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend tilelang: {'available': False, 'disabled': False, 'unavailable_reason': 'TileLang is not installed', 'capabilities': []}",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend triton: {'available': True, 'disabled': True, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
           "\u001b[32m[INFO]\u001b[0m pytorch version: 2.15.0+cu132",
           "\u001b[32m[INFO]\u001b[0m Using pytorch attention"
         ],
@@ -206,7 +206,7 @@
       "custom_nodes": {
         "ComfyUI-Impact-Pack": {
           "import": "ok",
-          "install_s": 0.03,
+          "install_s": 0.02,
           "kind": "git",
           "pip_s": 0,
           "seconds": 0.1,
@@ -268,15 +268,15 @@
       "thumbnail": "kjnodes_sdxl_t2i_00001_.webp",
       "gpu_name": "cuda:0 NVIDIA GeForce RTX 4090 : cudaMallocAsync",
       "timings": {
-        "checkout_s": 0,
+        "checkout_s": 0.01,
         "custom_nodes_pip_s": 0,
-        "custom_nodes_s": 0.02,
-        "pip_s": 0.5,
-        "prompt_exec_s": 30.06,
-        "server_start_s": 3.81
+        "custom_nodes_s": 0.04,
+        "pip_s": 0.73,
+        "prompt_exec_s": 34.2,
+        "server_start_s": 5.22
       },
       "vram_peak_mb": 8097.6,
-      "rss_peak_mb": 8886.9,
+      "rss_peak_mb": 8855.9,
       "comfy_version": "0.49.0",
       "torch_version": "2.15.0+cu132",
       "python_version": "3.13.16 (main, Oct 14 2026, 01:04:01) [Clang 23.1.3 ]",
@@ -288,12 +288,12 @@
         "image_sha": "9286a6fc28765cca198465b79851e6a36aac86c8",
         "python": "3.13.16 (main, Oct 14 2026, 01:04:01) [Clang 23.1.3 ]",
         "runtime_backends": [
-          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend tilelang: {'available': False, 'disabled': False, 'unavailable_reason': 'TileLang is not installed', 'capabilities': []}",
-          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend hip: {'available': False, 'disabled': False, 'unavailable_reason': 'PyTorch ROCm/HIP runtime not available', 'capabilities': []}",
           "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend ascend: {'available': False, 'disabled': False, 'unavailable_reason': \"torch-npu is not installed: No module named 'torch_npu'\", 'capabilities': []}",
-          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend cuda: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_",
           "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend eager: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend cuda: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend hip: {'available': False, 'disabled': False, 'unavailable_reason': 'PyTorch ROCm/HIP runtime not available', 'capabilities': []}",
           "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend triton: {'available': True, 'disabled': True, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend tilelang: {'available': False, 'disabled': False, 'unavailable_reason': 'TileLang is not installed', 'capabilities': []}",
           "\u001b[32m[INFO]\u001b[0m pytorch version: 2.15.0+cu132",
           "\u001b[32m[INFO]\u001b[0m Using pytorch attention"
         ],
@@ -304,7 +304,7 @@
       "custom_nodes": {
         "ComfyUI-KJNodes": {
           "import": "ok",
-          "install_s": 0.02,
+          "install_s": 0.03,
           "kind": "git",
           "pip_s": 0,
           "seconds": 0.1,
@@ -359,11 +359,11 @@
       "timings": {
         "checkout_s": 0.01,
         "pip_s": 0.73,
-        "prompt_exec_s": 63.51,
+        "prompt_exec_s": 63.32,
         "server_start_s": 5.22
       },
       "vram_peak_mb": 18447.6,
-      "rss_peak_mb": 19095.6,
+      "rss_peak_mb": 19094,
       "comfy_version": "0.49.0",
       "torch_version": "2.15.0+cu132",
       "python_version": "3.13.16 (main, Oct 14 2026, 01:04:01) [Clang 23.1.3 ]",
@@ -375,12 +375,12 @@
         "image_sha": "9286a6fc28765cca198465b79851e6a36aac86c8",
         "python": "3.13.16 (main, Oct 14 2026, 01:04:01) [Clang 23.1.3 ]",
         "runtime_backends": [
-          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend eager: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
-          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend hip: {'available': False, 'disabled': False, 'unavailable_reason': 'PyTorch ROCm/HIP runtime not available', 'capabilities': []}",
           "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend cuda: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_",
-          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend tilelang: {'available': False, 'disabled': False, 'unavailable_reason': 'TileLang is not installed', 'capabilities': []}",
-          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend ascend: {'available': False, 'disabled': False, 'unavailable_reason': \"torch-npu is not installed: No module named 'torch_npu'\", 'capabilities': []}",
           "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend triton: {'available': True, 'disabled': True, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend ascend: {'available': False, 'disabled': False, 'unavailable_reason': \"torch-npu is not installed: No module named 'torch_npu'\", 'capabilities': []}",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend tilelang: {'available': False, 'disabled': False, 'unavailable_reason': 'TileLang is not installed', 'capabilities': []}",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend hip: {'available': False, 'disabled': False, 'unavailable_reason': 'PyTorch ROCm/HIP runtime not available', 'capabilities': []}",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend eager: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
           "\u001b[32m[INFO]\u001b[0m pytorch version: 2.15.0+cu132",
           "\u001b[32m[INFO]\u001b[0m Using pytorch attention"
         ],
@@ -440,13 +440,13 @@
       "thumbnail": null,
       "gpu_name": "cuda:0 NVIDIA GeForce RTX 4090 : cudaMallocAsync",
       "timings": {
-        "checkout_s": 1.5,
-        "pip_s": 12.01,
-        "prompt_exec_s": 62.36,
-        "server_start_s": 5.41
+        "checkout_s": 0,
+        "pip_s": 0.49,
+        "prompt_exec_s": 59.46,
+        "server_start_s": 3.61
       },
       "vram_peak_mb": 18273.6,
-      "rss_peak_mb": 21365,
+      "rss_peak_mb": 21323,
       "comfy_version": "0.49.0",
       "torch_version": "2.15.0+cu132",
       "python_version": "3.13.16 (main, Oct 14 2026, 01:04:01) [Clang 23.1.3 ]",
@@ -458,12 +458,12 @@
         "image_sha": "9286a6fc28765cca198465b79851e6a36aac86c8",
         "python": "3.13.16 (main, Oct 14 2026, 01:04:01) [Clang 23.1.3 ]",
         "runtime_backends": [
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend ascend: {'available': False, 'disabled': False, 'unavailable_reason': \"torch-npu is not installed: No module named 'torch_npu'\", 'capabilities': []}",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend cuda: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_",
           "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend triton: {'available': True, 'disabled': True, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
           "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend hip: {'available': False, 'disabled': False, 'unavailable_reason': 'PyTorch ROCm/HIP runtime not available', 'capabilities': []}",
           "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend eager: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
-          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend cuda: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_",
           "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend tilelang: {'available': False, 'disabled': False, 'unavailable_reason': 'TileLang is not installed', 'capabilities': []}",
-          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend ascend: {'available': False, 'disabled': False, 'unavailable_reason': \"torch-npu is not installed: No module named 'torch_npu'\", 'capabilities': []}",
           "\u001b[32m[INFO]\u001b[0m pytorch version: 2.15.0+cu132",
           "\u001b[32m[INFO]\u001b[0m Using pytorch attention"
         ],
@@ -478,9 +478,77 @@
     },
     "llm_qwen3vl_4b_it2t": {
       "workflow_id": "llm_qwen3vl_4b_it2t",
-      "worker_status": "harness_error",
-      "verdict": "infra_error",
-      "error": "CalledProcessError(128, ['git', '-C', '/home/runner/work/_temp/results-checkout', 'sparse-checkout', 'add', 'regression/lanes/py313-torch2.15.0-cu132/runs/master/677c36e228969ff3bb537731f0bda10aad67c355'])",
+      "worker_status": "ok",
+      "verdict": "pass",
+      "detail": null,
+      "vs_golden": {
+        "kind": "text",
+        "files_compared": 1,
+        "file_count_ref": 1,
+        "file_count_cand": 1,
+        "identical": true,
+        "similarity": 1.0,
+        "similarity_basis": "words",
+        "chars_ref": 1163,
+        "chars_cand": 1163,
+        "lines_ref": 16,
+        "lines_cand": 16
+      },
+      "vs_previous": {
+        "kind": "text",
+        "files_compared": 1,
+        "file_count_ref": 1,
+        "file_count_cand": 1,
+        "identical": true,
+        "similarity": 1.0,
+        "similarity_basis": "words",
+        "chars_ref": 1163,
+        "chars_cand": 1163,
+        "lines_ref": 16,
+        "lines_cand": 16
+      },
+      "thresholds_used": null,
+      "golden_tag": "de95f0946742",
+      "previous_commit": "677c36e228969ff3bb537731f0bda10aad67c355",
+      "previous_verdict": "pass",
+      "figures": false,
+      "output_sha256": "545e181a9066a77f5eeac5a1faad5caab496dbcd3f733a8d7db8e508736de66f",
+      "thumbnail": null,
+      "gpu_name": "cuda:0 NVIDIA GeForce RTX 4090 : cudaMallocAsync",
+      "timings": {
+        "checkout_s": 0,
+        "pip_s": 0.5,
+        "prompt_exec_s": 20.05,
+        "server_start_s": 3.61
+      },
+      "vram_peak_mb": 6497.6,
+      "rss_peak_mb": 6941.2,
+      "comfy_version": "0.49.0",
+      "torch_version": "2.15.0+cu132",
+      "python_version": "3.13.16 (main, Oct 14 2026, 01:04:01) [Clang 23.1.3 ]",
+      "env": {
+        "cuda": "13.2",
+        "custom_nodes_sha256": "01270854f40fe8a184f0615ce3c843b0c7491733a9d1adfd4f1c91134fdf9fac",
+        "driver_version": "595.112.13",
+        "image": "cu132-t2150",
+        "image_sha": "9286a6fc28765cca198465b79851e6a36aac86c8",
+        "python": "3.13.16 (main, Oct 14 2026, 01:04:01) [Clang 23.1.3 ]",
+        "runtime_backends": [
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend cuda: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend tilelang: {'available': False, 'disabled': False, 'unavailable_reason': 'TileLang is not installed', 'capabilities': []}",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend ascend: {'available': False, 'disabled': False, 'unavailable_reason': \"torch-npu is not installed: No module named 'torch_npu'\", 'capabilities': []}",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend hip: {'available': False, 'disabled': False, 'unavailable_reason': 'PyTorch ROCm/HIP runtime not available', 'capabilities': []}",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend triton: {'available': True, 'disabled': True, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend eager: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
+          "\u001b[32m[INFO]\u001b[0m pytorch version: 2.15.0+cu132",
+          "\u001b[32m[INFO]\u001b[0m Using pytorch attention"
+        ],
+        "torch": "2.15.0+cu132",
+        "torch_index": "https://download.pytorch.org/whl/cu132",
+        "torch_spec": "torch==2.15.0 torchvision==0.29.2"
+      },
+      "custom_nodes": null,
+      "output_kind": "text",
       "prior_verdict": "pass",
       "prior_commit": "677c36e228969ff3bb537731f0bda10aad67c355"
     },
@@ -527,12 +595,12 @@
       "gpu_name": "cuda:0 NVIDIA GeForce RTX 4090 : cudaMallocAsync",
       "timings": {
         "checkout_s": 0,
-        "pip_s": 0.47,
-        "prompt_exec_s": 39.49,
+        "pip_s": 0.49,
+        "prompt_exec_s": 42.74,
         "server_start_s": 3.61
       },
       "vram_peak_mb": 13413.6,
-      "rss_peak_mb": 13993.3,
+      "rss_peak_mb": 14021.4,
       "comfy_version": "0.49.0",
       "torch_version": "2.15.0+cu132",
       "python_version": "3.13.16 (main, Oct 14 2026, 01:04:01) [Clang 23.1.3 ]",
@@ -544,12 +612,12 @@
         "image_sha": "9286a6fc28765cca198465b79851e6a36aac86c8",
         "python": "3.13.16 (main, Oct 14 2026, 01:04:01) [Clang 23.1.3 ]",
         "runtime_backends": [
-          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend cuda: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_",
-          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend hip: {'available': False, 'disabled': False, 'unavailable_reason': 'PyTorch ROCm/HIP runtime not available', 'capabilities': []}",
-          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend eager: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
-          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend ascend: {'available': False, 'disabled': False, 'unavailable_reason': \"torch-npu is not installed: No module named 'torch_npu'\", 'capabilities': []}",
-          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend triton: {'available': True, 'disabled': True, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
           "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend tilelang: {'available': False, 'disabled': False, 'unavailable_reason': 'TileLang is not installed', 'capabilities': []}",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend ascend: {'available': False, 'disabled': False, 'unavailable_reason': \"torch-npu is not installed: No module named 'torch_npu'\", 'capabilities': []}",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend eager: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend hip: {'available': False, 'disabled': False, 'unavailable_reason': 'PyTorch ROCm/HIP runtime not available', 'capabilities': []}",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend cuda: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend triton: {'available': True, 'disabled': True, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
           "\u001b[32m[INFO]\u001b[0m pytorch version: 2.15.0+cu132",
           "\u001b[32m[INFO]\u001b[0m Using pytorch attention"
         ],
@@ -603,15 +671,15 @@
       "thumbnail": "manager_import_smoke_00001_.webp",
       "gpu_name": "cuda:0 NVIDIA GeForce RTX 4090 : cudaMallocAsync",
       "timings": {
-        "checkout_s": 0.01,
+        "checkout_s": 0,
         "custom_nodes_pip_s": 0,
         "custom_nodes_s": 0.01,
-        "pip_s": 0.73,
+        "pip_s": 0.48,
         "prompt_exec_s": 0.5,
-        "server_start_s": 6.62
+        "server_start_s": 4.41
       },
       "vram_peak_mb": 1321.6,
-      "rss_peak_mb": 1011,
+      "rss_peak_mb": 1012,
       "comfy_version": "0.49.0",
       "torch_version": "2.15.0+cu132",
       "python_version": "3.13.16 (main, Oct 14 2026, 01:04:01) [Clang 23.1.3 ]",
@@ -623,10 +691,10 @@
         "image_sha": "9286a6fc28765cca198465b79851e6a36aac86c8",
         "python": "3.13.16 (main, Oct 14 2026, 01:04:01) [Clang 23.1.3 ]",
         "runtime_backends": [
-          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend hip: {'available': False, 'disabled': False, 'unavailable_reason': 'PyTorch ROCm/HIP runtime not available', 'capabilities': []}",
           "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend eager: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
-          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend cuda: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_",
           "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend tilelang: {'available': False, 'disabled': False, 'unavailable_reason': 'TileLang is not installed', 'capabilities': []}",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend hip: {'available': False, 'disabled': False, 'unavailable_reason': 'PyTorch ROCm/HIP runtime not available', 'capabilities': []}",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend cuda: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_",
           "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend triton: {'available': True, 'disabled': True, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
           "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend ascend: {'available': False, 'disabled': False, 'unavailable_reason': \"torch-npu is not installed: No module named 'torch_npu'\", 'capabilities': []}",
           "\u001b[32m[INFO]\u001b[0m pytorch version: 2.15.0+cu132",
@@ -639,7 +707,7 @@
       "custom_nodes": {
         "ComfyUI-Manager": {
           "import": "ok",
-          "install_s": 0,
+          "install_s": 0.01,
           "kind": "pip",
           "pip_s": 0,
           "seconds": null,
@@ -693,12 +761,12 @@
       "gpu_name": "cuda:0 NVIDIA GeForce RTX 4090 : cudaMallocAsync",
       "timings": {
         "checkout_s": 0.01,
-        "pip_s": 0.74,
-        "prompt_exec_s": 29.64,
-        "server_start_s": 5.22
+        "pip_s": 0.48,
+        "prompt_exec_s": 28.56,
+        "server_start_s": 3.61
       },
       "vram_peak_mb": 8953.6,
-      "rss_peak_mb": 9742.8,
+      "rss_peak_mb": 9742.7,
       "comfy_version": "0.49.0",
       "torch_version": "2.15.0+cu132",
       "python_version": "3.13.16 (main, Oct 14 2026, 01:04:01) [Clang 23.1.3 ]",
@@ -711,11 +779,11 @@
         "python": "3.13.16 (main, Oct 14 2026, 01:04:01) [Clang 23.1.3 ]",
         "runtime_backends": [
           "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend cuda: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_",
-          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend ascend: {'available': False, 'disabled': False, 'unavailable_reason': \"torch-npu is not installed: No module named 'torch_npu'\", 'capabilities': []}",
           "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend eager: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
           "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend hip: {'available': False, 'disabled': False, 'unavailable_reason': 'PyTorch ROCm/HIP runtime not available', 'capabilities': []}",
           "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend tilelang: {'available': False, 'disabled': False, 'unavailable_reason': 'TileLang is not installed', 'capabilities': []}",
           "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend triton: {'available': True, 'disabled': True, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend ascend: {'available': False, 'disabled': False, 'unavailable_reason': \"torch-npu is not installed: No module named 'torch_npu'\", 'capabilities': []}",
           "\u001b[32m[INFO]\u001b[0m pytorch version: 2.15.0+cu132",
           "\u001b[32m[INFO]\u001b[0m Using pytorch attention"
         ],
@@ -770,12 +838,12 @@
       "gpu_name": "cuda:0 NVIDIA GeForce RTX 4090 : cudaMallocAsync",
       "timings": {
         "checkout_s": 0.01,
-        "pip_s": 0.45,
-        "prompt_exec_s": 58.34,
-        "server_start_s": 3.61
+        "pip_s": 0.72,
+        "prompt_exec_s": 60.1,
+        "server_start_s": 5.22
       },
-      "vram_peak_mb": 17485.6,
-      "rss_peak_mb": 18245.1,
+      "vram_peak_mb": 17517.6,
+      "rss_peak_mb": 18251.5,
       "comfy_version": "0.49.0",
       "torch_version": "2.15.0+cu132",
       "python_version": "3.13.16 (main, Oct 14 2026, 01:04:01) [Clang 23.1.3 ]",
@@ -787,11 +855,11 @@
         "image_sha": "9286a6fc28765cca198465b79851e6a36aac86c8",
         "python": "3.13.16 (main, Oct 14 2026, 01:04:01) [Clang 23.1.3 ]",
         "runtime_backends": [
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend eager: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
           "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend cuda: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_",
-          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend hip: {'available': False, 'disabled': False, 'unavailable_reason': 'PyTorch ROCm/HIP runtime not available', 'capabilities': []}",
           "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend triton: {'available': True, 'disabled': True, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
           "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend ascend: {'available': False, 'disabled': False, 'unavailable_reason': \"torch-npu is not installed: No module named 'torch_npu'\", 'capabilities': []}",
-          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend eager: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend hip: {'available': False, 'disabled': False, 'unavailable_reason': 'PyTorch ROCm/HIP runtime not available', 'capabilities': []}",
           "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend tilelang: {'available': False, 'disabled': False, 'unavailable_reason': 'TileLang is not installed', 'capabilities': []}",
           "\u001b[32m[INFO]\u001b[0m pytorch version: 2.15.0+cu132",
           "\u001b[32m[INFO]\u001b[0m Using pytorch attention"
@@ -846,13 +914,13 @@
       "thumbnail": "qwen_image_2_1_t2i_00001_.webp",
       "gpu_name": "cuda:0 NVIDIA GeForce RTX 4090 : cudaMallocAsync",
       "timings": {
-        "checkout_s": 0,
-        "pip_s": 0.48,
-        "prompt_exec_s": 45.85,
-        "server_start_s": 3.41
+        "checkout_s": 0.01,
+        "pip_s": 0.73,
+        "prompt_exec_s": 51.52,
+        "server_start_s": 5.02
       },
       "vram_peak_mb": 16267.6,
-      "rss_peak_mb": 16933.9,
+      "rss_peak_mb": 16902.9,
       "comfy_version": "0.49.0",
       "torch_version": "2.15.0+cu132",
       "python_version": "3.13.16 (main, Oct 14 2026, 01:04:01) [Clang 23.1.3 ]",
@@ -865,11 +933,11 @@
         "python": "3.13.16 (main, Oct 14 2026, 01:04:01) [Clang 23.1.3 ]",
         "runtime_backends": [
           "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend ascend: {'available': False, 'disabled': False, 'unavailable_reason': \"torch-npu is not installed: No module named 'torch_npu'\", 'capabilities': []}",
-          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend eager: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
-          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend cuda: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_",
           "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend hip: {'available': False, 'disabled': False, 'unavailable_reason': 'PyTorch ROCm/HIP runtime not available', 'capabilities': []}",
-          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend triton: {'available': True, 'disabled': True, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend eager: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
           "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend tilelang: {'available': False, 'disabled': False, 'unavailable_reason': 'TileLang is not installed', 'capabilities': []}",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend cuda: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend triton: {'available': True, 'disabled': True, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
           "\u001b[32m[INFO]\u001b[0m pytorch version: 2.15.0+cu132",
           "\u001b[32m[INFO]\u001b[0m Using pytorch attention"
         ],
@@ -923,13 +991,13 @@
       "thumbnail": "qwen_image_2_1_turbo_t2i_00001_.webp",
       "gpu_name": "cuda:0 NVIDIA GeForce RTX 4090 : cudaMallocAsync",
       "timings": {
-        "checkout_s": 1.44,
-        "pip_s": 13.65,
-        "prompt_exec_s": 49.12,
-        "server_start_s": 6.01
+        "checkout_s": 0,
+        "pip_s": 0.49,
+        "prompt_exec_s": 44.35,
+        "server_start_s": 3.41
       },
       "vram_peak_mb": 16267.6,
-      "rss_peak_mb": 16970.3,
+      "rss_peak_mb": 16930.9,
       "comfy_version": "0.49.0",
       "torch_version": "2.15.0+cu132",
       "python_version": "3.13.16 (main, Oct 14 2026, 01:04:01) [Clang 23.1.3 ]",
@@ -941,12 +1009,12 @@
         "image_sha": "9286a6fc28765cca198465b79851e6a36aac86c8",
         "python": "3.13.16 (main, Oct 14 2026, 01:04:01) [Clang 23.1.3 ]",
         "runtime_backends": [
-          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend hip: {'available': False, 'disabled': False, 'unavailable_reason': 'PyTorch ROCm/HIP runtime not available', 'capabilities': []}",
-          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend tilelang: {'available': False, 'disabled': False, 'unavailable_reason': 'TileLang is not installed', 'capabilities': []}",
-          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend eager: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
           "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend triton: {'available': True, 'disabled': True, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend hip: {'available': False, 'disabled': False, 'unavailable_reason': 'PyTorch ROCm/HIP runtime not available', 'capabilities': []}",
           "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend cuda: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_",
           "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend ascend: {'available': False, 'disabled': False, 'unavailable_reason': \"torch-npu is not installed: No module named 'torch_npu'\", 'capabilities': []}",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend eager: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend tilelang: {'available': False, 'disabled': False, 'unavailable_reason': 'TileLang is not installed', 'capabilities': []}",
           "\u001b[32m[INFO]\u001b[0m pytorch version: 2.15.0+cu132",
           "\u001b[32m[INFO]\u001b[0m Using pytorch attention"
         ],
@@ -1001,12 +1069,12 @@
       "gpu_name": "cuda:0 NVIDIA GeForce RTX 4090 : cudaMallocAsync",
       "timings": {
         "checkout_s": 0,
-        "pip_s": 0.45,
-        "prompt_exec_s": 30.56,
-        "server_start_s": 3.41
+        "pip_s": 0.48,
+        "prompt_exec_s": 30.05,
+        "server_start_s": 3.61
       },
       "vram_peak_mb": 8097.6,
-      "rss_peak_mb": 8797.9,
+      "rss_peak_mb": 8797.8,
       "comfy_version": "0.49.0",
       "torch_version": "2.15.0+cu132",
       "python_version": "3.13.16 (main, Oct 14 2026, 01:04:01) [Clang 23.1.3 ]",
@@ -1018,12 +1086,12 @@
         "image_sha": "9286a6fc28765cca198465b79851e6a36aac86c8",
         "python": "3.13.16 (main, Oct 14 2026, 01:04:01) [Clang 23.1.3 ]",
         "runtime_backends": [
-          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend hip: {'available': False, 'disabled': False, 'unavailable_reason': 'PyTorch ROCm/HIP runtime not available', 'capabilities': []}",
-          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend eager: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
           "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend ascend: {'available': False, 'disabled': False, 'unavailable_reason': \"torch-npu is not installed: No module named 'torch_npu'\", 'capabilities': []}",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend hip: {'available': False, 'disabled': False, 'unavailable_reason': 'PyTorch ROCm/HIP runtime not available', 'capabilities': []}",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend cuda: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_",
           "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend triton: {'available': True, 'disabled': True, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
           "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend tilelang: {'available': False, 'disabled': False, 'unavailable_reason': 'TileLang is not installed', 'capabilities': []}",
-          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend cuda: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend eager: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
           "\u001b[32m[INFO]\u001b[0m pytorch version: 2.15.0+cu132",
           "\u001b[32m[INFO]\u001b[0m Using pytorch attention"
         ],
@@ -1079,10 +1147,10 @@
       "timings": {
         "checkout_s": 0.01,
         "custom_nodes_pip_s": 0,
-        "custom_nodes_s": 0.02,
-        "pip_s": 0.72,
-        "prompt_exec_s": 0.53,
-        "server_start_s": 5.21
+        "custom_nodes_s": 0.03,
+        "pip_s": 0.7,
+        "prompt_exec_s": 0.55,
+        "server_start_s": 5.22
       },
       "vram_peak_mb": 1321.6,
       "rss_peak_mb": 1018.6,
@@ -1097,12 +1165,12 @@
         "image_sha": "9286a6fc28765cca198465b79851e6a36aac86c8",
         "python": "3.13.16 (main, Oct 14 2026, 01:04:01) [Clang 23.1.3 ]",
         "runtime_backends": [
-          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend hip: {'available': False, 'disabled': False, 'unavailable_reason': 'PyTorch ROCm/HIP runtime not available', 'capabilities': []}",
           "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend cuda: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_",
-          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend eager: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
-          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend ascend: {'available': False, 'disabled': False, 'unavailable_reason': \"torch-npu is not installed: No module named 'torch_npu'\", 'capabilities': []}",
           "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend tilelang: {'available': False, 'disabled': False, 'unavailable_reason': 'TileLang is not installed', 'capabilities': []}",
           "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend triton: {'available': True, 'disabled': True, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend hip: {'available': False, 'disabled': False, 'unavailable_reason': 'PyTorch ROCm/HIP runtime not available', 'capabilities': []}",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend ascend: {'available': False, 'disabled': False, 'unavailable_reason': \"torch-npu is not installed: No module named 'torch_npu'\", 'capabilities': []}",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend eager: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
           "\u001b[32m[INFO]\u001b[0m pytorch version: 2.15.0+cu132",
           "\u001b[32m[INFO]\u001b[0m Using pytorch attention"
         ],
@@ -1113,10 +1181,10 @@
       "custom_nodes": {
         "ComfyUI-VideoHelperSuite": {
           "import": "ok",
-          "install_s": 0.02,
+          "install_s": 0.03,
           "kind": "git",
           "pip_s": 0,
-          "seconds": 0.1,
+          "seconds": 0,
           "sha": "115de7a9d9e34410cffb9ecfd268e993b11a50fb",
           "source": "cache"
         }
@@ -1166,13 +1234,13 @@
       "thumbnail": "z_image_turbo_t2i_00001_.webp",
       "gpu_name": "cuda:0 NVIDIA GeForce RTX 4090 : cudaMallocAsync",
       "timings": {
-        "checkout_s": 0,
+        "checkout_s": 0.01,
         "pip_s": 0.54,
-        "prompt_exec_s": 58.16,
-        "server_start_s": 3.61
+        "prompt_exec_s": 63.63,
+        "server_start_s": 4.01
       },
       "vram_peak_mb": 21043.6,
-      "rss_peak_mb": 21730.5,
+      "rss_peak_mb": 21701.3,
       "comfy_version": "0.49.0",
       "torch_version": "2.15.0+cu132",
       "python_version": "3.13.16 (main, Oct 14 2026, 01:04:01) [Clang 23.1.3 ]",
@@ -1184,12 +1252,12 @@
         "image_sha": "9286a6fc28765cca198465b79851e6a36aac86c8",
         "python": "3.13.16 (main, Oct 14 2026, 01:04:01) [Clang 23.1.3 ]",
         "runtime_backends": [
-          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend tilelang: {'available': False, 'disabled': False, 'unavailable_reason': 'TileLang is not installed', 'capabilities': []}",
-          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend ascend: {'available': False, 'disabled': False, 'unavailable_reason': \"torch-npu is not installed: No module named 'torch_npu'\", 'capabilities': []}",
-          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend triton: {'available': True, 'disabled': True, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
-          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend eager: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
           "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend cuda: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend eager: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend triton: {'available': True, 'disabled': True, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope",
           "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend hip: {'available': False, 'disabled': False, 'unavailable_reason': 'PyTorch ROCm/HIP runtime not available', 'capabilities': []}",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend ascend: {'available': False, 'disabled': False, 'unavailable_reason': \"torch-npu is not installed: No module named 'torch_npu'\", 'capabilities': []}",
+          "\u001b[32m[INFO]\u001b[0m Found comfy_kitchen backend tilelang: {'available': False, 'disabled': False, 'unavailable_reason': 'TileLang is not installed', 'capabilities': []}",
           "\u001b[32m[INFO]\u001b[0m pytorch version: 2.15.0+cu132",
           "\u001b[32m[INFO]\u001b[0m Using pytorch attention"
         ],
