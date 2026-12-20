@@ -1,0 +1,29 @@
+{
+  "verdict": "pass",
+  "detail": null,
+  "vs_golden": null,
+  "vs_previous": null,
+  "thresholds_used": null,
+  "golden_tag": null,
+  "previous_commit": null,
+  "previous_verdict": null,
+  "previous_golden_tag": null,
+  "figures": false,
+  "level": "smoke",
+  "smoke": {
+    "files": [
+      {
+        "name": "moss_image_t2i_00001_.png",
+        "type": "image",
+        "bytes": 1750239,
+        "sha256": "2bcd99fee5f573d637e7474ffabaf2ba6647a4e8933fb33f4f03487ba2b4586b",
+        "width": 1024,
+        "height": 1024,
+        "std": 67.04,
+        "flat_share": 0.0233
+      }
+    ],
+    "problems": [],
+    "notes": []
+  }
+}

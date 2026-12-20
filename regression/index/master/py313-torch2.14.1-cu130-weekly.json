@@ -3,18 +3,130 @@
   "branch": "master",
   "lane": "py313-torch2.14.1-cu130-weekly",
   "layout": 2,
-  "generated_ts": 1797132893,
-  "count": 2,
+  "generated_ts": 1797737215,
+  "count": 3,
   "shards": [
     "2026-12"
   ],
   "latest": {
-    "commit": "6fe8a34635f29664a0e2b12cc135c4426fe24dda",
-    "run_ts": 1797132892,
+    "commit": "3c786618c44d24ee483cc5a5ca9f943e10a8ee3a",
+    "run_ts": 1797737215,
     "overall": "pass"
   },
   "first_bad": {},
   "entries": [
+    {
+      "c": "3c786618c44d24ee483cc5a5ca9f943e10a8ee3a",
+      "t": 1797737215,
+      "o": "pass",
+      "infra": false,
+      "run": 50575171634,
+      "run_repo": "Comfy-Org/comfyci-runpod-worker",
+      "cv": "0.49.0",
+      "lane": "py313-torch2.14.1-cu130-weekly",
+      "layout": 2,
+      "m": {
+        "s": "Fallback to conv2d if possible. It's faster on AMD and some Nvidia GPUs. (#18594)",
+        "a": "comfyanonymous",
+        "pr": 18594,
+        "ct": 1797728394,
+        "pt": "Fallback to conv2d if possible. It's faster on AMD and some Nvidia GPUs.",
+        "pa": "comfyanonymous",
+        "av": "https://avatars.githubusercontent.com/u/121283862?v=4"
+      },
+      "prev": "6fe8a34635f29664a0e2b12cc135c4426fe24dda",
+      "range": {
+        "n": 57,
+        "url": "https://github.com/Comfy-Org/ComfyUI/compare/6fe8a34635f29664a0e2b12cc135c4426fe24dda...3c786618c44d24ee483cc5a5ca9f943e10a8ee3a"
+      },
+      "w": {
+        "flux3_klein_t2i": {
+          "v": "pass",
+          "d": null,
+          "sha": "1d5623394f0aff97a888e4a2c8906425ba3b632057754c76727a3d76a65bd577",
+          "mse": null,
+          "psnr": null,
+          "pct": null,
+          "pv": null,
+          "exec": 21.45,
+          "vram": 16723.6,
+          "g": null,
+          "th": "flux3_klein_t2i_00001_.webp",
+          "l": "smoke"
+        },
+        "krea2_turbo_t2i_weekly": {
+          "v": "pass",
+          "d": null,
+          "sha": "2f7a86906c038b8ac4f27e7ae540768a801e82186238482fdea22173e65535af",
+          "mse": null,
+          "psnr": null,
+          "pct": null,
+          "pv": null,
+          "exec": 62.29,
+          "vram": 18549.6,
+          "g": null,
+          "th": "krea2_turbo_t2i_weekly_00001_.webp",
+          "l": "smoke"
+        },
+        "minimax_h3_image_t2i": {
+          "v": "pass",
+          "d": null,
+          "sha": "3ed25a3d66c48065d76ccc01cd6b7e4d5c6412bb1398e4d0fb7e6fd8f3663ffc",
+          "mse": null,
+          "psnr": null,
+          "pct": null,
+          "pv": null,
+          "exec": 61.76,
+          "vram": 24173.6,
+          "g": null,
+          "th": "minimax_h3_image_t2i_00001_.webp",
+          "l": "smoke"
+        },
+        "moss_image_t2i": {
+          "v": "pass",
+          "d": null,
+          "sha": "2bcd99fee5f573d637e7474ffabaf2ba6647a4e8933fb33f4f03487ba2b4586b",
+          "mse": null,
+          "psnr": null,
+          "pct": null,
+          "pv": null,
+          "exec": 17.88,
+          "vram": 12975.6,
+          "g": null,
+          "th": "moss_image_t2i_00001_.webp",
+          "l": "smoke"
+        },
+        "p_h3_t2i": {
+          "v": "pass",
+          "d": null,
+          "sha": "f3388f93cf5e84cb8b5136170e4c3e905b494f64533c25b0dde42369b540a169",
+          "mse": null,
+          "psnr": null,
+          "pct": null,
+          "pv": null,
+          "exec": 23.06,
+          "vram": 23789.6,
+          "g": null,
+          "th": "p_h3_t2i_00001_.webp",
+          "l": "smoke"
+        },
+        "qwen_image_edit_2509": {
+          "v": "pass",
+          "d": null,
+          "sha": "ca947b822b2edefa28c6cab625e4f81ffadabb532958f7a5b6031db7ffadf477",
+          "mse": null,
+          "psnr": null,
+          "pct": null,
+          "pv": null,
+          "exec": 15.24,
+          "vram": 22911.6,
+          "g": null,
+          "th": "qwen_image_edit_2509_00001_.webp",
+          "l": "smoke"
+        }
+      },
+      "s": null
+    },
     {
       "c": "6fe8a34635f29664a0e2b12cc135c4426fe24dda",
       "t": 1797132892,
