@@ -3,19 +3,88 @@
   "branch": "master",
   "lane": "py313-torch2.14.1-cu130-nightly",
   "layout": 2,
-  "generated_ts": 1797729788,
-  "count": 20,
+  "generated_ts": 1797902682,
+  "count": 21,
   "shards": [
     "2026-11",
     "2026-12"
   ],
   "latest": {
-    "commit": "3c786618c44d24ee483cc5a5ca9f943e10a8ee3a",
-    "run_ts": 1797729787,
+    "commit": "ae9140a429035ad1b260f321943ae4a1bb08aba6",
+    "run_ts": 1797902681,
     "overall": "pass"
   },
   "first_bad": {},
   "entries": [
+    {
+      "c": "ae9140a429035ad1b260f321943ae4a1bb08aba6",
+      "t": 1797902681,
+      "o": "pass",
+      "infra": false,
+      "run": 50943739562,
+      "run_repo": "Comfy-Org/comfyci-runpod-worker",
+      "cv": "0.49.0",
+      "lane": "py313-torch2.14.1-cu130-nightly",
+      "layout": 2,
+      "m": {
+        "s": "[Partner Nodes] feat(Topaz): add Starlight 2.7 and Hyperion 3 models (#18574)",
+        "a": "bigcat88",
+        "pr": 18574,
+        "ct": 1797896396,
+        "pt": "[Partner Nodes] feat(Topaz): add Starlight 2.7 and Hyperion 3 models",
+        "pa": "bigcat88",
+        "av": "https://avatars.githubusercontent.com/u/13381981?v=4"
+      },
+      "prev": "3c786618c44d24ee483cc5a5ca9f943e10a8ee3a",
+      "range": {
+        "n": 8,
+        "url": "https://github.com/Comfy-Org/ComfyUI/compare/3c786618c44d24ee483cc5a5ca9f943e10a8ee3a...ae9140a429035ad1b260f321943ae4a1bb08aba6"
+      },
+      "w": {
+        "ace_step_15_t2a": {
+          "v": "pass",
+          "d": null,
+          "sha": "f9e18eaf1acccd077b3358debbdb574cc393c647b62ff19c3d766d6a771e5d77",
+          "mse": null,
+          "psnr": null,
+          "pct": null,
+          "pv": null,
+          "exec": 48.19,
+          "vram": 11083.6,
+          "g": null,
+          "th": null,
+          "k": "audio",
+          "l": "smoke"
+        },
+        "hunyuan3d_2_1_t23d": {
+          "v": "pass",
+          "d": null,
+          "sha": "da39c873336e79a3e1acd94c01700db285c57882a8ca33d700efd5e232109018",
+          "mse": 0.0,
+          "psnr": null,
+          "pct": 0.0,
+          "pv": true,
+          "exec": 132.2,
+          "vram": 23013.6,
+          "g": "4648fda4ce59",
+          "th": "hunyuan3d_2_1_t23d_00001_.webp"
+        },
+        "hunyuan3d_2_mv_turbo_mv23d": {
+          "v": "pass",
+          "d": null,
+          "sha": "a3c985d03c91ecd1493d4947905be35121a9da5be5692fe33a65373b849c2f01",
+          "mse": 0.0,
+          "psnr": null,
+          "pct": 0.0,
+          "pv": true,
+          "exec": 36.52,
+          "vram": 6323.6,
+          "g": "4648fda4ce59",
+          "th": "hunyuan3d_2_mv_turbo_mv23d_00001_.webp"
+        }
+      },
+      "s": null
+    },
     {
       "c": "3c786618c44d24ee483cc5a5ca9f943e10a8ee3a",
       "t": 1797729787,
