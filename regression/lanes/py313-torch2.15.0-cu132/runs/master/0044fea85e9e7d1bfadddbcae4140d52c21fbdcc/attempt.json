@@ -1,0 +1,8 @@
+{
+  "commit": "0044fea85e9e7d1bfadddbcae4140d52c21fbdcc",
+  "branch": "master",
+  "lane": "py313-torch2.15.0-cu132",
+  "attempt": 1,
+  "started_ts": 1798040232,
+  "run_url": "https://github.com/Comfy-Org/comfyci-runpod-worker/actions/runs/51370809802"
+}
