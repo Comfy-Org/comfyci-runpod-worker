@@ -5,6 +5,72 @@
   "shard": "2026-12",
   "entries": [
     {
+      "c": "908b255d84823bcd8449ce149bdd1ef3706a6490",
+      "t": 1797989097,
+      "o": "pass",
+      "infra": false,
+      "run": 51217357471,
+      "run_repo": "Comfy-Org/comfyci-runpod-worker",
+      "cv": "0.50.0",
+      "lane": "py313-torch2.14.1-cu130-nightly",
+      "layout": 2,
+      "m": {
+        "s": "ComfyUI v0.50.0",
+        "a": "comfyanonymous",
+        "pr": null,
+        "ct": 1797970153
+      },
+      "prev": "ae9140a429035ad1b260f321943ae4a1bb08aba6",
+      "range": {
+        "n": 10,
+        "url": "https://github.com/Comfy-Org/ComfyUI/compare/ae9140a429035ad1b260f321943ae4a1bb08aba6...908b255d84823bcd8449ce149bdd1ef3706a6490"
+      },
+      "w": {
+        "ace_step_15_t2a": {
+          "v": "pass",
+          "d": null,
+          "sha": "f9e18eaf1acccd077b3358debbdb574cc393c647b62ff19c3d766d6a771e5d77",
+          "mse": null,
+          "psnr": null,
+          "pct": null,
+          "pv": null,
+          "exec": 47.38,
+          "vram": 11083.6,
+          "g": null,
+          "th": null,
+          "k": "audio",
+          "l": "smoke"
+        },
+        "hunyuan3d_2_1_t23d": {
+          "v": "pass",
+          "d": null,
+          "sha": "da39c873336e79a3e1acd94c01700db285c57882a8ca33d700efd5e232109018",
+          "mse": 0.0,
+          "psnr": null,
+          "pct": 0.0,
+          "pv": true,
+          "exec": 115.77,
+          "vram": 23077.6,
+          "g": "4648fda4ce59",
+          "th": "hunyuan3d_2_1_t23d_00001_.webp"
+        },
+        "hunyuan3d_2_mv_turbo_mv23d": {
+          "v": "pass",
+          "d": null,
+          "sha": "a3c985d03c91ecd1493d4947905be35121a9da5be5692fe33a65373b849c2f01",
+          "mse": 0.0,
+          "psnr": null,
+          "pct": 0.0,
+          "pv": true,
+          "exec": 35.48,
+          "vram": 6323.6,
+          "g": "4648fda4ce59",
+          "th": "hunyuan3d_2_mv_turbo_mv23d_00001_.webp"
+        }
+      },
+      "s": null
+    },
+    {
       "c": "ae9140a429035ad1b260f321943ae4a1bb08aba6",
       "t": 1797902681,
       "o": "pass",
