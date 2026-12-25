@@ -3,19 +3,88 @@
   "branch": "master",
   "lane": "py313-torch2.14.1-cu130-nightly",
   "layout": 2,
-  "generated_ts": 1798075455,
-  "count": 23,
+  "generated_ts": 1798161826,
+  "count": 24,
   "shards": [
     "2026-11",
     "2026-12"
   ],
   "latest": {
-    "commit": "d4cc7afb428f4ccb51ba8392c7e107e53a308e72",
-    "run_ts": 1798075454,
+    "commit": "f9d2c1082613bce3cbf0c41a8285bc6a91a9f9a6",
+    "run_ts": 1798161826,
     "overall": "pass"
   },
   "first_bad": {},
   "entries": [
+    {
+      "c": "f9d2c1082613bce3cbf0c41a8285bc6a91a9f9a6",
+      "t": 1798161826,
+      "o": "pass",
+      "infra": false,
+      "run": 51700908784,
+      "run_repo": "Comfy-Org/comfyci-runpod-worker",
+      "cv": "0.50.0",
+      "lane": "py313-torch2.14.1-cu130-nightly",
+      "layout": 2,
+      "m": {
+        "s": "Update readme with some new models. (#18673)",
+        "a": "comfyanonymous",
+        "pr": 18673,
+        "ct": 1798146933,
+        "pt": "Update readme with some new models.",
+        "pa": "comfyanonymous",
+        "av": "https://avatars.githubusercontent.com/u/121283862?v=4"
+      },
+      "prev": "d4cc7afb428f4ccb51ba8392c7e107e53a308e72",
+      "range": {
+        "n": 4,
+        "url": "https://github.com/Comfy-Org/ComfyUI/compare/d4cc7afb428f4ccb51ba8392c7e107e53a308e72...f9d2c1082613bce3cbf0c41a8285bc6a91a9f9a6"
+      },
+      "w": {
+        "ace_step_15_t2a": {
+          "v": "pass",
+          "d": null,
+          "sha": "f9e18eaf1acccd077b3358debbdb574cc393c647b62ff19c3d766d6a771e5d77",
+          "mse": null,
+          "psnr": null,
+          "pct": null,
+          "pv": null,
+          "exec": 36.8,
+          "vram": 11083.6,
+          "g": null,
+          "th": null,
+          "k": "audio",
+          "l": "smoke"
+        },
+        "hunyuan3d_2_1_t23d": {
+          "v": "pass",
+          "d": null,
+          "sha": "da39c873336e79a3e1acd94c01700db285c57882a8ca33d700efd5e232109018",
+          "mse": 0.0,
+          "psnr": null,
+          "pct": 0.0,
+          "pv": true,
+          "exec": 95.31,
+          "vram": 23013.6,
+          "g": "4648fda4ce59",
+          "th": "hunyuan3d_2_1_t23d_00001_.webp"
+        },
+        "hunyuan3d_2_mv_turbo_mv23d": {
+          "v": "pass",
+          "d": null,
+          "sha": "a3c985d03c91ecd1493d4947905be35121a9da5be5692fe33a65373b849c2f01",
+          "mse": 0.0,
+          "psnr": null,
+          "pct": 0.0,
+          "pv": true,
+          "exec": 29.72,
+          "vram": 6323.6,
+          "g": "4648fda4ce59",
+          "th": "hunyuan3d_2_mv_turbo_mv23d_00001_.webp"
+        }
+      },
+      "s": null
+    },
     {
       "c": "d4cc7afb428f4ccb51ba8392c7e107e53a308e72",
       "t": 1798075454,
