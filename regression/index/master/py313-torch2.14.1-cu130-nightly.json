@@ -3,19 +3,88 @@
   "branch": "master",
   "lane": "py313-torch2.14.1-cu130-nightly",
   "layout": 2,
-  "generated_ts": 1798248218,
-  "count": 25,
+  "generated_ts": 1798334628,
+  "count": 26,
   "shards": [
     "2026-11",
     "2026-12"
   ],
   "latest": {
-    "commit": "42fcf290e59d10fc02f0ffeda9a2be8232402b88",
-    "run_ts": 1798248218,
+    "commit": "3640a9fa3db75e9cfc47a5f6f80e20f0ed6008ed",
+    "run_ts": 1798334628,
     "overall": "pass"
   },
   "first_bad": {},
   "entries": [
+    {
+      "c": "3640a9fa3db75e9cfc47a5f6f80e20f0ed6008ed",
+      "t": 1798334628,
+      "o": "pass",
+      "infra": false,
+      "run": 52037297287,
+      "run_repo": "Comfy-Org/comfyci-runpod-worker",
+      "cv": "0.50.0",
+      "lane": "py313-torch2.14.1-cu130-nightly",
+      "layout": 2,
+      "m": {
+        "s": "Switch lanczos to use pytorch code when present instead of pillow. (#18696)",
+        "a": "comfyanonymous",
+        "pr": 18696,
+        "ct": 1798330311,
+        "pt": "Switch lanczos to use pytorch code when present instead of pillow.",
+        "pa": "comfyanonymous",
+        "av": "https://avatars.githubusercontent.com/u/121283862?v=4"
+      },
+      "prev": "42fcf290e59d10fc02f0ffeda9a2be8232402b88",
+      "range": {
+        "n": 1,
+        "url": "https://github.com/Comfy-Org/ComfyUI/compare/42fcf290e59d10fc02f0ffeda9a2be8232402b88...3640a9fa3db75e9cfc47a5f6f80e20f0ed6008ed"
+      },
+      "w": {
+        "ace_step_15_t2a": {
+          "v": "pass",
+          "d": null,
+          "sha": "f9e18eaf1acccd077b3358debbdb574cc393c647b62ff19c3d766d6a771e5d77",
+          "mse": null,
+          "psnr": null,
+          "pct": null,
+          "pv": null,
+          "exec": 45.06,
+          "vram": 11083.6,
+          "g": null,
+          "th": null,
+          "k": "audio",
+          "l": "smoke"
+        },
+        "hunyuan3d_2_1_t23d": {
+          "v": "pass",
+          "d": null,
+          "sha": "da39c873336e79a3e1acd94c01700db285c57882a8ca33d700efd5e232109018",
+          "mse": 0.0,
+          "psnr": null,
+          "pct": 0.0,
+          "pv": true,
+          "exec": 94.72,
+          "vram": 22821.6,
+          "g": "4648fda4ce59",
+          "th": "hunyuan3d_2_1_t23d_00001_.webp"
+        },
+        "hunyuan3d_2_mv_turbo_mv23d": {
+          "v": "pass",
+          "d": null,
+          "sha": "a3c985d03c91ecd1493d4947905be35121a9da5be5692fe33a65373b849c2f01",
+          "mse": 0.0,
+          "psnr": null,
+          "pct": 0.0,
+          "pv": true,
+          "exec": 34.82,
+          "vram": 6323.6,
+          "g": "4648fda4ce59",
+          "th": "hunyuan3d_2_mv_turbo_mv23d_00001_.webp"
+        }
+      },
+      "s": null
+    },
     {
       "c": "42fcf290e59d10fc02f0ffeda9a2be8232402b88",
       "t": 1798248218,
