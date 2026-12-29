@@ -3,19 +3,88 @@
   "branch": "master",
   "lane": "py313-torch2.14.1-cu130-nightly",
   "layout": 2,
-  "generated_ts": 1798421043,
-  "count": 27,
+  "generated_ts": 1798508032,
+  "count": 28,
   "shards": [
     "2026-11",
     "2026-12"
   ],
   "latest": {
-    "commit": "798b234e81e0ef4de497c88937c9bacc536d6986",
-    "run_ts": 1798421042,
+    "commit": "cf82f2ac9899a04303c1b7cdbbfb17e5c74d0733",
+    "run_ts": 1798508032,
     "overall": "pass"
   },
   "first_bad": {},
   "entries": [
+    {
+      "c": "cf82f2ac9899a04303c1b7cdbbfb17e5c74d0733",
+      "t": 1798508032,
+      "o": "pass",
+      "infra": false,
+      "run": 52425612197,
+      "run_repo": "Comfy-Org/comfyci-runpod-worker",
+      "cv": "0.50.0",
+      "lane": "py313-torch2.14.1-cu130-nightly",
+      "layout": 2,
+      "m": {
+        "s": "Make GetImageSize work with images and masks. (#18719)",
+        "a": "comfyanonymous",
+        "pr": 18719,
+        "ct": 1798488286,
+        "pt": "Make GetImageSize work with images and masks.",
+        "pa": "comfyanonymous",
+        "av": "https://avatars.githubusercontent.com/u/121283862?v=4"
+      },
+      "prev": "798b234e81e0ef4de497c88937c9bacc536d6986",
+      "range": {
+        "n": 4,
+        "url": "https://github.com/Comfy-Org/ComfyUI/compare/798b234e81e0ef4de497c88937c9bacc536d6986...cf82f2ac9899a04303c1b7cdbbfb17e5c74d0733"
+      },
+      "w": {
+        "ace_step_15_t2a": {
+          "v": "pass",
+          "d": null,
+          "sha": "f9e18eaf1acccd077b3358debbdb574cc393c647b62ff19c3d766d6a771e5d77",
+          "mse": null,
+          "psnr": null,
+          "pct": null,
+          "pv": null,
+          "exec": 41.39,
+          "vram": 11083.6,
+          "g": null,
+          "th": null,
+          "k": "audio",
+          "l": "smoke"
+        },
+        "hunyuan3d_2_1_t23d": {
+          "v": "pass",
+          "d": null,
+          "sha": "da39c873336e79a3e1acd94c01700db285c57882a8ca33d700efd5e232109018",
+          "mse": 0.0,
+          "psnr": null,
+          "pct": 0.0,
+          "pv": true,
+          "exec": 112.85,
+          "vram": 23141.6,
+          "g": "4648fda4ce59",
+          "th": "hunyuan3d_2_1_t23d_00001_.webp"
+        },
+        "hunyuan3d_2_mv_turbo_mv23d": {
+          "v": "pass",
+          "d": null,
+          "sha": "a3c985d03c91ecd1493d4947905be35121a9da5be5692fe33a65373b849c2f01",
+          "mse": 0.0,
+          "psnr": null,
+          "pct": 0.0,
+          "pv": true,
+          "exec": 31.36,
+          "vram": 6323.6,
+          "g": "4648fda4ce59",
+          "th": "hunyuan3d_2_mv_turbo_mv23d_00001_.webp"
+        }
+      },
+      "s": null
+    },
     {
       "c": "798b234e81e0ef4de497c88937c9bacc536d6986",
       "t": 1798421042,
