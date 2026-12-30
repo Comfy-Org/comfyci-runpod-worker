@@ -3,19 +3,88 @@
   "branch": "master",
   "lane": "py313-torch2.14.1-cu130-nightly",
   "layout": 2,
-  "generated_ts": 1798508032,
-  "count": 28,
+  "generated_ts": 1798593874,
+  "count": 29,
   "shards": [
     "2026-11",
     "2026-12"
   ],
   "latest": {
-    "commit": "cf82f2ac9899a04303c1b7cdbbfb17e5c74d0733",
-    "run_ts": 1798508032,
+    "commit": "b1236404b5548be324833da7504bf4152eface82",
+    "run_ts": 1798593874,
     "overall": "pass"
   },
   "first_bad": {},
   "entries": [
+    {
+      "c": "b1236404b5548be324833da7504bf4152eface82",
+      "t": 1798593874,
+      "o": "pass",
+      "infra": false,
+      "run": 52653739444,
+      "run_repo": "Comfy-Org/comfyci-runpod-worker",
+      "cv": "0.50.0",
+      "lane": "py313-torch2.14.1-cu130-nightly",
+      "layout": 2,
+      "m": {
+        "s": "Make Morphology node work on masks. (#18748)",
+        "a": "comfyanonymous",
+        "pr": 18748,
+        "ct": 1798576518,
+        "pt": "Make Morphology node work on masks.",
+        "pa": "comfyanonymous",
+        "av": "https://avatars.githubusercontent.com/u/121283862?v=4"
+      },
+      "prev": "cf82f2ac9899a04303c1b7cdbbfb17e5c74d0733",
+      "range": {
+        "n": 3,
+        "url": "https://github.com/Comfy-Org/ComfyUI/compare/cf82f2ac9899a04303c1b7cdbbfb17e5c74d0733...b1236404b5548be324833da7504bf4152eface82"
+      },
+      "w": {
+        "ace_step_15_t2a": {
+          "v": "pass",
+          "d": null,
+          "sha": "f9e18eaf1acccd077b3358debbdb574cc393c647b62ff19c3d766d6a771e5d77",
+          "mse": null,
+          "psnr": null,
+          "pct": null,
+          "pv": null,
+          "exec": 37.18,
+          "vram": 11083.6,
+          "g": null,
+          "th": null,
+          "k": "audio",
+          "l": "smoke"
+        },
+        "hunyuan3d_2_1_t23d": {
+          "v": "pass",
+          "d": null,
+          "sha": "da39c873336e79a3e1acd94c01700db285c57882a8ca33d700efd5e232109018",
+          "mse": 0.0,
+          "psnr": null,
+          "pct": 0.0,
+          "pv": true,
+          "exec": 110.7,
+          "vram": 22693.6,
+          "g": "4648fda4ce59",
+          "th": "hunyuan3d_2_1_t23d_00001_.webp"
+        },
+        "hunyuan3d_2_mv_turbo_mv23d": {
+          "v": "pass",
+          "d": null,
+          "sha": "a3c985d03c91ecd1493d4947905be35121a9da5be5692fe33a65373b849c2f01",
+          "mse": 0.0,
+          "psnr": null,
+          "pct": 0.0,
+          "pv": true,
+          "exec": 28.77,
+          "vram": 6323.6,
+          "g": "4648fda4ce59",
+          "th": "hunyuan3d_2_mv_turbo_mv23d_00001_.webp"
+        }
+      },
+      "s": null
+    },
     {
       "c": "cf82f2ac9899a04303c1b7cdbbfb17e5c74d0733",
       "t": 1798508032,
