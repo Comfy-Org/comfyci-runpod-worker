@@ -3,19 +3,88 @@
   "branch": "master",
   "lane": "py313-torch2.14.1-cu130-nightly",
   "layout": 2,
-  "generated_ts": 1798680271,
-  "count": 30,
+  "generated_ts": 1798766663,
+  "count": 31,
   "shards": [
     "2026-11",
     "2026-12"
   ],
   "latest": {
-    "commit": "efec4b05cdedf766eaa4cb76135dc22fc35a6a48",
-    "run_ts": 1798680270,
+    "commit": "507b58302b1a4c466d64be50aca5173c88c30da6",
+    "run_ts": 1798766663,
     "overall": "pass"
   },
   "first_bad": {},
   "entries": [
+    {
+      "c": "507b58302b1a4c466d64be50aca5173c88c30da6",
+      "t": 1798766663,
+      "o": "pass",
+      "infra": false,
+      "run": 53068420483,
+      "run_repo": "Comfy-Org/comfyci-runpod-worker",
+      "cv": "0.50.0",
+      "lane": "py313-torch2.14.1-cu130-nightly",
+      "layout": 2,
+      "m": {
+        "s": "Update PyTorch installation commands for CUDA and ROCm (#18784)",
+        "a": "comfyanonymous",
+        "pr": 18784,
+        "ct": 1798710464,
+        "pt": "Update PyTorch installation commands for CUDA and ROCm",
+        "pa": "comfyanonymous",
+        "av": "https://avatars.githubusercontent.com/u/121283862?v=4"
+      },
+      "prev": "efec4b05cdedf766eaa4cb76135dc22fc35a6a48",
+      "range": {
+        "n": 3,
+        "url": "https://github.com/Comfy-Org/ComfyUI/compare/efec4b05cdedf766eaa4cb76135dc22fc35a6a48...507b58302b1a4c466d64be50aca5173c88c30da6"
+      },
+      "w": {
+        "ace_step_15_t2a": {
+          "v": "pass",
+          "d": null,
+          "sha": "f9e18eaf1acccd077b3358debbdb574cc393c647b62ff19c3d766d6a771e5d77",
+          "mse": null,
+          "psnr": null,
+          "pct": null,
+          "pv": null,
+          "exec": 33.38,
+          "vram": 11083.6,
+          "g": null,
+          "th": null,
+          "k": "audio",
+          "l": "smoke"
+        },
+        "hunyuan3d_2_1_t23d": {
+          "v": "pass",
+          "d": null,
+          "sha": "da39c873336e79a3e1acd94c01700db285c57882a8ca33d700efd5e232109018",
+          "mse": 0.0,
+          "psnr": null,
+          "pct": 0.0,
+          "pv": true,
+          "exec": 104.29,
+          "vram": 22661.6,
+          "g": "4648fda4ce59",
+          "th": "hunyuan3d_2_1_t23d_00001_.webp"
+        },
+        "hunyuan3d_2_mv_turbo_mv23d": {
+          "v": "pass",
+          "d": null,
+          "sha": "a3c985d03c91ecd1493d4947905be35121a9da5be5692fe33a65373b849c2f01",
+          "mse": 0.0,
+          "psnr": null,
+          "pct": 0.0,
+          "pv": true,
+          "exec": 29.64,
+          "vram": 6323.6,
+          "g": "4648fda4ce59",
+          "th": "hunyuan3d_2_mv_turbo_mv23d_00001_.webp"
+        }
+      },
+      "s": null
+    },
     {
       "c": "efec4b05cdedf766eaa4cb76135dc22fc35a6a48",
       "t": 1798680270,
