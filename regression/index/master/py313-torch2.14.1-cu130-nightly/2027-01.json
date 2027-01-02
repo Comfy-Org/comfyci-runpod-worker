@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "branch": "master",
+  "lane": "py313-torch2.14.1-cu130-nightly",
+  "shard": "2027-01",
+  "entries": [
+    {
+      "c": "756a14f758682361d57a5332f837080b1624df5f",
+      "t": 1798853001,
+      "o": "pass",
+      "infra": false,
+      "run": 53228689940,
+      "run_repo": "Comfy-Org/comfyci-runpod-worker",
+      "cv": "0.50.0",
+      "lane": "py313-torch2.14.1-cu130-nightly",
+      "layout": 2,
+      "m": {
+        "s": "Update nvidia portable to cu135 + python 3.14 and remove torchaudio. (#18809)",
+        "a": "comfyanonymous",
+        "pr": 18809,
+        "ct": 1798850166,
+        "pt": "Update nvidia portable to cu135 + python 3.14 and remove torchaudio.",
+        "pa": "comfyanonymous",
+        "av": "https://avatars.githubusercontent.com/u/121283862?v=4"
+      },
+      "prev": "507b58302b1a4c466d64be50aca5173c88c30da6",
+      "range": {
+        "n": 3,
+        "url": "https://github.com/Comfy-Org/ComfyUI/compare/507b58302b1a4c466d64be50aca5173c88c30da6...756a14f758682361d57a5332f837080b1624df5f"
+      },
+      "w": {
+        "ace_step_15_t2a": {
+          "v": "pass",
+          "d": null,
+          "sha": "f9e18eaf1acccd077b3358debbdb574cc393c647b62ff19c3d766d6a771e5d77",
+          "mse": null,
+          "psnr": null,
+          "pct": null,
+          "pv": null,
+          "exec": 46.28,
+          "vram": 11083.6,
+          "g": null,
+          "th": null,
+          "k": "audio",
+          "l": "smoke"
+        },
+        "hunyuan3d_2_1_t23d": {
+          "v": "pass",
+          "d": null,
+          "sha": "da39c873336e79a3e1acd94c01700db285c57882a8ca33d700efd5e232109018",
+          "mse": 0.0,
+          "psnr": null,
+          "pct": 0.0,
+          "pv": true,
+          "exec": 105.18,
+          "vram": 23013.6,
+          "g": "4648fda4ce59",
+          "th": "hunyuan3d_2_1_t23d_00001_.webp"
+        },
+        "hunyuan3d_2_mv_turbo_mv23d": {
+          "v": "pass",
+          "d": null,
+          "sha": "a3c985d03c91ecd1493d4947905be35121a9da5be5692fe33a65373b849c2f01",
+          "mse": 0.0,
+          "psnr": null,
+          "pct": 0.0,
+          "pv": true,
+          "exec": 36.23,
+          "vram": 6323.6,
+          "g": "4648fda4ce59",
+          "th": "hunyuan3d_2_mv_turbo_mv23d_00001_.webp"
+        }
+      },
+      "s": null
+    }
+  ]
+}
